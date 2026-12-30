@@ -1,6 +1,0 @@
-@echo off
-chcp 65001 >nul
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0cai-dat.ps1" %*
-set MA=%ERRORLEVEL%
-pause
-exit /b %MA%

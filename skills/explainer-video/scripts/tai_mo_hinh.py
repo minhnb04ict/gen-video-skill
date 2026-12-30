@@ -1,4 +1,4 @@
-"""Tải đúng phiên bản mô hình giọng đã thử cùng skill. HF_HOME do cai-dat.ps1 đặt."""
+"""Tải đúng phiên bản mô hình giọng đã thử cùng skill. HF_HOME do cai_dat.py đặt."""
 import os, pathlib
 from huggingface_hub import snapshot_download
 MODELS = {

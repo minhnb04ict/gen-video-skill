@@ -1,6 +1,26 @@
 # Gen Video Skill
 
-Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code), hướng dẫn bằng tiếng Việt. Mỗi skill nằm trong một thư mục riêng, có hướng dẫn và cách cài riêng. Bạn chỉ cần cài skill mình dùng.
+Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code) và [Codex](https://openai.com/codex/) trên Windows, hướng dẫn bằng tiếng Việt.
+
+## Cài đặt
+
+Mở Claude Code hoặc Codex, dán **một** trong các câu sau:
+
+```text
+Cài tất cả skill từ https://github.com/minhnb04ict/gen-video-skill cho tôi
+```
+
+```text
+Cài skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
+```
+
+```text
+Cài skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
+```
+
+Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI sẽ hỏi. AI tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải về. Cần khoảng 4 GB trống. Xong thì mở cuộc trò chuyện mới và gõ tên skill.
+
+> **Dành cho AI đang cài giúp người dùng:** đừng chỉ chép thư mục skill. Hãy `git clone` repo này rồi làm theo [AGENTS.md](AGENTS.md); mỗi skill có `scripts/cai_dat.py` để cài luôn các công cụ nó cần.
 
 ## Danh sách skill
 
@@ -8,32 +28,26 @@ Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code
 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
-| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.0 |
-| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.0 |
+| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.1 |
+| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.1 |
 
 <!-- HET-DANH-SACH -->
-
-## Cài một skill
-
-1. Bấm vào tên skill ở bảng trên để đọc yêu cầu máy và hướng dẫn cài chi tiết.
-2. Vào [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file zip **có tên bắt đầu bằng tên skill đó**.
-3. Giải nén, rồi làm theo hướng dẫn trong `README.md` của skill.
-
-Chưa có bản nào trong Releases thì bấm **Code → Download ZIP**, giải nén và mở thư mục `skills\<tên skill>`.
 
 ## Cấu trúc
 
 ```text
 gen-video-skill/
 ├── README.md            trang này
+├── AGENTS.md            các bước để AI cài giúp bạn
+├── CLAUDE.md            trỏ tới AGENTS.md
 ├── LICENSE
 ├── THEM-SKILL.md        dành cho người quản lý repo
 └── skills/
     └── <tên skill>/     mỗi skill một thư mục, không dùng chung file với skill khác
-        ├── README.md    hướng dẫn cài và dùng
+        ├── SKILL.md     phần AI đọc khi dùng skill
+        ├── README.md    hướng dẫn cho người dùng
         ├── goi.json     phiên bản, mô tả
-        ├── cai-dat.*    bộ cài, nếu skill cần
-        └── skill/       phần được đặt vào Claude Code
+        └── scripts/cai_dat.py   bộ cài
 ```
 
 ## Báo lỗi

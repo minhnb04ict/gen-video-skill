@@ -2,7 +2,7 @@
 
 Một skill trong bộ [**Gen Video Skill**](https://github.com/minhnb04ict/gen-video-skill).
 
-Skill cho [Claude Code](https://claude.com/claude-code) trên Windows: biến một ý tưởng, kịch bản hoặc file SRT thành phim ngắn có phong cách mỹ thuật, giọng đọc tiếng Việt, nhạc và tiếng động. Hình và giọng được tạo ngay trên máy bạn, không mất phí API.
+Skill cho [Claude Code](https://claude.com/claude-code) và [Codex](https://openai.com/codex/) trên Windows: biến một ý tưởng, kịch bản hoặc file SRT thành phim ngắn có phong cách mỹ thuật, giọng đọc tiếng Việt, nhạc và tiếng động. Hình và giọng được tạo ngay trên máy bạn, không mất phí API.
 
 > Đây là dự án độc lập, không phải của tác giả Lemo-Opuscar hay VieNeu. Skill dùng [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) để dựng hình và [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để đọc lời.
 
@@ -27,11 +27,11 @@ Làm video giải thích kiến thức, hướng dẫn, số liệu thì dùng [
 | Thứ cần có | Ghi chú |
 |---|---|
 | Windows 10 hoặc 11, 64-bit | Chưa hỗ trợ macOS và Linux |
-| [Claude Code](https://claude.com/claude-code) | Đã đăng nhập và dùng được |
+| [Claude Code](https://claude.com/claude-code) hoặc [Codex](https://openai.com/codex/) | Đã đăng nhập và dùng được |
 | Khoảng 4 GB trống | Cài xong chiếm khoảng 2 GB, gồm giọng đọc và thư viện phong cách |
-| Mạng Internet | Chỉ cần lúc cài. Dựng hình và đọc giọng không cần mạng, riêng Claude Code thì có |
+| Mạng Internet | Chỉ cần lúc cài. Dựng hình và đọc giọng không cần mạng, riêng Claude Code và Codex thì có |
 
-Không cần card đồ họa rời để tạo giọng. Bộ cài còn cần năm công cụ dưới đây. **Chưa biết máy có đủ chưa thì cứ sang phần Cài đặt**: bộ cài tự kiểm tra và chỉ ra thứ còn thiếu.
+Không cần card đồ họa rời để tạo giọng. Bộ cài còn cần năm công cụ dưới đây. **Bạn không phải tự cài**: AI kiểm tra và xin phép cài giúp thứ còn thiếu.
 
 | Công cụ | Lệnh cài, chạy trong PowerShell |
 |---|---|
@@ -45,67 +45,36 @@ Máy đã có Python bản khác vẫn cần thêm 3.12. Hai bản nằm cạnh 
 
 ## Cài đặt
 
-### Bước 1. Tải về
-
-- **Cách dễ nhất:** vào mục [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file có tên bắt đầu bằng `lemo-opuscar-video-v`.
-- Nếu chưa có bản nào trong Releases: ở [trang chính của repo](https://github.com/minhnb04ict/gen-video-skill), bấm nút xanh **Code → Download ZIP**. Sau khi giải nén, mở thư mục `skills\lemo-opuscar-video`.
-
-### Bước 2. Giải nén
-
-Bấm chuột phải vào file zip, chọn **Extract All**. Đừng chạy file ngay trong cửa sổ zip, vì bộ cài sẽ không tìm thấy các file đi kèm.
-
-### Bước 3. Chạy bộ cài
-
-Mở thư mục vừa giải nén, bấm đúp **`cai-dat.bat`**.
-
-Windows có thể hiện cảnh báo màu xanh vì file được tải từ mạng. Chọn **More info → Run anyway**. Muốn chắc chắn, bạn mở `cai-dat.ps1` bằng Notepad để xem trước nó làm gì.
-
-### Bước 4. Cài thứ còn thiếu, nếu được yêu cầu
-
-Nếu máy thiếu công cụ, cửa sổ sẽ in ra danh sách lệnh, ví dụ:
+Mở **Claude Code** hoặc **Codex**, dán câu này:
 
 ```text
-Máy còn thiếu. Mở PowerShell, chạy từng lệnh sau, rồi ĐÓNG cửa sổ này và chạy lại cai-dat.bat:
-  winget install -e --id Gyan.FFmpeg
+Cài skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
 ```
 
-1. Mở menu Start, gõ `PowerShell` và mở nó.
-2. Dán từng lệnh, bấm Enter, đợi xong mới sang lệnh sau.
-3. Đóng cửa sổ bộ cài rồi bấm đúp `cai-dat.bat` lần nữa. Phải mở lại thì Windows mới nhận công cụ vừa cài.
+AI sẽ hỏi bạn muốn đặt ở thư mục nào, tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải khoảng 1 GB. Bạn chỉ cần bấm đồng ý khi được hỏi. Đứt mạng thì bảo "cài tiếp", phần đã xong được bỏ qua.
 
-### Bước 5. Chọn thư mục
+Cài xong, mở **cuộc trò chuyện mới** và gõ `/lemo-opuscar-video` (Claude Code) hoặc `$lemo-opuscar-video` (Codex).
 
-Bộ cài hỏi muốn cài vào đâu. Bấm **Enter** để dùng thư mục `GenVideo` trong thư mục người dùng, hoặc gõ đường dẫn khác như `D:\GenVideo`. Video làm ra cũng nằm ở đây.
+### Máy sẽ thay đổi những gì
 
-### Bước 6. Đợi tải xong
+- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `lemo-opuscar` (thư viện phong cách). Video cũng nằm ở đây.
+- Skill được đặt vào `.claude\skills\lemo-opuscar-video` (Claude Code) hoặc `.agents\skills\lemo-opuscar-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `skill-cu` ở thư mục cài.
+- Không sửa Python hay chương trình khác của bạn.
 
-Bộ cài chạy sáu phần, từ `1/6` đến `6/6`, và tải tổng cộng khoảng 1 GB. Đứt mạng thì chạy lại `cai-dat.bat` với đúng thư mục đó, phần đã xong được bỏ qua. Khi thấy dòng này là xong:
+**Đừng đổi tên hay di chuyển thư mục cài.** Lỡ rồi thì nhờ AI cài lại vào vị trí mới.
 
-```text
-CÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /lemo-opuscar-video
-```
-
-### Cài bằng dòng lệnh
-
-Dành cho người quen dùng Git:
+### Tự cài bằng dòng lệnh
 
 ```powershell
 git clone https://github.com/minhnb04ict/gen-video-skill.git
-cd gen-video-skill\skills\lemo-opuscar-video
-powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -Thu-muc D:\GenVideo
+python gen-video-skill\skills\lemo-opuscar-video\scripts\cai_dat.py --cho claude --thu-muc D:\GenVideo
 ```
 
-### Bộ cài thay đổi gì trên máy
-
-- Tạo hai thư mục `lemo-opuscar` (thư viện phong cách) và `vieneu` (giọng đọc) trong thư mục bạn chọn.
-- Đặt skill vào `C:\Users\<tên bạn>\.claude\skills\lemo-opuscar-video`. Nếu ở đó đã có skill trùng tên, bản cũ được cất vào thư mục cài.
-- Không sửa Python hay các chương trình khác của bạn.
-
-**Đừng đổi tên hay di chuyển thư mục cài.** Lỡ rồi thì chạy lại bộ cài và chọn vị trí mới.
+Đổi `claude` thành `codex` hoặc `ca-hai` nếu cần. Thêm `--kiem-tra` để chỉ xem máy còn thiếu gì.
 
 ## Dùng lần đầu
 
-Mở một **cuộc trò chuyện mới** trong Claude Code, gõ `/lemo-opuscar-video` rồi nói điều bạn muốn:
+Mở một **cuộc trò chuyện mới**, gõ `/lemo-opuscar-video` rồi nói điều bạn muốn. Trong Codex, thay dấu `/` bằng `$`:
 
 | Bạn đang có | Thử nói |
 |---|---|
@@ -120,14 +89,14 @@ Skill dừng bốn lần để bạn quyết định:
 
 1. **Kịch bản, phong cách, bảng cảnh.** Nên sửa nhiều nhất ở bước này.
 2. **Ba khung hình mẫu**, để biết phim sẽ trông ra sao.
-3. **Giọng đọc:** nghe thử rồi chọn. Claude không nghe được âm thanh, nên bạn là người duyệt.
+3. **Giọng đọc:** nghe thử rồi chọn. AI không nghe được âm thanh, nên bạn là người duyệt.
 4. **Bản xem trước:** ưng rồi mới xuất 1080p.
 
 Phim hoàn chỉnh nằm ở `<thư mục cài>\<tên video>\xuat\`, tên file kèm ngày giờ nên không đè bản cũ. Máy cần vài phút để dựng một phim khoảng 30 giây.
 
 ## Đổi mặc định
 
-Nói thẳng với Claude, ví dụ "từ giờ dùng giọng Trúc Ly và khổ ngang". Hoặc tự sửa `config.json` trong thư mục skill:
+Nói thẳng với AI, ví dụ "từ giờ dùng giọng Trúc Ly và khổ ngang". Hoặc tự sửa `config.json` trong thư mục skill:
 
 | Mục | Ý nghĩa | Ví dụ |
 |---|---|---|
@@ -139,16 +108,19 @@ Nói thẳng với Claude, ví dụ "từ giờ dùng giọng Trúc Ly và khổ
 
 ## Cập nhật
 
-1. Tải bản mới và giải nén.
-2. Chạy `cai-dat.bat`, chọn **đúng thư mục đã cài trước đó**.
+Dán vào Claude Code hoặc Codex:
 
-Phần đã tải được giữ lại. Đừng cập nhật thư viện bằng `setup.sh` của nó, vì bản gốc có quy tắc bản đồ sai. Video và sổ ý tưởng không bị đụng tới. Nếu bạn từng sửa `config.json`, hãy sửa lại sau khi cập nhật; bản cũ nằm trong thư mục `skill-cu-…` ở thư mục cài.
+```text
+Cập nhật skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
+```
+
+Phần đã tải, video, sổ ý tưởng và các mặc định bạn đã đổi được giữ lại. Đừng cập nhật thư viện bằng `setup.sh` của nó, vì bản gốc có quy tắc bản đồ sai.
 
 ## Gỡ cài đặt
 
 1. Chép các video muốn giữ ra chỗ khác.
-2. Xóa `C:\Users\<tên bạn>\.claude\skills\lemo-opuscar-video`.
-3. Xóa thư mục cài.
+2. Xóa thư mục skill: `.claude\skills\lemo-opuscar-video` hoặc `.agents\skills\lemo-opuscar-video` trong thư mục người dùng.
+3. Xóa thư mục cài. Nếu còn dùng skill khác trong bộ thì giữ lại `vieneu`.
 
 Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong Settings của Windows nếu không cần.
 
@@ -156,17 +128,18 @@ Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong S
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Cài FFmpeg, Git... xong vẫn báo thiếu | Đóng cửa sổ bộ cài rồi mở lại. Vẫn báo thiếu thì khởi động lại máy |
+| Cài FFmpeg, Git... xong mà skill vẫn báo thiếu | Đóng hẳn Claude Code hoặc Codex rồi mở lại. Vẫn báo thiếu thì khởi động lại máy |
+| Codex báo không có mạng hoặc không ghi được thư mục | Cho phép khi Codex xin chạy lệnh ngoài vùng an toàn |
 | `winget` không được nhận ra | Cài **App Installer** từ Microsoft Store, hoặc tải công cụ từ trang chính thức của nó |
-| "Không tải được từ GitHub", "Không cài được VieNeu", "Không tải được mô hình giọng" | Kiểm tra mạng, tắt VPN hoặc proxy nếu có, rồi chạy lại |
-| "Ổ đĩa chỉ còn ... GB" | Dọn ổ đĩa, hoặc chọn thư mục ở ổ khác |
+| "Không tải được từ GitHub", "Không cài được VieNeu", "Không tải được mô hình giọng" | Kiểm tra mạng, tắt VPN hoặc proxy nếu có, rồi bảo AI cài tiếp |
+| "Ổ đĩa còn ... GB" | Dọn ổ đĩa, hoặc chọn thư mục ở ổ khác |
 | "đã có nhưng không phải thư viện Lemo-Opuscar" | Thư mục bạn chọn có sẵn thư mục `lemo-opuscar` khác. Chọn chỗ khác |
-| "Chưa gỡ sạch quy tắc bản đồ cũ" | Đừng dùng thư viện lúc này. Chạy lại bộ cài; vẫn báo thì mở Issues |
-| Gõ `/lemo-opuscar-video` không thấy skill | Mở cuộc trò chuyện mới, hoặc đóng hẳn Claude Code rồi mở lại |
-| Skill báo thiếu VieNeu hay thư viện | Thư mục cài đã bị đổi tên hoặc di chuyển. Chạy lại bộ cài |
-| Giọng đọc sai một từ hoặc con số | Nhờ Claude đổi cách đọc riêng câu đó, ví dụ "câu 3 đọc là hai phẩy năm" |
+| "Chưa gỡ sạch quy tắc bản đồ cũ" | Đừng dùng thư viện lúc này. Nhờ AI cài lại; vẫn báo thì mở Issues |
+| Gõ `/lemo-opuscar-video` không thấy skill | Mở cuộc trò chuyện mới, hoặc đóng hẳn ứng dụng rồi mở lại |
+| Skill báo thiếu VieNeu hay thư viện | Thư mục cài đã bị đổi tên hoặc di chuyển. Nhờ AI cài lại |
+| Giọng đọc sai một từ hoặc con số | Nhờ AI đổi cách đọc riêng câu đó, ví dụ "câu 3 đọc là hai phẩy năm" |
 
-Vẫn chưa được thì mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi `lemo-opuscar-video` ở đầu tiêu đề và dán nội dung cửa sổ cài đặt hoặc thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
+Vẫn chưa được thì mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi `lemo-opuscar-video` ở đầu tiêu đề và dán thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
 
 ## Giấy phép
 

@@ -1,12 +1,12 @@
 # Quản lý và thêm skill
 
-Bản để chỉnh sửa hằng ngày nằm ngoài repo, ở `skills\<tên>` cạnh `dong-goi.py`. Repo giữ bản để chia sẻ. **Luôn sửa bản hằng ngày trước, rồi để `dong-goi.py` chép sang**; sửa thẳng `skills/<tên>/skill/` trong repo sẽ bị ghi đè.
+Bản để chỉnh sửa hằng ngày nằm ngoài repo, ở `skills\<tên>` cạnh `dong-goi.py`. Repo giữ bản để chia sẻ. **Luôn sửa bản hằng ngày trước, rồi để `dong-goi.py` chép sang**; trong repo chỉ sửa `README.md` và `goi.json` của skill, các file khác sẽ bị ghi đè.
 
 ## Thêm skill mới
 
 1. Làm skill ở `skills\<tên>\SKILL.md` và dùng thử cho chạy tốt.
 2. `python dong-goi.py --moi <tên>` tạo khung thư mục trong repo.
-3. Điền `goi.json` và `README.md` của skill. Cần tải thêm công cụ thì viết `cai-dat.ps1`, có thể tham khảo của `explainer-video`.
+3. Điền `goi.json` và `README.md` của skill. Cần tải thêm công cụ thì chép `scripts/cai_dat.py` từ skill có sẵn vào bản hằng ngày và thêm phần của skill mới; file này phải giống hệt nhau ở mọi skill. Thêm câu cài skill mới vào `README.md` chính.
 4. `python dong-goi.py <tên>` chép skill, kiểm tra, cập nhật bảng ở README và tạo file zip.
 5. Commit, push, tạo Release.
 

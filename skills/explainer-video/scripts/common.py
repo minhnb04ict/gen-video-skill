@@ -68,3 +68,25 @@ def read_srt(path):
         body = re.sub(r'<[^>]+>|\{\\[^}]+\}', '', block[m.end():]); body = re.sub(r'\s+', ' ', body).strip()
         if body: cues.append({'start': sec(*m.groups()[:4]), 'end': sec(*m.groups()[4:]), 'text': body})
     return sorted(cues, key=lambda c: c['start'])
+
+# Chỉnh giọng cho vai không có giọng sẵn. st: nâng/hạ cao độ (nửa cung), f: đổi cỡ khoang giọng, toc: tốc độ, rung: độ run (nửa cung).
+KIEU_GIONG = {
+    'tre-em': dict(st=5, f=1.16), 'tre-em-nhe': dict(st=3, f=1.08),
+    'ong': dict(st=-3, f=0.96, toc=0.85, rung=0.35), 'ong-nhe': dict(st=-1.5, f=0.96, toc=0.85, rung=0.35),
+    'ba': dict(st=-1.5, f=0.98, toc=0.86, rung=0.35),
+}
+
+def read_cast(project):
+    """vai.json: {"Tên vai": {"giong": "...", "kieu": "tre-em" hoặc {st,f,toc,rung}, "mo_ta": "..."}}. Không có file thì phim một giọng."""
+    f = pathlib.Path(project)/'vai.json'
+    if not f.exists(): return {}
+    cast = json.loads(f.read_text('utf-8'))
+    for name, r in cast.items():
+        if not r.get('giong'): sys.exit(f'vai.json: vai "{name}" chưa có "giong".')
+        k = r.get('kieu') or {}
+        if isinstance(k, str):
+            if k not in KIEU_GIONG: sys.exit(f'vai.json: vai "{name}" có kiểu "{k}" không tồn tại. Có: {", ".join(KIEU_GIONG)}')
+            k = KIEU_GIONG[k]
+        if set(k) - {'st', 'f', 'toc', 'rung'}: sys.exit(f'vai.json: vai "{name}" có thông số lạ: {set(k)}')
+        r['chinh'] = k
+    return cast

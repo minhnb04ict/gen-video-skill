@@ -15,6 +15,8 @@ Trả lời bằng tiếng Việt thường ngày, ít thuật ngữ. `$S` là t
 
 ## Bắt đầu
 
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB, họ đồng ý thì chạy `scripts/cai_dat.py --cho claude` (hoặc `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
+
 Chạy `python $S/scripts/check.py`. Thiếu phần của thư viện thì `python $S/scripts/cai_thu_vien.py` (hỏi trước nếu phải tải mới, khoảng 400 MB). VieNeu hỏng thì dừng và hỏi: người dùng đã chọn VieNeu, không lặng lẽ đổi giọng khác.
 
 | Họ đưa | Làm |

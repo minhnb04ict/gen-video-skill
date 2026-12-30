@@ -12,6 +12,7 @@
   import { ExplainerStage } from '/core/runtime/stage.js';
   import { lerp, smootherstep, smoothstep } from '/core/runtime/motion.js';
   import { loadMedia } from './lib/media.js';
+  import { dangNoi } from './lib/thoai.js';
 
   const get = f => fetch(f).then(r => r.json());
   const [pj, tl] = await Promise.all([get('./project.json'), get('./timeline.json')]);
@@ -26,6 +27,10 @@
 
   // u: 0..1 trong cảnh, s: số giây kể từ đầu cảnh.
   const SCENES = {};
+  // Phim dài: cảnh nằm trong phan/p01.js, phan/p02.js... Phần chưa dựng hiện chữ tạm.
+  const mods = await Promise.all((tl.parts || []).map(p => import(`./phan/${p.id}.js`)));
+  for (const m of mods) Object.assign(SCENES, m.SCENES);
+  window.__NOI__ = mods.map((m, i) => ({ id: tl.parts[i].id, dau: m.DAU || {}, cuoi: m.CUOI || {}, doi: m.DOI || {}, canh: Object.keys(m.SCENES || {}) }));
 
   stage.start((t, st) => {
     const { ctx, W, H, safe } = st;
@@ -34,7 +39,7 @@
     let i = tl.lines.findIndex((l, k) => t < (tl.lines[k + 1]?.start ?? Infinity));
     const l = tl.lines[i], from = i ? l.start : 0, to = tl.lines[i + 1]?.start ?? tl.duration;
     const s = t - from, u = s / (to - from);
-    if (SCENES[l.id]) SCENES[l.id]({ t, s, u, line: l, st, ctx, W, H, safe });
+    if (SCENES[l.id]) SCENES[l.id]({ t, s, u, line: l, noi: dangNoi(tl, t), st, ctx, W, H, safe, media });
     else {
       const items = Object.keys(media.items), id = items[i % Math.max(1, items.length)];
       if (id) media.draw(id, { x: safe.left, y: safe.top + safe.h * 0.30, w: safe.w, h: safe.h * 0.48, time: s, zoom: 1 + 0.05 * u, radius: 28, border: 14, shadow: 40 });
@@ -42,6 +47,13 @@
     }
     if (pj.captions) st.drawCaptions(t, tl.captions, { size: st.isPortrait ? 44 : 40 });
   });
+
+  // ?tu=..&den=..: chỉ soát một đoạn của phim (film.mjs --phan).
+  const q = new URLSearchParams(location.search);
+  if (q.has('tu')) {
+    const tu = +q.get('tu'), soat = window.__EXPLAINER_READCHECK__;
+    window.DUR = +q.get('den') - tu; window.__EXPLAINER_READCHECK__ = t => soat(typeof t === 'number' ? t + tu : t);
+  }
 </script>
 </body>
 </html>

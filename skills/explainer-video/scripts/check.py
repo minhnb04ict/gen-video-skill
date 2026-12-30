@@ -1,6 +1,7 @@
 """Kiểm tra tài nguyên. Chỉ đọc, không cài gì. Thoát mã 1 nếu thiếu thứ bắt buộc."""
 from common import *
 import shutil, subprocess
+if not CONFIG['python']: sys.exit('CHƯA CÀI: config.json chưa có đường dẫn. Hỏi người dùng rồi chạy scripts/cai_dat.py.')
 E = pathlib.Path(CONFIG['engine']); V = pathlib.Path(CONFIG['vieneu']); bad = 0
 def row(name, ok, info=''):
     global bad; bad += not ok; print(('CÓ    ' if ok else 'THIẾU ') + name + (f' · {info}' if info else ''))
@@ -14,5 +15,5 @@ row('Chrome/Edge', any((pathlib.Path(p)/x).exists() for p in pf if p for x in ('
 for m in ('numpy', 'scipy', 'PIL'):
     try: __import__(m); row('Python ' + m, True)
     except ImportError: row('Python ' + m, False, 'dùng python ghi trong config.json, hoặc cài numpy scipy pillow')
-print(f"Còn trống: {shutil.disk_usage(CONFIG['videos']).free/2**30:.0f} GB")
+print(f"Còn trống: {shutil.disk_usage(CONFIG['videos'] or '.').free/2**30:.0f} GB")
 sys.exit(bool(bad))

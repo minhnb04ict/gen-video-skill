@@ -3,7 +3,7 @@ name: explainer-video
 description: >-
   Làm video giải thích, Shorts/Reels/TikTok hoặc video YouTube bằng tiếng Việt từ con số không đến MP4, dùng Explainer Video để dựng hình và VieNeu để đọc lời.
   Dùng skill này mỗi khi người dùng muốn làm video, dựng video, lên ý tưởng video, viết kịch bản video, biến kịch bản hoặc file SRT thành video,
-  thêm giọng đọc tiếng Việt, ghép ảnh/clip thành video có lời, hoặc sửa một video đã làm bằng skill này, kể cả khi họ chưa có ý tưởng
+  thêm giọng đọc tiếng Việt, làm phim nhiều nhân vật mỗi người một giọng (trẻ em, người già, nam, nữ), làm video dài nhiều phần, ghép ảnh/clip thành video có lời, hoặc sửa một video đã làm bằng skill này, kể cả khi họ chưa có ý tưởng
   ("làm video đi, chưa biết làm gì") và không nhắc tên skill. Make Vietnamese narrated explainer videos from an idea, script, SRT, images or clips, or from no idea at all.
   Cũng dùng khi họ hỏi về kho Explainer Video: có style nào, chủ đề này hợp style nào, style X trông ra sao, kênh nào làm kiểu này, làm được hiệu ứng gì, mở đầu sao cho cuốn; và khi cần ảnh bìa (thumbnail). Không dùng để chỉ cắt ghép clip có sẵn hay tạo cảnh người thật bằng AI.
 ---
@@ -15,6 +15,8 @@ Biến bất cứ thứ gì người dùng đang có thành video có giọng đ
 Trả lời bằng ngôn ngữ của người dùng, lời thường, ít thuật ngữ. Đường dẫn và mặc định (giọng, khổ, nhạc) nằm trong `config.json`; khi họ muốn đổi mặc định lâu dài thì sửa file đó. `$S` dưới đây là thư mục chứa SKILL.md này. Trong các lệnh bên dưới, `python` nghĩa là chương trình ghi ở mục `python` của `config.json`: nó có sẵn mọi thư viện cần dùng, còn `python` hay `python3` của hệ thống có thể thiếu hoặc chỉ mở Microsoft Store.
 
 ## Bắt đầu
+
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB, họ đồng ý thì chạy `scripts/cai_dat.py --cho claude` (hoặc `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
 
 Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu VieNeu hỏng, dừng và hỏi: người dùng đã chọn VieNeu, nên không lặng lẽ đổi sang giọng khác.
 
@@ -28,6 +30,10 @@ Rồi xem họ đang có gì:
 | **Kịch bản** | Giữ nguyên lời, chỉ chia câu và cảnh. Muốn sửa câu nào thì nêu ra và hỏi |
 | **File SRT** | Giữ nguyên lời và mốc thời gian. Sau khi tạo dự án, chạy `srt_import.py` |
 
+Hai trường hợp cần đọc thêm, dù họ bắt đầu bằng cách nào:
+- **Có từ hai người nói trở lên:** `references/phan-vai.md`
+- **Dài hơn khoảng 3 phút, hoặc muốn làm từng phần:** `references/phim-dai.md`
+
 Ảnh, clip, logo, số liệu có thể đi kèm bất kỳ cách nào ở trên. Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi video; còn lại dùng mặc định và nói rõ đã chọn gì.
 
 ## Các điểm dừng để duyệt
@@ -38,7 +44,7 @@ Người dùng muốn nắm quyền quyết định, và sửa trên bảng cả
 2. **Giọng đọc**
 3. **Bản xem trước**, trước khi xuất 1080p
 
-Nếu họ nói "làm luôn", bỏ qua điểm 1 và 2 nhưng vẫn dừng ở 3. Họ đã chọn sẵn giọng hay style nào thì không hỏi lại điều đó.
+Phim dài có thêm điểm dừng, ghi trong `phim-dai.md`. Nếu họ nói "làm luôn", bỏ qua điểm 1 và 2 nhưng vẫn dừng ở 3. Họ đã chọn sẵn giọng hay style nào thì không hỏi lại điều đó.
 
 Giữa chừng họ có thể hỏi về kho bất cứ lúc nào: trả lời theo `references/hoi-kho.md` rồi quay lại đúng bước đang dở.
 
@@ -105,10 +111,10 @@ Phim dài trên 1 phút thì chạy nền. File mang tên video kèm ngày giờ
 Chỉ làm ảnh bìa khi được yêu cầu, theo `skills/explainer-video/references/thumbnails.md` trong thư mục engine.
 
 ## Sửa về sau
-Mở lại thư mục dự án, sửa đúng phần cần sửa: lời ở `lines.json` rồi `voice.py read` (chỉ câu đổi được đọc lại), hình ở cảnh tương ứng trong `index.html`, giọng/nhạc/khổ trong `project.json`. Đổi khổ là bố cục lại cho khổ mới, không cắt từ bản cũ. Sau đó xem trước lại.
+Mở lại thư mục dự án, sửa đúng phần cần sửa: lời ở `lines.json` rồi `voice.py read` (chỉ câu đổi được đọc lại), hình ở cảnh tương ứng trong `index.html`, giọng/nhạc/khổ trong `project.json`, giọng từng nhân vật trong `vai.json`. Đổi khổ là bố cục lại cho khổ mới, không cắt từ bản cũ. Sau đó xem trước lại.
 
 ## Giữ đúng sự thật
 - Số liệu, sự kiện, trích dẫn cần nguồn; ghi vào `canh.md`. Không tìm được thì nói, đừng tự đặt số.
 - Không hứa video sẽ viral.
-- Phim nhắm 15 giây đến 3 phút. Dài hơn thì đề nghị chia phần.
+- Phim nhắm 15 giây đến 3 phút. Dài hơn thì làm theo `references/phim-dai.md` và nói trước là tốn thời gian hơn.
 - Giọng clone thuộc về một người thật: chỉ dùng khi người dùng gọi tên giọng đó.
