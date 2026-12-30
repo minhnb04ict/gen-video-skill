@@ -16,10 +16,11 @@ v = subprocess.run(['node', '-v'], capture_output=True, text=True).stdout.strip(
 if tuple(map(int, v[:2])) < (22, 19): sys.exit(f'Node.js đang là {".".join(v)}, bộ máy này cần 22.19 trở lên. Cập nhật: winget install -e --id OpenJS.NodeJS.LTS')
 if MAY.exists() and any(MAY.iterdir()) and not (MAY/'package.json').is_file(): sys.exit(f'DỪNG: {MAY} đã có nhưng không phải bộ máy của skill. Chọn thư mục khác.')
 ban = hashlib.sha1(b''.join((G/t).read_bytes().replace(b'\r\n', b'\n') for t in TEN)).hexdigest(); N = MAY/'node_modules'; MAY.mkdir(parents=True, exist_ok=True); (MAY/'lib').mkdir(exist_ok=True)
-xong = DAU.is_file() and DAU.read_text().strip() == ban
+dau = DAU.read_text('utf-8').splitlines() if DAU.is_file() else []; xong = dau[:1] == [ban]
+cho = str(MAY.resolve()); dung_cho = xong and dau[1:2] == [cho]   # seek2mp4 nhớ kết quả tự thử theo đường dẫn: đổi tên, đổi chỗ thì phải thử lại
 if not xong or not all((N/m/'package.json').is_file() for m in ('hyperframes', 'seek2mp4', 'gsap', 'three', 'electron')):
     DAU.unlink(missing_ok=True); [shutil.copy(G/t, MAY/t) for t in TEN]; print('Tải bộ máy dựng phim, khoảng 170 MB...', flush=True)
-    chay('npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error', lan=3, loi='npm không cài được. Kiểm tra mạng; báo EBUSY thì đóng cửa sổ lệnh đang mở thư mục hyperframes-may, rồi chạy lại.')
+    chay('npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error', lan=3, loi='npm không cài được. Kiểm tra mạng; báo EBUSY thì đóng cửa sổ lệnh đang mở thư mục hyperframes-video, rồi chạy lại.')
 # Công cụ nền vệ tinh của HyperFrames không có Hoàng Sa, Trường Sa theo quy tắc: gỡ hẳn.
 for p in (N/'hyperframes').rglob('bake-basemap*'): p.unlink()
 for f in sorted((SKILL/'ban-do').glob('kho-*.py')):
@@ -30,7 +31,7 @@ if not (MAY/'lib/three.js').is_file() or not xong:
 if not (MAY/'phong/fonts.css').is_file():
     tam = MAY/'tam-phong'; tam.mkdir(exist_ok=True); chay(sys.executable, '-X', 'utf8', SKILL/'scripts/phong.py', 'tai', tam, 'Be Vietnam Pro:400,600,800', loi='Không tải được phông chữ. Kiểm tra mạng rồi chạy lại.')
     shutil.rmtree(MAY/'phong', ignore_errors=True); shutil.move(tam/'fonts', MAY/'phong'); shutil.rmtree(tam)
-if not xong:
-    print('Tải trình dựng của seek2mp4 (khoảng 160 MB) và tự thử...', flush=True); chay('node', N/'seek2mp4/dist/cli.js', 'setup', '--json', loi='seek2mp4 không qua được bài tự thử trên máy này. Báo cho người dùng; vẫn dựng được bằng HyperFrames, chậm hơn.', capture_output=True, text=True, encoding='utf-8')
-    DAU.write_text(ban)
+if not dung_cho:
+    print('Thư mục đã đổi chỗ, cho seek2mp4 tự thử lại...' if xong else 'Tải trình dựng của seek2mp4 (khoảng 160 MB) và tự thử...', flush=True); chay('node', N/'seek2mp4/dist/cli.js', 'setup', '--json', loi='seek2mp4 không qua được bài tự thử trên máy này. Báo cho người dùng; vẫn dựng được bằng HyperFrames, chậm hơn.', capture_output=True, text=True, encoding='utf-8')
+    DAU.write_text(ban + '\n' + cho, 'utf-8')
 print('Bộ máy sẵn sàng:', MAY)

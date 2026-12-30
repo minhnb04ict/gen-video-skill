@@ -91,4 +91,4 @@ def read_cast(project):
         if set(k) - {'st', 'f', 'toc', 'rung'}: sys.exit(f'vai.json: vai "{name}" có thông số lạ: {set(k)}')
         r['chinh'] = k
     return cast
-MAY = pathlib.Path(CONFIG['videos'] or '.')/'hyperframes-may'   # HyperFrames, seek2mp4, GSAP, Three.js; cai_thu_vien.py cài
+MAY = pathlib.Path(CONFIG['videos'] or '.')/'hyperframes-video'   # HyperFrames, seek2mp4, GSAP, Three.js; cai_thu_vien.py cài

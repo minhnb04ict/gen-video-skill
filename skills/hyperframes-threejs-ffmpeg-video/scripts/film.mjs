@@ -10,7 +10,7 @@
 //   preview|final  ... --may hyperframes       dựng bằng HyperFrames, chậm hơn; chỉ dùng khi seek2mp4 lỗi và người dùng đã biết
 //   preview|final  ... --lam-lai               dựng lại dù không thấy đổi. Hình không đổi được dùng lại
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { spawn } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url'; import { createRequire } from 'node:module';
-const here = path.dirname(fileURLToPath(import.meta.url)), cfg = JSON.parse(fs.readFileSync(path.join(here, '../config.json'), 'utf8')), MAY = path.join(cfg.videos, 'hyperframes-may'), started = Date.now();
+const here = path.dirname(fileURLToPath(import.meta.url)), cfg = JSON.parse(fs.readFileSync(path.join(here, '../config.json'), 'utf8')), MAY = path.join(cfg.videos, 'hyperframes-video'), started = Date.now();
 const stop = m => { console.error(m); process.exit(1); }, HF = path.join(MAY, 'node_modules/hyperframes/bin/hyperframes.mjs'), S2M = path.join(MAY, 'node_modules/seek2mp4/dist/cli.js');
 process.on('uncaughtException', e => stop('LỖI: ' + String(e.message || e).slice(0, 1500)));
 if (!fs.existsSync(HF) || !fs.existsSync(S2M)) stop('Chưa có bộ máy dựng phim. Chạy cai_thu_vien.py.');

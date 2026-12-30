@@ -65,7 +65,7 @@ Muốn dùng bộ khác, cứ nói tên, ví dụ "dùng bộ giọng ... thay V
 
 ### Máy sẽ thay đổi những gì
 
-- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `hyperframes-may` (bộ máy dựng phim, khoảng 500 MB). Video cũng nằm ở đây.
+- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `hyperframes-video` (bộ máy dựng phim, khoảng 500 MB). Video cũng nằm ở đây.
 - Skill được đặt vào `.claude\skills\hyperframes-threejs-ffmpeg-video` (Claude Code) hoặc `.agents\skills\hyperframes-threejs-ffmpeg-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `skill-cu` ở thư mục cài.
 - seek2mp4 ghi kết quả tự thử vào `AppData\Local\seek2mp4`. Nếu HyperFrames cần trình duyệt riêng, nó để ở `.cache\hyperframes`.
 - Không gửi số liệu sử dụng: phần thống kê của HyperFrames được tắt.
@@ -146,8 +146,8 @@ Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong S
 | `winget` không được nhận ra | Cài **App Installer** từ Microsoft Store, hoặc tải công cụ từ trang chính thức của nó |
 | "Không tải được từ GitHub", "Không cài được VieNeu", "Không tải được mô hình giọng" | Kiểm tra mạng, tắt VPN hoặc proxy nếu có, rồi bảo AI cài tiếp |
 | "Ổ đĩa còn ... GB" | Dọn ổ đĩa, hoặc chọn thư mục ở ổ khác |
-| "đã có nhưng không phải bộ máy của skill" | Thư mục bạn chọn có sẵn thư mục `hyperframes-may` khác. Chọn chỗ khác |
-| "npm không cài được", có chữ EBUSY hoặc EPERM | Đóng các cửa sổ đang mở thư mục `hyperframes-may` rồi cài tiếp |
+| "đã có nhưng không phải bộ máy của skill" | Thư mục bạn chọn có sẵn thư mục `hyperframes-video` khác. Chọn chỗ khác |
+| "npm không cài được", có chữ EBUSY hoặc EPERM | Đóng các cửa sổ đang mở thư mục `hyperframes-video` rồi cài tiếp |
 | "seek2mp4 không qua được bài tự thử" | Cập nhật driver card đồ họa rồi cài tiếp. Vẫn không được thì nhờ AI dựng bằng HyperFrames, chậm hơn |
 | "bộ máy còn nội dung bản đồ bị cấm" | Đừng dùng lúc này. Nhờ AI cài lại; vẫn báo thì mở Issues |
 | Gõ `/hyperframes-threejs-ffmpeg-video` không thấy skill | Mở cuộc trò chuyện mới, hoặc đóng hẳn ứng dụng rồi mở lại |
