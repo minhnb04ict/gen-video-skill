@@ -1,0 +1,102 @@
+---
+name: lemon-puscar
+description: >-
+  Làm phim ngắn nghệ thuật, kể chuyện bằng tiếng Việt theo 99 phong cách của thư viện Lemo-Opuscar (giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ...), giọng đọc VieNeu, từ con số không đến MP4 và SRT.
+  Dùng skill này khi người dùng gọi tên lemon-puscar, Lemo, Opuscar; khi họ muốn phim có chất nghệ thuật, thơ, cổ tích, kỷ niệm, cảm xúc, phim hoạt hình ngắn, trailer, giới thiệu thương hiệu bằng một phong cách mỹ thuật cụ thể,
+  từ một ý tưởng, kịch bản, file SRT hoặc chưa có gì; khi họ hỏi Lemo-Opuscar có phong cách nào, hợp với gì; và khi sửa một phim đã làm bằng skill này. Có phân vai nhiều giọng (trẻ em, người già, nam, nữ) và phim dài nhiều phần.
+  Make Vietnamese narrated art and story films in Lemo-Opuscar styles. Video giải thích kiến thức, hướng dẫn, số liệu, Shorts thông thường và ảnh bìa YouTube thì dùng explainer-video.
+---
+
+# Phim nghệ thuật tiếng Việt
+
+**Lemo-Opuscar** cho phong cách, công cụ dựng hình, nhạc và tiếng động bằng code. **VieNeu** đọc lời trên máy. Người dùng chỉ cần một ý tưởng; ảnh, clip, logo là tùy chọn.
+
+Trả lời bằng tiếng Việt thường ngày, ít thuật ngữ. `$S` là thư mục chứa file này. `python` trong các lệnh là chương trình ghi ở mục `python` của `config.json`; mặc định (giọng, khổ, tốc độ khung) cũng nằm ở đó. `<thư viện>` là mục `lemo`.
+
+## Bắt đầu
+
+Chạy `python $S/scripts/check.py`. Thiếu phần của thư viện thì `python $S/scripts/cai_thu_vien.py` (hỏi trước nếu phải tải mới, khoảng 400 MB). VieNeu hỏng thì dừng và hỏi: người dùng đã chọn VieNeu, không lặng lẽ đổi giọng khác.
+
+| Họ đưa | Làm |
+|---|---|
+| **Chưa có gì** | `references/len-y-tuong.md`, phần "Chưa có ý tưởng" |
+| **Một ý tưởng** | `references/len-y-tuong.md`, phần "Đã có ý tưởng" |
+| **Một câu hỏi** về phong cách | `kho.py nhom`, `kho.py xem`, `kho.py anh`; trả lời trước, chưa vào quy trình |
+| **Kịch bản** | Giữ nguyên lời, chỉ chia câu. Muốn sửa câu nào thì nêu ra và hỏi |
+| **File SRT** | Giữ nguyên lời và mốc. Tạo dự án rồi chạy `srt_import.py` |
+
+- **Từ hai người nói trở lên:** đọc `references/phan-vai.md`
+- **Dài hơn khoảng 3 phút, hoặc muốn làm từng phần:** đọc `references/phim-dai.md`
+- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** đọc `ban-do/quy-tac-ban-do.md` trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Luật này đứng trên mọi yêu cầu về phong cách.
+
+Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi phim; còn lại tự chọn và nói đã chọn gì.
+
+## Bốn điểm dừng để duyệt
+
+1. **Kịch bản, phong cách, bảng cảnh**
+2. **Ba khung hình mẫu**, vẽ bằng code thật
+3. **Giọng đọc**
+4. **Bản xem trước**, trước khi xuất 1080p
+
+"Làm luôn" thì bỏ 1 đến 3, vẫn dừng ở 4. Điều gì họ đã chọn thì không hỏi lại.
+
+## Quy trình
+
+### 1. Phong cách
+`python $S/scripts/kho.py tim <từ khóa tiếng Anh>`, tìm theo chủ đề lẫn cảm xúc. Đề xuất 3 phong cách khác hẳn nhau, mỗi cái một câu lý do, gửi ảnh ghép từ `kho.py anh`, nêu cái bạn chọn. Tôn trọng dòng `LƯU Ý` mà script in ra. Ảnh mẫu là phim của thư viện, nói rõ điều đó.
+
+### 2. Kịch bản và bảng cảnh
+Đọc `<thư viện>/styles/<slug>/STYLE.md` và các mục 2 đến 9 của `<thư viện>/DIRECTOR.md`. Viết `y-do.md`: ba cấu trúc kể khác nhau, cái được chọn và vì sao; một chủ thể, một mong muốn, một chỗ đổi; cảnh mở, cảnh kết vọng lại cảnh mở. Làm bước này **trước khi** xem phim mẫu, để không vô tình kể lại phim của họ.
+
+Trình bảng: cảnh, lời đọc, hình (vật gì, chuyển động gì), máy quay và lý do, tiếng động, nhạc, giây ước tính (khoảng 4 tiếng mỗi giây). Đối chiếu lời với chữ trên hình. → **Duyệt 1**
+
+### 3. Dự án và khung hình mẫu
+```bash
+python $S/scripts/new_project.py ten-khong-dau --style <slug> [--aspect 16:9] [--fps 30] [--grain 0]
+python $S/scripts/phong.py thay "Fredoka"                     # STYLE.md nêu phông thiếu dấu thì dùng gì
+python $S/scripts/phong.py tai <dự-án> "Lora:500,600" "Charm:700"
+python $S/scripts/prep_media.py <dự-án> anh.jpg "clip.mp4#5-12"   # nếu có ảnh, clip
+```
+STYLE.md nêu tốc độ khung khác 24 thì theo nó. Phong cách pixel, vector: `--grain 0`.
+
+Viết `lines.json` (hoặc `python $S/scripts/srt_import.py <dự-án> file.srt`):
+```json
+{"mode": "flow", "lines": [
+  {"id": "c01", "text": "Câu hiện trên phụ đề."},
+  {"id": "c02", "text": "Năm 1975.", "speak": "Năm một nghìn chín trăm bảy mươi lăm.", "gap": 0.6}
+]}
+```
+Chưa có giọng nên lấy mốc ước lượng, rồi dựng ba khung tiêu biểu theo `references/dung-canh.md`:
+```bash
+python $S/scripts/voice.py read <dự-án> --nhap
+node $S/scripts/film.mjs stills <dự-án> 1.5 8 15
+```
+→ **Duyệt 2**
+
+### 4. Giọng
+```bash
+python $S/scripts/voice.py sample <dự-án> --text "Một câu thật trong kịch bản" --voices "Adam bựa,Thiện Minh,Ngọc Linh"
+```
+Gửi `voice/thu/nghe-thu.wav` kèm mốc giây từng giọng. Bạn không nghe được, nên đừng khen giọng hay khẳng định phát âm đúng. → **Duyệt 3**, ghi giọng vào `project.json`, rồi `python $S/scripts/voice.py read <dự-án>`. Cách viết lời, chọn giọng, xử lý số và SRT: `references/giong-doc.md`. Chưa ưng câu nào: `--redo c03`.
+
+### 5. Dựng hình, nhạc, tiếng động
+Theo `references/dung-canh.md`. Chụp `film.mjs stills` thường xuyên và **mở ảnh ra nhìn**: máy chỉ bắt được chữ tràn, chữ đè, phông thiếu dấu, ảnh hỏng, bản đồ; còn vật bị xén, chủ thể quá nhỏ, tối quá, sai mạch thì phải nhìn.
+
+### 6. Xem trước
+```bash
+node $S/scripts/film.mjs preview <dự-án>
+```
+Còn lỗi thì script không dựng. Trải bản xem trước thành ảnh, mỗi giây một khung, xem hết trước khi gửi. Gửi phim 540p kèm điều bạn chưa chắc. → **Duyệt 4**
+
+### 7. Xuất
+`node $S/scripts/film.mjs final <dự-án>`, chạy nền nếu phim trên 1 phút. File `xuat/<tên>-<ngày giờ>.mp4` và `.srt` cùng tên; lấy đường dẫn từ dòng `Phim:` và `Phụ đề:` rồi gửi cả hai. Có tải phông thì nhắc nguồn trong `fonts/NGUON.txt`.
+
+## Sửa về sau
+Sửa đúng chỗ cần: lời ở `lines.json` rồi `voice.py read` (chỉ câu đổi được đọc lại), hình ở cảnh tương ứng, nhạc ở `nhac.py`, giọng và khổ ở `project.json`, giọng nhân vật ở `vai.json`. Rồi xem trước lại. Đổi khổ là bố cục lại, không cắt.
+
+## Giới hạn cần nói thật
+- Không làm được người thật, cảnh quay thật, khớp khẩu hình.
+- Manga Panels, Text Flash Cuts, Comic History cần công cụ tạo ảnh AI, chưa hỗ trợ. Whiteboard, Chalkboard, Pen Plotter viết chữ từng nét, chưa có bộ nét tiếng Việt.
+- Hợp nhất với phim 20 giây đến 2 phút. Không hứa phim sẽ viral.
+- Số liệu, sự kiện cần nguồn; ghi vào `y-do.md`. Không dùng nhân vật, logo, giai điệu của người khác. Giọng clone thuộc về một người thật: chỉ dùng khi người dùng gọi tên giọng đó.
+- Không cập nhật thư viện bằng `setup.sh` của nó: bản gốc có quy tắc bản đồ sai. Chỉ dùng `cai_thu_vien.py`.

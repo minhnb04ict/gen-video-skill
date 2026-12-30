@@ -9,6 +9,7 @@ Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
 | [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.0 |
+| [`/lemon-puscar`](skills/lemon-puscar/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.0 |
 
 <!-- HET-DANH-SACH -->
 

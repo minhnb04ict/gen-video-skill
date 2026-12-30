@@ -1,0 +1,14 @@
+{
+  "lemo": "",
+  "vieneu": "",
+  "python": "",
+  "videos": "",
+  "ideas": "",
+  "defaults": {
+    "voice": "Adam bựa",
+    "aspect": "9:16",
+    "fps": 24,
+    "grain": 2,
+    "captions": true
+  }
+}
