@@ -1,5 +1,5 @@
 ﻿<#
-  Cài skill lemon-puscar cho Claude Code trên Windows.
+  Cài skill lemo-opuscar-video cho Claude Code trên Windows.
   Chạy cai-dat.bat, hoặc:  powershell -ExecutionPolicy Bypass -File cai-dat.ps1 -Thu-muc D:\GenVideo
   Chạy lại được nhiều lần: phần nào đã xong thì bỏ qua.
 #>
@@ -63,7 +63,7 @@ $env:HF_HOME = "$vieneu\models"; $env:HF_HUB_DISABLE_SYMLINKS_WARNING = '1'; $en
 Chay 'Không tải được mô hình giọng. Kiểm tra mạng rồi chạy lại.' $vpy @((Join-Path $PSScriptRoot 'tai-mo-hinh.py'))
 
 Buoc '4/6 Đặt skill vào Claude Code'
-$dich = Join-Path $ThuMucSkill 'lemon-puscar'
+$dich = Join-Path $ThuMucSkill 'lemo-opuscar-video'
 New-Item -ItemType Directory -Force $ThuMucSkill | Out-Null
 $cu = Get-Item $dich -Force -ErrorAction SilentlyContinue
 if ($cu -and $cu.LinkType) { Write-Host "Gỡ liên kết cũ (thư mục $($cu.Target) vẫn còn nguyên)."; [IO.Directory]::Delete($dich, $false) }
@@ -81,5 +81,5 @@ Chay 'Chưa cài xong thư viện. Xem dòng báo ở trên, kiểm tra mạng r
 Buoc '6/6 Kiểm tra'
 Chay 'Còn thiếu thành phần, xem các dòng THIẾU ở trên.' $vpy @('-X', 'utf8', '-B', "$dich\scripts\check.py")
 Chay 'VieNeu chưa đọc được.' $vpy @('-X', 'utf8', '-B', "$dich\scripts\voice.py", 'list')
-Write-Host "`nCÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /lemon-puscar" -ForegroundColor Green
+Write-Host "`nCÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /lemo-opuscar-video" -ForegroundColor Green
 Write-Host "Video sẽ nằm trong $ThuMuc. Đừng đổi tên hay di chuyển thư mục này."

@@ -1,8 +1,8 @@
 ---
-name: lemon-puscar
+name: lemo-opuscar-video
 description: >-
   Làm phim ngắn nghệ thuật, kể chuyện bằng tiếng Việt theo 99 phong cách của thư viện Lemo-Opuscar (giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ...), giọng đọc VieNeu, từ con số không đến MP4 và SRT.
-  Dùng skill này khi người dùng gọi tên lemon-puscar, Lemo, Opuscar; khi họ muốn phim có chất nghệ thuật, thơ, cổ tích, kỷ niệm, cảm xúc, phim hoạt hình ngắn, trailer, giới thiệu thương hiệu bằng một phong cách mỹ thuật cụ thể,
+  Dùng skill này khi người dùng gọi tên lemo-opuscar-video, Lemo, Opuscar; khi họ muốn phim có chất nghệ thuật, thơ, cổ tích, kỷ niệm, cảm xúc, phim hoạt hình ngắn, trailer, giới thiệu thương hiệu bằng một phong cách mỹ thuật cụ thể,
   từ một ý tưởng, kịch bản, file SRT hoặc chưa có gì; khi họ hỏi Lemo-Opuscar có phong cách nào, hợp với gì; và khi sửa một phim đã làm bằng skill này. Có phân vai nhiều giọng (trẻ em, người già, nam, nữ) và phim dài nhiều phần.
   Make Vietnamese narrated art and story films in Lemo-Opuscar styles. Video giải thích kiến thức, hướng dẫn, số liệu, Shorts thông thường và ảnh bìa YouTube thì dùng explainer-video.
 ---

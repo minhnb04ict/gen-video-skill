@@ -1,4 +1,4 @@
-# lemon-puscar: phim ngắn nghệ thuật tiếng Việt
+# lemo-opuscar-video: phim ngắn nghệ thuật tiếng Việt
 
 Một skill trong bộ [**Gen Video Skill**](https://github.com/minhnb04ict/gen-video-skill).
 
@@ -47,8 +47,8 @@ Máy đã có Python bản khác vẫn cần thêm 3.12. Hai bản nằm cạnh 
 
 ### Bước 1. Tải về
 
-- **Cách dễ nhất:** vào mục [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file có tên bắt đầu bằng `lemon-puscar-v`.
-- Nếu chưa có bản nào trong Releases: ở [trang chính của repo](https://github.com/minhnb04ict/gen-video-skill), bấm nút xanh **Code → Download ZIP**. Sau khi giải nén, mở thư mục `skills\lemon-puscar`.
+- **Cách dễ nhất:** vào mục [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file có tên bắt đầu bằng `lemo-opuscar-video-v`.
+- Nếu chưa có bản nào trong Releases: ở [trang chính của repo](https://github.com/minhnb04ict/gen-video-skill), bấm nút xanh **Code → Download ZIP**. Sau khi giải nén, mở thư mục `skills\lemo-opuscar-video`.
 
 ### Bước 2. Giải nén
 
@@ -82,7 +82,7 @@ Bộ cài hỏi muốn cài vào đâu. Bấm **Enter** để dùng thư mục `
 Bộ cài chạy sáu phần, từ `1/6` đến `6/6`, và tải tổng cộng khoảng 1 GB. Đứt mạng thì chạy lại `cai-dat.bat` với đúng thư mục đó, phần đã xong được bỏ qua. Khi thấy dòng này là xong:
 
 ```text
-CÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /lemon-puscar
+CÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /lemo-opuscar-video
 ```
 
 ### Cài bằng dòng lệnh
@@ -91,30 +91,30 @@ Dành cho người quen dùng Git:
 
 ```powershell
 git clone https://github.com/minhnb04ict/gen-video-skill.git
-cd gen-video-skill\skills\lemon-puscar
+cd gen-video-skill\skills\lemo-opuscar-video
 powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -Thu-muc D:\GenVideo
 ```
 
 ### Bộ cài thay đổi gì trên máy
 
 - Tạo hai thư mục `lemo-opuscar` (thư viện phong cách) và `vieneu` (giọng đọc) trong thư mục bạn chọn.
-- Đặt skill vào `C:\Users\<tên bạn>\.claude\skills\lemon-puscar`. Nếu ở đó đã có skill trùng tên, bản cũ được cất vào thư mục cài.
+- Đặt skill vào `C:\Users\<tên bạn>\.claude\skills\lemo-opuscar-video`. Nếu ở đó đã có skill trùng tên, bản cũ được cất vào thư mục cài.
 - Không sửa Python hay các chương trình khác của bạn.
 
 **Đừng đổi tên hay di chuyển thư mục cài.** Lỡ rồi thì chạy lại bộ cài và chọn vị trí mới.
 
 ## Dùng lần đầu
 
-Mở một **cuộc trò chuyện mới** trong Claude Code, gõ `/lemon-puscar` rồi nói điều bạn muốn:
+Mở một **cuộc trò chuyện mới** trong Claude Code, gõ `/lemo-opuscar-video` rồi nói điều bạn muốn:
 
 | Bạn đang có | Thử nói |
 |---|---|
-| Chưa có gì | `/lemon-puscar Tôi chưa có ý tưởng, gợi ý giúp tôi` |
-| Một ý tưởng | `/lemon-puscar Làm phim 30 giây về chiếc xe đạp cũ của bố` |
-| Kịch bản | `/lemon-puscar Dựng video từ kịch bản này: ...` |
-| File SRT | `/lemon-puscar Biến file D:\phu-de.srt thành video` |
+| Chưa có gì | `/lemo-opuscar-video Tôi chưa có ý tưởng, gợi ý giúp tôi` |
+| Một ý tưởng | `/lemo-opuscar-video Làm phim 30 giây về chiếc xe đạp cũ của bố` |
+| Kịch bản | `/lemo-opuscar-video Dựng video từ kịch bản này: ...` |
+| File SRT | `/lemo-opuscar-video Biến file D:\phu-de.srt thành video` |
 | Ảnh, clip | Thêm vào câu trên: `dùng các ảnh trong D:\anh-du-lich` |
-| Một câu hỏi | `/lemon-puscar Có phong cách nào hợp với chuyện cổ tích ban đêm?` |
+| Một câu hỏi | `/lemo-opuscar-video Có phong cách nào hợp với chuyện cổ tích ban đêm?` |
 
 Skill dừng bốn lần để bạn quyết định:
 
@@ -147,7 +147,7 @@ Phần đã tải được giữ lại. Đừng cập nhật thư viện bằng 
 ## Gỡ cài đặt
 
 1. Chép các video muốn giữ ra chỗ khác.
-2. Xóa `C:\Users\<tên bạn>\.claude\skills\lemon-puscar`.
+2. Xóa `C:\Users\<tên bạn>\.claude\skills\lemo-opuscar-video`.
 3. Xóa thư mục cài.
 
 Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong Settings của Windows nếu không cần.
@@ -162,11 +162,11 @@ Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong S
 | "Ổ đĩa chỉ còn ... GB" | Dọn ổ đĩa, hoặc chọn thư mục ở ổ khác |
 | "đã có nhưng không phải thư viện Lemo-Opuscar" | Thư mục bạn chọn có sẵn thư mục `lemo-opuscar` khác. Chọn chỗ khác |
 | "Chưa gỡ sạch quy tắc bản đồ cũ" | Đừng dùng thư viện lúc này. Chạy lại bộ cài; vẫn báo thì mở Issues |
-| Gõ `/lemon-puscar` không thấy skill | Mở cuộc trò chuyện mới, hoặc đóng hẳn Claude Code rồi mở lại |
+| Gõ `/lemo-opuscar-video` không thấy skill | Mở cuộc trò chuyện mới, hoặc đóng hẳn Claude Code rồi mở lại |
 | Skill báo thiếu VieNeu hay thư viện | Thư mục cài đã bị đổi tên hoặc di chuyển. Chạy lại bộ cài |
 | Giọng đọc sai một từ hoặc con số | Nhờ Claude đổi cách đọc riêng câu đó, ví dụ "câu 3 đọc là hai phẩy năm" |
 
-Vẫn chưa được thì mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi `lemon-puscar` ở đầu tiêu đề và dán nội dung cửa sổ cài đặt hoặc thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
+Vẫn chưa được thì mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi `lemo-opuscar-video` ở đầu tiêu đề và dán nội dung cửa sổ cài đặt hoặc thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
 
 ## Giấy phép
 
