@@ -1,0 +1,13 @@
+# Sản phẩm và dữ liệu riêng, không đưa lên
+__pycache__/
+*.pyc
+*.zip
+*.mp4
+*.wav
+*.srt
+node_modules/
+.env
+y-tuong.md
+# Thành phần lớn mà bộ cài tự tải
+/vieneu/
+/explainer-video/

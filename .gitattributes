@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Giữ nguyên từng byte: Windows cần CRLF, PowerShell 5.1 cần BOM
+*.bat -text
+*.ps1 -text

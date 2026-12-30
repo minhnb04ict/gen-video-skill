@@ -1,0 +1,18 @@
+"""Kiểm tra tài nguyên. Chỉ đọc, không cài gì. Thoát mã 1 nếu thiếu thứ bắt buộc."""
+from common import *
+import shutil, subprocess
+E = pathlib.Path(CONFIG['engine']); V = pathlib.Path(CONFIG['vieneu']); bad = 0
+def row(name, ok, info=''):
+    global bad; bad += not ok; print(('CÓ    ' if ok else 'THIẾU ') + name + (f' · {info}' if info else ''))
+row('Explainer Video', (E/'core/runtime/stage.js').exists(), str(E))
+row('Thư viện three', (E/'node_modules/three/package.json').exists(), 'nếu thiếu: chạy npm install trong thư mục engine')
+row('Style', (E/'styles').is_dir(), f"{len([d for d in (E/'styles').glob('*') if d.is_dir()]) if (E/'styles').is_dir() else 0} mẫu")
+row('VieNeu', VIENEU_PY.exists() and (V/'models/hub').is_dir(), str(V))
+for t in ('node', 'ffmpeg', 'ffprobe'): row(t, bool(shutil.which(t)), shutil.which(t) or 'mở lại ứng dụng nếu vừa cài xong')
+pf = [os.environ.get(k, '') for k in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA')]
+row('Chrome/Edge', any((pathlib.Path(p)/x).exists() for p in pf if p for x in ('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')))
+for m in ('numpy', 'scipy', 'PIL'):
+    try: __import__(m); row('Python ' + m, True)
+    except ImportError: row('Python ' + m, False, 'dùng python ghi trong config.json, hoặc cài numpy scipy pillow')
+print(f"Còn trống: {shutil.disk_usage(CONFIG['videos']).free/2**30:.0f} GB")
+sys.exit(bool(bad))

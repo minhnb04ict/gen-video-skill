@@ -1,0 +1,70 @@
+"""Phần dùng chung: cấu hình, đọc/ghi SRT, ngắt phụ đề tiếng Việt theo cụm."""
+import json, re, pathlib, sys, os
+for s in (sys.stdout, sys.stderr): s.reconfigure(encoding='utf-8', errors='replace')
+SKILL = pathlib.Path(__file__).resolve().parents[1]
+CONFIG = json.loads((SKILL / 'config.json').read_text('utf-8'))
+VIENEU_PY = pathlib.Path(CONFIG['vieneu']) / 'env/Scripts/python.exe'
+# Có thể ngắt TRƯỚC các từ nối này mà không xé đôi từ ghép ("tiếng / Việt").
+BEFORE = set('và nhưng mà thì là để vì nên nếu khi với của cho trong ngoài trên dưới từ đến bằng như hoặc hay rồi sẽ đã đang không chỉ còn cũng được bị do tại theo về lúc sau trước những các mỗi bao ngay này mình bạn'.split())
+
+def clean(text): return re.sub(r'\s+', ' ', text.replace('|', ' ')).strip()
+
+def split_caption(text, limit=38):
+    """Chia thành các dòng <= limit ký tự. Dấu | trong lời là chỗ ngắt do người viết chỉ định."""
+    out = []
+    # Câu mới luôn sang dòng phụ đề mới.
+    for part in re.split(r'\||(?<=[.!?…])(?<!TP\.)(?<![A-ZĐ]\.)\s+(?=["“‘(]?[^\W\d_])', text):
+        w = part.split()
+        if not w: continue
+        n = len(w); best = [(0, None)] + [(1e9, None)] * n
+        for j in range(1, n + 1):
+            for i in range(j - 1, -1, -1):
+                size = len(' '.join(w[i:j]))
+                if size > limit and j - i > 1: break
+                cost = best[i][0] + 6 + ((limit - size) / limit) ** 2 * 5
+                if j < n:
+                    if re.search(r'[.!?…]["”’]?$', w[j - 1]): cost -= 6
+                    elif re.search(r'[,;:–—]$', w[j - 1]): cost -= 4
+                    elif w[j].lower().strip('"“') not in BEFORE: cost += 9
+                    if w[j - 1].lower() in BEFORE: cost += 5
+                    if j - i == 1: cost += 10
+                if cost < best[j][0]: best[j] = (cost, i)
+        cuts, j = [], n
+        while j: cuts.append(' '.join(w[best[j][1]:j])); j = best[j][1]
+        out += cuts[::-1]
+    return out
+
+def doubtful_breaks(text, limit=38):
+    """Chỗ ngắt không nằm ở dấu câu, từ nối hay dấu |: có thể xé đôi từ ghép, cần người viết nhìn lại."""
+    out = []
+    for part in text.split('|'):
+        p = split_caption(part, limit)
+        out += [f'{a} / {b}' for a, b in zip(p, p[1:]) if not re.search(r'[.!?…,;:–—]["”’]?$', a) and b.split()[0].lower() not in BEFORE]
+    return out
+
+def time_captions(text, start, end, limit=38):
+    parts = split_caption(text, limit); total = sum(len(p.split()) + 0.5 for p in parts); t = start; out = []
+    for p in parts:
+        d = (end - start) * (len(p.split()) + 0.5) / total
+        out.append({'start': round(t, 3), 'end': round(t + d, 3), 'text': p}); t += d
+    return out
+
+def stamp(s):
+    ms = round(s * 1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
+
+def write_srt(cues, path):
+    pathlib.Path(path).write_text('\n'.join(f"{i}\n{stamp(c['start'])} --> {stamp(c['end'])}\n{c['text']}\n" for i, c in enumerate(cues, 1)), 'utf-8')
+
+def read_srt(path):
+    raw = pathlib.Path(path).read_bytes()
+    for enc in ('utf-8-sig', 'utf-16', 'cp1258'):
+        try: text = raw.decode(enc); break
+        except UnicodeError: continue
+    sec = lambda h, m, s, ms: int(h or 0) * 3600 + int(m) * 60 + int(s) + int(ms.ljust(3, '0')[:3]) / 1000
+    ts = r'(?:(\d+):)?(\d+):(\d+)[,.](\d+)'; cues = []
+    for block in re.split(r'\n\s*\n', text.replace('\r\n', '\n').strip()):
+        m = re.search(ts + r'\s*-->\s*' + ts + r'[^\n]*\n?', block)
+        if not m: continue
+        body = re.sub(r'<[^>]+>|\{\\[^}]+\}', '', block[m.end():]); body = re.sub(r'\s+', ' ', body).strip()
+        if body: cues.append({'start': sec(*m.groups()[:4]), 'end': sec(*m.groups()[4:]), 'text': body})
+    return sorted(cues, key=lambda c: c['start'])

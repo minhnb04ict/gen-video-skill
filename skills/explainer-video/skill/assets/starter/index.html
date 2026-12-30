@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Video</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  // Khung khởi đầu. Mỗi câu đọc trong timeline.json là một cảnh; hình đi theo giờ thật của giọng.
+  // Thay phần SCENES bằng cảnh dựng theo style-goc/index.html.
+  import { ExplainerStage } from '/core/runtime/stage.js';
+  import { lerp, smootherstep, smoothstep } from '/core/runtime/motion.js';
+  import { loadMedia } from './lib/media.js';
+
+  const get = f => fetch(f).then(r => r.json());
+  const [pj, tl] = await Promise.all([get('./project.json'), get('./timeline.json')]);
+  const line = id => tl.lines.find(l => l.id === id);
+  const stage = new ExplainerStage({
+    id: pj.name, title: pj.name, duration: tl.duration, fps: pj.fps, aspect: pj.aspect, bg: '#F4F1EA', lang: 'vi',
+    bgm: pj.bgm, captions: tl.captions,
+    events: tl.lines.slice(1).map(l => ({ t: Math.max(0, l.start - 0.2), sfx: 'whoosh', gain: 0.35 })),
+  });
+  const media = await loadMedia(stage);
+  const FONT = '"Segoe UI", Inter, Arial, sans-serif';   // có đủ dấu tiếng Việt
+
+  // u: 0..1 trong cảnh, s: số giây kể từ đầu cảnh.
+  const SCENES = {};
+
+  stage.start((t, st) => {
+    const { ctx, W, H, safe } = st;
+    ctx.fillStyle = '#F4F1EA'; ctx.fillRect(0, 0, W, H);
+    // Cảnh kéo dài đến lúc câu kế tiếp bắt đầu, nên không có khoảng trống giữa hai câu.
+    let i = tl.lines.findIndex((l, k) => t < (tl.lines[k + 1]?.start ?? Infinity));
+    const l = tl.lines[i], from = i ? l.start : 0, to = tl.lines[i + 1]?.start ?? tl.duration;
+    const s = t - from, u = s / (to - from);
+    if (SCENES[l.id]) SCENES[l.id]({ t, s, u, line: l, st, ctx, W, H, safe });
+    else {
+      const items = Object.keys(media.items), id = items[i % Math.max(1, items.length)];
+      if (id) media.draw(id, { x: safe.left, y: safe.top + safe.h * 0.30, w: safe.w, h: safe.h * 0.48, time: s, zoom: 1 + 0.05 * u, radius: 28, border: 14, shadow: 40 });
+      st.drawParagraph(l.text, safe.left, safe.top + 90, safe.w, 92, { size: 72, weight: 800, color: '#18181B', family: FONT, alpha: i ? smoothstep(0, 0.35, s) : 1 });
+    }
+    if (pj.captions) st.drawCaptions(t, tl.captions, { size: st.isPortrait ? 44 : 40 });
+  });
+</script>
+</body>
+</html>

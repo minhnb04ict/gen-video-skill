@@ -1,0 +1,7 @@
+{
+  "ten": "explainer-video",
+  "phien_ban": "1.0",
+  "mo_ta": "Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt",
+  "cong_cu": "Explainer Video, VieNeu-TTS",
+  "xoa_trong_config": ["engine", "vieneu", "python", "videos", "ideas"]
+}

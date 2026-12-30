@@ -1,0 +1,114 @@
+---
+name: explainer-video
+description: >-
+  Làm video giải thích, Shorts/Reels/TikTok hoặc video YouTube bằng tiếng Việt từ con số không đến MP4, dùng Explainer Video để dựng hình và VieNeu để đọc lời.
+  Dùng skill này mỗi khi người dùng muốn làm video, dựng video, lên ý tưởng video, viết kịch bản video, biến kịch bản hoặc file SRT thành video,
+  thêm giọng đọc tiếng Việt, ghép ảnh/clip thành video có lời, hoặc sửa một video đã làm bằng skill này, kể cả khi họ chưa có ý tưởng
+  ("làm video đi, chưa biết làm gì") và không nhắc tên skill. Make Vietnamese narrated explainer videos from an idea, script, SRT, images or clips, or from no idea at all.
+  Cũng dùng khi họ hỏi về kho Explainer Video: có style nào, chủ đề này hợp style nào, style X trông ra sao, kênh nào làm kiểu này, làm được hiệu ứng gì, mở đầu sao cho cuốn; và khi cần ảnh bìa (thumbnail). Không dùng để chỉ cắt ghép clip có sẵn hay tạo cảnh người thật bằng AI.
+---
+
+# Làm video
+
+Biến bất cứ thứ gì người dùng đang có thành video có giọng đọc tiếng Việt. **Explainer Video** dựng hình bằng code, **VieNeu** đọc lời trên máy, ảnh/clip của người dùng được lồng vào khi có.
+
+Trả lời bằng ngôn ngữ của người dùng, lời thường, ít thuật ngữ. Đường dẫn và mặc định (giọng, khổ, nhạc) nằm trong `config.json`; khi họ muốn đổi mặc định lâu dài thì sửa file đó. `$S` dưới đây là thư mục chứa SKILL.md này. Trong các lệnh bên dưới, `python` nghĩa là chương trình ghi ở mục `python` của `config.json`: nó có sẵn mọi thư viện cần dùng, còn `python` hay `python3` của hệ thống có thể thiếu hoặc chỉ mở Microsoft Store.
+
+## Bắt đầu
+
+Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu VieNeu hỏng, dừng và hỏi: người dùng đã chọn VieNeu, nên không lặng lẽ đổi sang giọng khác.
+
+Rồi xem họ đang có gì:
+
+| Họ đưa | Làm |
+|---|---|
+| **Chưa có gì** | Đọc `references/len-y-tuong.md`, phần "Chưa có ý tưởng" |
+| **Một ý tưởng hoặc chủ đề** | Đọc `references/len-y-tuong.md`, phần "Đã có ý tưởng" |
+| **Một câu hỏi** về kho, style, kênh tham khảo, cách làm | Đọc `references/hoi-kho.md`, trả lời trước, chưa vào quy trình |
+| **Kịch bản** | Giữ nguyên lời, chỉ chia câu và cảnh. Muốn sửa câu nào thì nêu ra và hỏi |
+| **File SRT** | Giữ nguyên lời và mốc thời gian. Sau khi tạo dự án, chạy `srt_import.py` |
+
+Ảnh, clip, logo, số liệu có thể đi kèm bất kỳ cách nào ở trên. Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi video; còn lại dùng mặc định và nói rõ đã chọn gì.
+
+## Các điểm dừng để duyệt
+
+Người dùng muốn nắm quyền quyết định, và sửa trên bảng cảnh rẻ hơn nhiều so với sửa phim đã dựng. Vì vậy dừng ở ba chỗ, chờ họ đồng ý:
+
+1. **Bảng cảnh** (kèm style và chỗ đặt ảnh/clip)
+2. **Giọng đọc**
+3. **Bản xem trước**, trước khi xuất 1080p
+
+Nếu họ nói "làm luôn", bỏ qua điểm 1 và 2 nhưng vẫn dừng ở 3. Họ đã chọn sẵn giọng hay style nào thì không hỏi lại điều đó.
+
+Giữa chừng họ có thể hỏi về kho bất cứ lúc nào: trả lời theo `references/hoi-kho.md` rồi quay lại đúng bước đang dở.
+
+## Quy trình
+
+### 1. Chọn style
+Tìm bằng `python $S/scripts/kho.py tim <từ khóa tiếng Anh>`. Đề xuất 3 style khác nhau, mỗi style một câu lý do, và gửi ảnh mẫu ghép bằng `kho.py anh <id> <id> <id>`. Nêu style bạn chọn. Ưu tiên style hợp nội dung và còn đọc được trên khổ đã chọn.
+
+### 2. Tạo dự án
+```bash
+python $S/scripts/new_project.py ten-khong-dau --style <id> [--aspect 16:9] [--voice "Trúc Ly"] [--bgm none]
+```
+Mỗi video một thư mục riêng; repo engine giữ nguyên để cập nhật được. Demo của style được chép vào `style-goc/` để tham khảo và lấy code.
+
+### 3. Ảnh và clip (nếu có)
+```bash
+python $S/scripts/prep_media.py <dự-án> "anh.jpg" "clip.mp4" "clip.mp4#5-12"
+```
+`#5-12` chỉ lấy giây 5 đến 12; nên cắt vì mỗi giây clip là 30 ảnh. Xem `media/_xem.jpg` để biết từng file có gì rồi mới quyết định đặt vào cảnh nào. File gốc không bị sửa, tiếng gốc của clip bị bỏ.
+
+### 4. Lời đọc và bảng cảnh
+Viết `lines.json`, mỗi câu đọc một mục:
+```json
+{"mode": "flow", "lines": [
+  {"id": "c01", "text": "Câu hiện trên phụ đề."},
+  {"id": "c02", "text": "Doanh thu tăng 25%.", "speak": "Doanh thu tăng hai mươi lăm phần trăm.", "gap": 0.6}
+]}
+```
+Có SRT thì để `python $S/scripts/srt_import.py <dự-án> file.srt` tạo file này. Cách viết lời dễ đọc, `speak` và `|`: xem `references/giong-doc.md`.
+
+Ghi `canh.md` và trình cho người dùng bảng: cảnh, lời đọc, hình ảnh (cụ thể: vật gì, chuyển động gì, chữ gì trên hình), ảnh/clip dùng, thời gian ước tính (khoảng 4 tiếng mỗi giây). Trước khi trình, đối chiếu **lời đọc với chữ trên hình**: video đầu tiên từng nói "tuần này" trong khi màn hình ghi "Weekend Plan". → **Chờ duyệt.**
+
+### 5. Giọng
+```bash
+python $S/scripts/voice.py sample <dự-án> --text "Một câu thật trong kịch bản" --voices "Adam bựa,Phạm Tuyên,Trúc Ly"
+```
+Gửi `voice/thu/nghe-thu.wav` kèm mốc giây của từng giọng. Bạn không nghe được âm thanh, nên đừng khen giọng hay khẳng định phát âm đúng; người dùng là người duyệt. → **Chờ chọn**, ghi giọng vào `project.json`, rồi:
+```bash
+python $S/scripts/voice.py read <dự-án>
+```
+Lệnh này tạo `voice/voice.wav`, `timeline.json` và `phu-de.srt`. Đọc xong mới dựng hình, vì độ dài thật của giọng quyết định thời gian cảnh. Mã thoát 2 nghĩa là có câu quá dài so với mốc SRT: đưa danh sách cho người dùng chọn cách xử lý. Mỗi lần đọc ngữ điệu một khác; chưa ưng câu nào thì `--redo c03`, các câu khác giữ nguyên.
+
+### 6. Dựng cảnh
+Đọc `references/dung-canh.md` và `style-goc/STYLE.md`, rồi viết `SCENES` trong `index.html`. Khung mẫu chỉ hiện chữ và ảnh cho dễ kiểm tra; phim thật cần hình ảnh kể được nội dung của từng câu theo đúng style đã duyệt.
+
+Xem ngay khi dựng, từng ảnh một:
+```bash
+node $S/scripts/film.mjs stills <dự-án> [giây ...]
+```
+Lệnh này báo chữ bị cắt/đè, lỗi trang, ảnh/clip không nạp được, ảnh bị cắt. Công cụ không nhìn thấy chữ vẽ trong màn hình 3D hay canvas phụ, nên mở ảnh ra tự soát: dấu tiếng Việt, chữ khớp lời, vật thể có bị xén, có khoảng trống vô nghĩa không.
+
+### 7. Xem trước
+```bash
+node $S/scripts/film.mjs preview <dự-án>
+```
+Gửi phim 540p và ba ảnh đầu/giữa/cuối, kèm những điểm bạn chưa chắc. → **Chờ duyệt.**
+
+### 8. Xuất
+```bash
+node $S/scripts/film.mjs final <dự-án>
+```
+Phim dài trên 1 phút thì chạy nền. File mang tên video kèm ngày giờ xuất viết liền, ví dụ `xuat/vi-sao-hoang-hon-do-20261230124105.mp4` và `.srt` cùng tên, nên mỗi lần xuất là một file mới, không đè bản cũ. Lấy đường dẫn đúng từ dòng `Phim:` và `Phụ đề:` rồi gửi cả hai.
+
+Chỉ làm ảnh bìa khi được yêu cầu, theo `skills/explainer-video/references/thumbnails.md` trong thư mục engine.
+
+## Sửa về sau
+Mở lại thư mục dự án, sửa đúng phần cần sửa: lời ở `lines.json` rồi `voice.py read` (chỉ câu đổi được đọc lại), hình ở cảnh tương ứng trong `index.html`, giọng/nhạc/khổ trong `project.json`. Đổi khổ là bố cục lại cho khổ mới, không cắt từ bản cũ. Sau đó xem trước lại.
+
+## Giữ đúng sự thật
+- Số liệu, sự kiện, trích dẫn cần nguồn; ghi vào `canh.md`. Không tìm được thì nói, đừng tự đặt số.
+- Không hứa video sẽ viral.
+- Phim nhắm 15 giây đến 3 phút. Dài hơn thì đề nghị chia phần.
+- Giọng clone thuộc về một người thật: chỉ dùng khi người dùng gọi tên giọng đó.
