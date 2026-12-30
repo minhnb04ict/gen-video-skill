@@ -16,9 +16,9 @@ Trả lời bằng ngôn ngữ của người dùng, lời thường, ít thuậ
 
 ## Bắt đầu
 
-Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB, họ đồng ý thì chạy `scripts/cai_dat.py --cho claude` (hoặc `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc: gợi ý VieNeu, họ muốn bộ khác thì theo `references/bo-giong-khac.md`. Đồng ý rồi thì chạy `scripts/cai_dat.py --cho claude --giong vieneu` (Codex: `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
 
-Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu VieNeu hỏng, dừng và hỏi: người dùng đã chọn VieNeu, nên không lặng lẽ đổi sang giọng khác.
+Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu Bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
 
 Rồi xem họ đang có gì:
 

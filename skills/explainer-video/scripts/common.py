@@ -4,6 +4,7 @@ for s in (sys.stdout, sys.stderr): s.reconfigure(encoding='utf-8', errors='repla
 SKILL = pathlib.Path(__file__).resolve().parents[1]
 CONFIG = json.loads((SKILL / 'config.json').read_text('utf-8'))
 VIENEU_PY = pathlib.Path(CONFIG['vieneu']) / 'env/Scripts/python.exe'
+BO_GIONG = CONFIG.get('bo_giong', '')   # trống: VieNeu. Khác: thư mục có ket_noi.py của bộ giọng người dùng chọn
 # Có thể ngắt TRƯỚC các từ nối này mà không xé đôi từ ghép ("tiếng / Việt").
 BEFORE = set('và nhưng mà thì là để vì nên nếu khi với của cho trong ngoài trên dưới từ đến bằng như hoặc hay rồi sẽ đã đang không chỉ còn cũng được bị do tại theo về lúc sau trước những các mỗi bao ngay này mình bạn'.split())
 

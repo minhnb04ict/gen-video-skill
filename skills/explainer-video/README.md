@@ -50,9 +50,15 @@ Mở **Claude Code** hoặc **Codex**, dán câu này:
 Cài skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
 ```
 
-AI sẽ hỏi bạn muốn đặt ở thư mục nào, tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải khoảng 1 GB. Bạn chỉ cần bấm đồng ý khi được hỏi. Đứt mạng thì bảo "cài tiếp", phần đã xong được bỏ qua.
+AI sẽ hỏi bạn muốn đặt ở thư mục nào và dùng giọng đọc nào, tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải khoảng 1 GB. Bạn chỉ cần bấm đồng ý khi được hỏi. Đứt mạng thì bảo "cài tiếp", phần đã xong được bỏ qua.
 
 Cài xong, mở **cuộc trò chuyện mới** và gõ `/explainer-video` (Claude Code) hoặc `$explainer-video` (Codex).
+
+### Giọng đọc
+
+Máy chưa có bộ giọng tiếng Việt thì AI gợi ý cài **VieNeu**: miễn phí, chạy trên máy, 25 giọng Bắc Trung Nam. Bạn đồng ý thì AI mới tải.
+
+Muốn dùng bộ khác, cứ nói tên, ví dụ "dùng bộ giọng ... thay VieNeu". AI sẽ tìm hiểu, cho bạn biết giấy phép và chi phí, rồi cài và nối vào skill nếu bộ đó đọc được tiếng Việt. Đổi sau khi cài cũng được. Bộ ngoài VieNeu chưa được thử sẵn, bạn cần nghe thử trước khi dùng.
 
 ### Máy sẽ thay đổi những gì
 
@@ -66,7 +72,7 @@ Cài xong, mở **cuộc trò chuyện mới** và gõ `/explainer-video` (Claud
 
 ```powershell
 git clone https://github.com/minhnb04ict/gen-video-skill.git
-python gen-video-skill\skills\explainer-video\scripts\cai_dat.py --cho claude --thu-muc D:\GenVideo
+python gen-video-skill\skills\explainer-video\scripts\cai_dat.py --cho claude --giong vieneu --thu-muc D:\GenVideo
 ```
 
 Đổi `claude` thành `codex` hoặc `ca-hai` nếu cần. Thêm `--kiem-tra` để chỉ xem máy còn thiếu gì.

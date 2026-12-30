@@ -1,6 +1,7 @@
-"""Giọng đọc VieNeu (offline). Chạy bằng Python thường, script tự gọi môi trường VieNeu.
+"""Giọng đọc: VieNeu (offline), hoặc bộ giọng khác người dùng đã chọn (mục bo_giong trong config.json).
 
   python voice.py list
+  python voice.py noi <thư mục bộ giọng>|vieneu   thử rồi chuyển skill sang bộ giọng đó, xem references/bo-giong-khac.md
   python voice.py sample <dự-án> --text "Một câu trong kịch bản" --voices "Adam bựa,Trúc Ly" [--takes 2]
   python voice.py vai <dự-án> [--vai "Cháu" --voices "Trúc Ly,Đoan Trang"]   nghe thử từng vai trong vai.json bằng câu thoại thật
   python voice.py read <dự-án> [--redo id1,id2] [--max-speed 1.15]
@@ -8,16 +9,56 @@
 read: đọc lines.json, ghi voice/voice.wav, timeline.json, phu-de.srt. Câu không đổi được dùng lại, không đọc lại.
 lines.json: {"mode":"flow","lines":[{"id":"c01","text":"...","speak":"cách đọc nếu khác chữ","gap":0.35,"vai":"Bà","phan":"p01"}]}"""
 from common import *
-import argparse, subprocess, hashlib, time
+import argparse, subprocess, hashlib, time, tempfile
 
-if pathlib.Path(sys.prefix).resolve() != VIENEU_PY.parents[1].resolve() or not sys.flags.utf8_mode:
-    if not VIENEU_PY.exists(): sys.exit(f'Không thấy VieNeu tại {CONFIG["vieneu"]}. Dừng lại và hỏi người dùng, không tự đổi sang giọng khác.')
-    sys.exit(subprocess.run([str(VIENEU_PY), '-X', 'utf8', __file__, *sys.argv[1:]], env={**os.environ, 'PYTHONUTF8': '1'}).returncode)
+PY = pathlib.Path(CONFIG['python'] or 'x') if BO_GIONG or 'noi' in sys.argv[1:2] else VIENEU_PY
+if pathlib.Path(sys.prefix).resolve() != PY.parents[1].resolve() or not sys.flags.utf8_mode:
+    if not PY.exists(): sys.exit(f'Không thấy {PY}. Bộ giọng đang dùng bị thiếu: dừng lại và hỏi người dùng, không tự đổi sang giọng khác.')
+    sys.exit(subprocess.run([str(PY), '-X', 'utf8', __file__, *sys.argv[1:]], env={**os.environ, 'PYTHONUTF8': '1'}).returncode)
 
 HOME = pathlib.Path(CONFIG['vieneu'])
 os.environ.update(HF_HOME=str(HOME/'models'), HF_HUB_OFFLINE='1')
 import numpy as np, soundfile as sf
 SR = 48000; _tts = None
+
+class BoKhac:
+    """Bộ giọng ngoài VieNeu, nói chuyện qua chay_bo_giong.py và ket_noi.py."""
+    def __init__(self, d):
+        self.d = pathlib.Path(d); f = self.d/'ket_noi.json'
+        if not f.is_file() or not (self.d/'ket_noi.py').is_file(): sys.exit(f'{d} thiếu ket_noi.json hoặc ket_noi.py. Xem references/bo-giong-khac.md.')
+        self.c = json.loads(f.read_text('utf-8-sig')); self.ten = self.c['ten']; py = pathlib.Path(self.c.get('python') or sys.executable); env = {k: v for k, v in os.environ.items() if k not in ('HF_HOME', 'HF_HUB_OFFLINE')}
+        if not py.is_absolute(): py = self.d/py
+        if not py.exists(): sys.exit(f'Bộ giọng {self.ten}: không thấy {py}')
+        thieu = []
+        for k in self.c.get('bien_khoa', []):   # khóa vừa đặt trong Windows chưa có ở ứng dụng đang mở
+            if not env.get(k):
+                try:
+                    import winreg
+                    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as h: env[k] = winreg.QueryValueEx(h, k)[0]
+                except (ImportError, OSError): thieu.append(k)
+        if thieu: sys.exit(f"Bộ giọng {self.ten} cần khóa API trong biến môi trường: {', '.join(thieu)}. Nhờ người dùng tự đặt, đừng xin khóa trong trò chuyện.")
+        self.log = tempfile.TemporaryFile('w+', encoding='utf-8', errors='replace')
+        self.p = subprocess.Popen([str(py), '-X', 'utf8', str(SKILL/'scripts/chay_bo_giong.py'), str(self.d.resolve())], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log, text=True, encoding='utf-8', env={**env, 'PYTHONUTF8': '1'})
+    def goi(self, **v):
+        try: self.p.stdin.write(json.dumps(v) + '\n'); self.p.stdin.flush(); r = self.p.stdout.readline()
+        except OSError: r = ''
+        if not r: self.log.seek(0); sys.exit(f'Bộ giọng {self.ten} dừng đột ngột: ' + self.log.read()[-800:])
+        r = json.loads(r)
+        if 'loi' in r: sys.exit(f"Bộ giọng {self.ten} báo lỗi: {r['loi']}\n{r['cho']}")
+        return r['ok']
+    def voices(self): return [tuple(x) for x in self.goi(viec='danh_sach')]
+    def infer(self, text, giong):
+        with tempfile.TemporaryDirectory() as t:
+            f = pathlib.Path(t)/'giong.wav'; self.goi(viec='doc', text=text, giong=giong, ra=str(f))
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
+            if r.returncode: sys.exit(f'Bộ giọng {self.ten} trả file âm thanh hỏng: ' + r.stderr.decode('utf-8', 'replace')[-300:])
+            return np.frombuffer(r.stdout, '<f4').copy()
+
+_khac = None
+def khac():
+    global _khac
+    if _khac is None and BO_GIONG: _khac = BoKhac(BO_GIONG)
+    return _khac
 
 def tts():
     global _tts
@@ -57,13 +98,13 @@ def mouth(a, rate=20):
     n = SR // rate; v = np.array([np.sqrt((a[i:i+n] ** 2).mean()) for i in range(0, len(a), n)]); return [round(float(x), 2) for x in np.clip(v / 0.2, 0, 1)]
 
 def known(voices):
-    ok = {str(i) for _, i in tts().list_preset_voices()} | set(clones()); bad = sorted(set(voices) - ok)
+    ok = {a for a, _ in khac().voices()} if BO_GIONG else {str(i) for _, i in tts().list_preset_voices()} | set(clones()); bad = sorted(set(voices) - ok)
     if bad: sys.exit(f"Không có giọng: {', '.join(bad)}. Xem voice.py list")
 
 def say(text, voice, k=None):
     """Đọc một câu, cắt khoảng lặng hai đầu, chỉnh to đều nhau."""
-    a = np.asarray(tts().infer(clean(text), voice=clones().get(voice, voice), apply_watermark=False), np.float32).reshape(-1)
-    if a.size < SR // 5 or not np.isfinite(a).all(): raise RuntimeError(f'VieNeu trả âm thanh không hợp lệ cho: {text[:50]}')
+    a = khac().infer(clean(text), voice) if BO_GIONG else np.asarray(tts().infer(clean(text), voice=clones().get(voice, voice), apply_watermark=False), np.float32).reshape(-1)
+    if a.size < SR // 5 or not np.isfinite(a).all() or np.abs(a).max() < 1e-3: raise RuntimeError(f'Bộ giọng trả âm thanh không hợp lệ cho: {text[:50]}')
     win = SR // 100; e = np.sqrt(np.convolve(a * a, np.ones(win) / win, 'same')); on = np.flatnonzero(e > e.max() * 0.03)
     a = a[max(0, on[0] - SR // 50): on[-1] + SR // 12].copy()
     f = SR // 200; a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
@@ -76,6 +117,7 @@ def faster(a, k):
     return np.frombuffer(r.stdout, '<f4').copy()
 
 def sample(o):
+    known([x.strip() for x in o.voices.split(',')])
     out = o.project/'voice/thu'; out.mkdir(parents=True, exist_ok=True); track, t = [], 0
     for v in [x.strip() for x in o.voices.split(',')]:
         for k in range(1, o.takes + 1):
@@ -123,7 +165,7 @@ def read(o):
     limit = 38 if pj['aspect'] == '9:16' else 52; clips, out, cues, bad, made, t = [], [], [], [], 0, spec.get('lead', 0.4)
     for i, l in enumerate(L):
         r = cast.get(l.get('vai'), {}); v = l.get('voice') or r.get('giong') or voice; k = r.get('chinh') or None
-        key = v + ('|' + json.dumps(k, sort_keys=True) if k else '') + '|' + l.get('speak', l['text'])
+        key = (f'{khac().ten}|' if BO_GIONG else '') + v + ('|' + json.dumps(k, sort_keys=True) if k else '') + '|' + l.get('speak', l['text'])
         f = cache/f"{l['id']}-{hashlib.sha1(key.encode()).hexdigest()[:10]}.wav"
         if not f.exists() or l['id'] in redo:
             if not made: known([x.get('voice') or cast.get(x.get('vai'), {}).get('giong') or voice for x in L])
@@ -161,12 +203,32 @@ def read(o):
     if bad:
         print('\nCÂU QUÁ DÀI SO VỚI MỐC SRT, cần người dùng quyết định (rút lời, nới mốc, hay chấp nhận đọc nhanh):'); print('\n'.join('  ' + b for b in bad)); sys.exit(2)
 
-p = argparse.ArgumentParser(); s = p.add_subparsers(dest='cmd', required=True); s.add_parser('list')
+def noi(o):
+    """Đọc thử rồi mới ghi vào config.json; thử hỏng thì cấu hình cũ giữ nguyên."""
+    global BO_GIONG, _khac
+    f = SKILL/'config.json'; c = json.loads(f.read_text('utf-8'))
+    if o.bo == 'vieneu':
+        if not VIENEU_PY.exists() or not CONFIG['vieneu']: sys.exit('Máy chưa cài VieNeu. Chạy cai_dat.py --giong vieneu.')
+        BO_GIONG = ''; c.update(bo_giong='', python=VIENEU_PY.as_posix()); ten = ['Adam bựa']; ten_bo = 'VieNeu'
+    else:
+        BO_GIONG = str(pathlib.Path(o.bo).resolve()); b = khac(); ds = b.voices(); ten = [a for a, _ in ds]; ten_bo = b.ten
+        if not ten: sys.exit('danh_sach() không trả giọng nào.')
+        mac = b.c.get('giong_mac_dinh') or ten[0]
+        if mac not in ten: sys.exit(f'giong_mac_dinh "{mac}" không có trong danh_sach().')
+        ten.insert(0, mac); a = say('Xin chào, đây là giọng đọc thử tiếng Việt.', mac)
+        if not 1 < len(a) / SR < 12: sys.exit(f'Câu thử dài {len(a)/SR:.1f}s, không bình thường. Kiểm tra lại doc().')
+        w = pathlib.Path(BO_GIONG)/'nghe-thu.wav'; sf.write(w, a, SR); print(f'Đọc thử được, {len(ds)} giọng. Gửi người dùng nghe: {w}'); c['bo_giong'] = pathlib.Path(BO_GIONG).as_posix()
+    if c.get('bo_giong', '') != CONFIG.get('bo_giong', '') or BO_GIONG and c['defaults']['voice'] not in ten: c['defaults']['voice'] = ten[0]
+    f.write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8'); print(f"ĐÃ NỐI {ten_bo}. Giọng mặc định: {c['defaults']['voice']}")
+
+p = argparse.ArgumentParser(); s = p.add_subparsers(dest='cmd', required=True); s.add_parser('list'); s.add_parser('noi').add_argument('bo')
 q = s.add_parser('sample'); q.add_argument('project', type=pathlib.Path); q.add_argument('--text', required=True); q.add_argument('--voices', required=True); q.add_argument('--takes', type=int, default=2)
 q = s.add_parser('vai'); q.add_argument('project', type=pathlib.Path); q.add_argument('--vai', default=''); q.add_argument('--voices', default='')
 q = s.add_parser('read'); q.add_argument('project', type=pathlib.Path); q.add_argument('--redo', default=''); q.add_argument('--max-speed', type=float, default=1.15)
 o = p.parse_args()
-if o.cmd == 'list':
+if o.cmd == 'list' and BO_GIONG:
+    for a, b in khac().voices(): print(a + (f' — {b}' if b else ''))
+elif o.cmd == 'list':
     for label, id_ in tts().list_preset_voices():
         if not str(id_).startswith('wb_clone_'): print(label)
     for label in clones(): print(label, '(giọng clone của bạn)')
