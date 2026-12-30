@@ -2,7 +2,7 @@
 // Kiểm tra, xem trước và xuất phim, dùng công cụ dựng của Lemo-Opuscar.
 //   node film.mjs stills  <dự-án> [giây ...]   ảnh + kiểm tra (mặc định: giữa mỗi câu đọc)
 //   node film.mjs preview <dự-án>              540p kèm 3 ảnh đầu/giữa/cuối, vào xem-truoc/
-//   node film.mjs final   <dự-án>              1080p kèm SRT, vào xuat/  (chỉ sau khi người dùng duyệt)
+//   node film.mjs final   <dự-án>              1080p kèm SRT, vào video-final/  (chỉ sau khi người dùng duyệt)
 //   node film.mjs noi     <dự-án>              phim nhiều phần: soát chỗ nối
 //   stills|preview ... --phan p02              chỉ một phần
 //   preview|final  ... --lam-lai p01|het       dựng lại dù không thấy đổi. Đoạn không đổi được dùng lại; bị ngắt thì chạy lại lệnh là làm tiếp
@@ -17,7 +17,8 @@ if (!process.env.PLAYWRIGHT_CHROME) {   // dùng Chrome/Edge có sẵn, khỏi t
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i < 0 ? null : argv.splice(i, 2)[1] || ''; };
 const only = opt('--phan'), again = (opt('--lam-lai') || '').split(',').filter(Boolean), [mode, projArg, ...times] = argv;
 if (!['stills', 'preview', 'final', 'noi'].includes(mode) || !projArg) stop('Dùng: node film.mjs stills|preview|final|noi <dự-án> [--phan p02]');
-const proj = path.resolve(projArg), at = (...p) => path.join(proj, ...p), rd = f => JSON.parse(fs.readFileSync(at(f), 'utf8'));
+const thayDuAn = x => { const o = [path.resolve(x), path.join(cfg.videos, 'video-projects', x)].find(p => fs.existsSync(path.join(p, 'project.json'))); return o || stop(`Không thấy dự án "${x}". Dự án nằm trong ${path.join(cfg.videos, 'video-projects')}`); };   // nhận đường dẫn, hoặc chỉ tên phim
+const proj = thayDuAn(projArg), at = (...p) => path.join(proj, ...p), rd = f => JSON.parse(fs.readFileSync(at(f), 'utf8'));
 if (!fs.existsSync(at('timeline.json'))) stop('Chưa có timeline.json. Chạy voice.py read trước: độ dài giọng quyết định thời gian cảnh.');
 const pj = rd('project.json'), tl = rd('timeline.json'), FPS = pj.fps, [W, H] = pj.aspect === '9:16' ? [1080, 1920] : [1920, 1080], TONG = Math.round(tl.duration * FPS), started = Date.now();
 const chia = !!tl.parts?.length, parts = (chia ? tl.parts : [{ id: 'ca-phim', ten: 'Cả phim', start: 0 }]).map(p => ({ ...p, from: Math.ceil(p.start * FPS - 1e-6) }));
@@ -25,6 +26,7 @@ parts.forEach((p, i) => { p.to = parts[i + 1]?.from ?? TONG; });
 const part = only && parts.find(p => p.id === only);
 if (only !== null && !part) stop(`Không có phần "${only}". Có: ${chia ? parts.map(p => p.id).join(', ') : 'phim này không chia phần'}`);
 if (tl.nhap && ['preview', 'final'].includes(mode)) stop('Mốc thời gian đang là ước lượng, chưa có giọng. Chạy voice.py read trước.');
+if (times.some(x => !Number.isFinite(Number(x)))) stop('Giây chụp ảnh phải là số.');
 if (only && mode === 'final') stop('Bản xuất luôn là cả phim. Bỏ --phan.');
 if (mode === 'noi' && !chia) stop('Phim này không chia phần.');
 for (const x of again) if (x !== 'het' && !parts.some(p => p.id === x)) stop(`--lam-lai: không có phần "${x}".`);
@@ -40,7 +42,9 @@ const loi = s => s.split(/\r?\n/).filter(l => /LỖI|^  \S/.test(l)).map(l => l.
 process.on('uncaughtException', e => stop('LỖI TRANG HOẶC CÔNG CỤ: ' + String(e.message || e).slice(0, 900)));   // await ở cấp ngoài cũng đi vào đây
 // 2. Mở trang: ảnh, chữ đè, ảnh/clip hỏng, trạng thái các phần.
 const { openDemo, closeServer } = await import(pathToFileURL(cong('page.mjs')).href);
-const lines = part && chia ? tl.lines.filter(l => l.phan === part.id) : tl.lines, dir = at(mode === 'final' ? 'xuat' : 'xem-truoc');
+const lines = part && chia ? tl.lines.filter(l => l.phan === part.id) : tl.lines, dir = at(mode === 'final' ? 'dung/ban-xuat' : 'xem-truoc');
+/** Bản xuất dựng trong dự án, xong mới đưa sang video-final, nên ở đó chỉ có phim hoàn chỉnh. */
+const raFinal = f => { const o = path.join(cfg.videos, 'video-final', path.basename(f)); fs.mkdirSync(path.dirname(o), { recursive: true }); fs.copyFileSync(f, o); fs.rmSync(f); return o; };
 const shots = mode === 'stills' ? (times.length ? times.map(Number) : lines.map(l => (l.start + l.end) / 2)).map(t => [`khung/t${t.toFixed(2)}.jpg`, t])
   : mode === 'preview' ? [['1-dau.jpg', A], ['2-giua.jpg', (A + B) / 2], ['3-cuoi.jpg', B - .1]]
   : mode === 'noi' ? parts.slice(1).flatMap((p, i) => [[`noi/${parts[i].id}-cuoi.jpg`, (p.from - 1) / FPS], [`noi/${p.id}-dau.jpg`, p.from / FPS]]) : [];
@@ -110,12 +114,12 @@ if (mode === 'noi') { const cap = [];
 } else if (problems.length) console.log('Chưa dựng phim vì còn lỗi ở dưới.');
 else {
   const d = new Date(), when = [d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join('');
-  const tmp = path.join(dir, '_tam'), base = path.join(dir, `${pj.name}-${mode === 'final' ? when : (part ? part.id + '-' : '') + 'xem-truoc'}`), t = mode === 'final' ? 1 : .5; fs.mkdirSync(tmp, { recursive: true });
+  let base = path.join(dir, `${pj.name}-${mode === 'final' ? '' : (part ? part.id + '-' : '') + 'xem-truoc-'}${when}-${cfg.hau_to}`); const tmp = path.join(dir, '_tam'), t = mode === 'final' ? 1 : .5; fs.mkdirSync(tmp, { recursive: true });
   fs.writeFileSync(path.join(tmp, 'ev.json'), JSON.stringify(soat.ev)); const hinh = path.join(tmp, 'hinh.mp4'); let tieng = path.join(tmp, 'tieng.wav');
   const [, am] = await Promise.all([renderParts(part ? [part] : parts, W * t, H * t, hinh), run(PY, [path.join(here, 'am.py'), proj, path.join(tmp, 'ev.json'), tieng])]); console.log(am.trim());
   if (part) { const c = path.join(tmp, 'cat.wav'); await run('ffmpeg', ['-v', 'error', '-y', '-ss', String(A), '-t', String(B - A), '-i', tieng, c]); tieng = c; }
   const mux = await run(timSh(), ['core/render/mux.sh', ...[hinh, tieng, base + '.mp4'].map(p => p.replaceAll('\\', '/')), String(FPS), String(mode === 'final' ? pj.grain ?? 2 : 0)]);
-  fs.rmSync(tmp, { recursive: true }); if (mode === 'final') fs.copyFileSync(at('phu-de.srt'), base + '.srt');
+  fs.rmSync(tmp, { recursive: true }); if (mode === 'final') { fs.copyFileSync(at('phu-de.srt'), base + '.srt'); raFinal(base + '.srt'); base = raFinal(base + '.mp4').slice(0, -4); }
   const probe = await run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,nb_frames,duration', '-of', 'compact=p=0', base + '.mp4']);
   console.log('Phim:', base + '.mp4\n' + probe.trim() + '\n' + mux.trim().split('\n').slice(-3).join('\n')); if (mode === 'final') console.log('Phụ đề:', base + '.srt'); if (files.length) console.log('Ảnh:', files.join('\n     '));
 }

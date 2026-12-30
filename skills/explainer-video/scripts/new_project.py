@@ -7,7 +7,7 @@ a = p.parse_args()
 if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', a.name): sys.exit('Tên dự án chỉ gồm chữ thường không dấu, số và dấu gạch ngang.')
 style = pathlib.Path(CONFIG['engine'])/'styles'/a.style
 if not (style/'demo/index.html').exists(): sys.exit(f'Không có style "{a.style}". Xem {CONFIG["engine"]}/styles/INDEX.md')
-dst = pathlib.Path(CONFIG['videos'])/a.name
+dst = DU_AN/a.name
 if dst.exists(): sys.exit(f'{dst} đã có. Chọn tên khác, hoặc sửa tiếp dự án đó.')
 shutil.copytree(SKILL/'assets/starter', dst)
 shutil.copytree(style/'demo', dst/'style-goc'); shutil.copy(style/'STYLE.md', dst/'style-goc/STYLE.md')

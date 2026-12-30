@@ -28,15 +28,26 @@ Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI 
 
 ## Danh sách skill
 
-<!-- DANH-SACH: dong-goi.py tự tạo bảng này từ các file goi.json, đừng sửa tay -->
+<!-- DANH-SACH: skill-packaging.py tự tạo bảng này từ các file goi.json, đừng sửa tay -->
 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
-| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.3 |
-| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, VieNeu-TTS | 1.0 |
-| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.3 |
+| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.4 |
+| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, VieNeu-TTS | 1.1 |
+| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.4 |
 
 <!-- HET-DANH-SACH -->
+
+## Video nằm ở đâu
+
+Mọi skill dùng chung hai thư mục trong nơi bạn chọn lúc cài:
+
+| Thư mục | Bên trong |
+|---|---|
+| `video-projects\<tên video>\` | Mỗi video một thư mục: lời, giọng, hình và bản xem thử (trong `xem-truoc`), để sửa lại về sau |
+| `video-final\` | Phim hoàn chỉnh của mọi skill, MP4 kèm SRT |
+
+Tên file có ngày giờ và hậu tố cho biết skill nào làm ra: `EV` là explainer-video, `LO` là lemo-opuscar-video, `HF` là hyperframes-threejs-ffmpeg-video. Ví dụ `vi-sao-hoang-hon-do-20261230124105-EV.mp4`, bản xem thử là `vi-sao-hoang-hon-do-xem-truoc-20261230124105-EV.mp4`.
 
 ## Cấu trúc
 

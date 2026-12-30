@@ -43,7 +43,8 @@ def kiem():
     thieu = []; co = shutil.which
     if not co('git'): thieu.append('Git.Git')
     ver = subprocess.run([co('node'), '-p', 'process.versions.node'], capture_output=True, text=True).stdout if co('node') else ''
-    if not co('npm') or int(ver.split('.')[0] or 0) < 20: thieu.append('OpenJS.NodeJS.LTS')
+    can = str(doc(SRC/'goi.json').get('node', '20'))   # bản Node.js thấp nhất skill này chạy được
+    if not co('npm') or [int(x) for x in re.findall(r'\d+', ver)[:2]] < [int(x) for x in can.split('.')]: thieu.append('OpenJS.NodeJS.LTS')
     if not co('ffmpeg') or not co('ffprobe'): thieu.append('Gyan.FFmpeg')
     pf = [os.environ.get(k) for k in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA')]
     if not any((pathlib.Path(g)/x).exists() for g in pf if g for x in ('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')): thieu.append('Google.Chrome')
@@ -66,14 +67,15 @@ else:
     cu = [doc(f) for d in [*dich.values(), SRC] for f in [d/'config.json']] + [doc(f) for r in (*NOI.values(), CODEX_CU) if r.is_dir() for f in r.glob('*/config.json')]
     goc = next((pathlib.Path(c['videos']) for c in cu if c.get('videos') and c.get('vieneu') and pathlib.Path(c['videos']).is_dir()), NHA/'GenVideo')
 print('Thư mục cài:', goc)
+def cho(moi, cu): return goc/cu if (goc/cu).is_dir() else goc/moi   # máy cài từ bản cũ đã có thư mục tên tiếng Việt thì dùng tiếp
 CAN = re.search(r'^vieneu==(\S+)', (SRC/'scripts/vieneu-requirements.txt').read_text('utf-8'), re.M)[1]   # bản giọng skill cần
 V = goc/'vieneu'; vpy = V/'env/Scripts/python.exe'; co_giong = vpy.exists() and not subprocess.run([str(vpy), '-c', "import importlib.metadata as m,sys;sys.exit(m.version('vieneu')!=sys.argv[1])", CAN], capture_output=True).returncode
 
 # Giọng đọc: giữ bộ đang dùng; chưa có bộ nào thì để người dùng chọn.
 dang = next((c['bo_giong'] for d in dich.values() for c in [doc(d/'config.json')] if c.get('bo_giong') and pathlib.Path(c['bo_giong']).is_dir()), '')
-if not dang and not co_giong: dang = next((f.parent.as_posix() for f in goc.glob('bo-giong/*/nghe-thu.wav')), '')   # skill khác trong bộ đã nối
+if not dang and not co_giong: dang = next((f.parent.as_posix() for f in cho('voices', 'bo-giong').glob('*/nghe-thu.wav')), '')   # skill khác trong bộ đã nối
 if not o.giong: o.giong = pathlib.Path(dang).name if dang else 'vieneu' if co_giong else None
-KHAC = None if o.giong in (None, 'vieneu') else pathlib.Path(dang) if dang and pathlib.Path(dang).name == o.giong else goc/'bo-giong'/o.giong
+KHAC = None if o.giong in (None, 'vieneu') else pathlib.Path(dang) if dang and pathlib.Path(dang).name == o.giong else cho('voices', 'bo-giong')/o.giong
 print('Giọng đọc:', 'chưa có' if not o.giong else f'{o.giong} ({KHAC})' if KHAC else 'VieNeu, ' + ('đã có' if co_giong else 'sẽ cài'))
 if not o.giong:
     print("""CẦN HỎI NGƯỜI DÙNG: máy chưa có bộ giọng đọc tiếng Việt.
@@ -92,28 +94,37 @@ def cai_env(E, req, loi):
 REQ = SRC/'scripts/vieneu-requirements.txt'
 if co_giong: print('Đã có, dùng chung.')
 elif KHAC:   # không có VieNeu thì vẫn cần các thư viện xử lý âm thanh và ảnh
-    vpy = goc/'cong-cu/env/Scripts/python.exe'
+    vpy = cho('tools', 'cong-cu')/'env/Scripts/python.exe'
     if vpy.exists() and not subprocess.run([str(vpy), '-c', 'import numpy,scipy,soundfile,PIL'], capture_output=True).returncode: print('Đã có.')
-    else: cai_env(goc/'cong-cu/env', re.findall(r'^(?:numpy|scipy|soundfile|pillow)==\S+', REQ.read_text('utf-8'), re.M), 'Không cài được thư viện Python. Kiểm tra mạng rồi chạy lại.')
+    else: cai_env(cho('tools', 'cong-cu')/'env', re.findall(r'^(?:numpy|scipy|soundfile|pillow)==\S+', REQ.read_text('utf-8'), re.M), 'Không cài được thư viện Python. Kiểm tra mạng rồi chạy lại.')
 else: cai_env(V/'env', ['-r', REQ], 'Không cài được VieNeu. Kiểm tra mạng rồi chạy lại.')
 if not KHAC: buoc('Mô hình giọng (khoảng 600 MB nếu chưa có)'); chay([vpy, SRC/'scripts/tai_mo_hinh.py'], 'Không tải được mô hình giọng. Kiểm tra mạng rồi chạy lại.', env={**os.environ, 'HF_HOME': str(V/'models'), 'HF_HUB_DISABLE_SYMLINKS_WARNING': '1', 'HF_HUB_DISABLE_TELEMETRY': '1'})
 
 if KHAC and not (KHAC/'ket_noi.py').exists():
     KHAC.mkdir(parents=True, exist_ok=True)
-    for f in (SRC/'assets/bo-giong-mau').iterdir(): (KHAC/f.name).write_text(f.read_text('utf-8').replace('__TEN__', o.giong), 'utf-8')
+    for f in (SRC/'assets/voice-template').iterdir(): (KHAC/f.name).write_text(f.read_text('utf-8').replace('__TEN__', o.giong), 'utf-8')
+# Quy tắc riêng của người dùng nằm ở rules. Bản cũ đặt tên là quy-tac: đổi tên, rồi sửa đường dẫn ở mọi skill đang trỏ tới.
+luat, luat_cu = goc/'rules', goc/'quy-tac'
+if (luat_cu/'README.md').is_file() and not luat.exists():
+    try: luat_cu.rename(luat); print(f'Đã đổi tên {luat_cu} thành {luat}, nội dung giữ nguyên.')
+    except OSError: luat = luat_cu; print(f'LƯU Ý: {luat_cu} đang được mở nên chưa đổi tên được, vẫn dùng tên cũ.')
+    else:
+        for f in {pathlib.Path(os.path.realpath(f)) for r in (*NOI.values(), CODEX_CU) if r.is_dir() for f in r.glob('*/config.json')}:
+            c = doc(f)
+            if isinstance(c, dict) and c.get('quy_tac') and pathlib.Path(c['quy_tac']) == luat_cu: c['quy_tac'] = luat.as_posix(); f.write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8')
 con = False
 for ai, d in dich.items():
     buoc(f'Đặt skill cho {ai}'); that = pathlib.Path(os.path.realpath(d)); lien_ket = d.exists() and that != pathlib.Path(os.path.realpath(d.parent))/d.name; cu = doc(d/'config.json')
     if that == SRC: print('Skill đang nằm đúng chỗ.')
     elif lien_ket: print(f'{d} là liên kết tới {that}: giữ nguyên bản đó, không chép đè.')
     else:
-        if d.exists(): luu = goc/'skill-cu'/f"{TEN}-{ai}-{time.strftime('%Y%m%d%H%M%S')}"; luu.parent.mkdir(exist_ok=True); shutil.move(str(d), str(luu)); print('Bản cũ cất ở', luu)
+        if d.exists(): luu = cho('old-skills', 'skill-cu')/f"{TEN}-{ai}-{time.strftime('%Y%m%d%H%M%S')}"; luu.parent.mkdir(exist_ok=True); shutil.move(str(d), str(luu)); print('Bản cũ cất ở', luu)
         d.parent.mkdir(parents=True, exist_ok=True); shutil.copytree(SRC, d, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.git'))
     if not lien_ket:   # giữ các mặc định người dùng đã đổi
         c = doc(d/'config.json'); c.setdefault('defaults', {}).update({k: v for k, v in cu.get('defaults', {}).items() if k in c['defaults']}); c['bo_giong'] = cu.get('bo_giong', ''); b = doc(d/'ban.json')
         duong = dict(vieneu=V, python=vpy, videos=goc, ideas=goc/'y-tuong.md'); c.update({k: v.as_posix() for k, v in duong.items() if k in c})
         if b: c[b['khoa']] = (goc/b['repo'].rsplit('/', 1)[-1].removesuffix('.git')).as_posix()   # bộ dựng hình nằm trong thư mục mang tên repo của nó
-        if 'quy_tac' in c: c['quy_tac'] = (goc/'quy-tac').as_posix() if (goc/'quy-tac/README.md').is_file() else cu.get('quy_tac', '')   # quy tắc riêng của người dùng, không có thì để trống
+        if 'quy_tac' in c: c['quy_tac'] = luat.as_posix() if (luat/'README.md').is_file() else cu.get('quy_tac', '')   # quy tắc riêng của người dùng, không có thì để trống
         (d/'config.json').write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8')
     if (d/'scripts/cai_thu_vien.py').exists(): buoc('Bộ dựng hình (khoảng 400 MB nếu chưa có)'); chay([vpy, '-X', 'utf8', d/'scripts/cai_thu_vien.py'], 'Chưa cài xong bộ dựng hình, xem dòng báo ở trên.')
     if (d/'scripts/quy_tac.py').exists(): buoc('Soát quy tắc'); chay([vpy, '-X', 'utf8', d/'scripts/quy_tac.py', '--kho'], 'Bộ dựng hình chưa theo đúng quy tắc, xem dòng báo ở trên. Đừng dùng cho tới khi sửa xong.')
@@ -129,4 +140,6 @@ if con:
     print(f"""CÒN MỘT BƯỚC: chưa nối giọng {o.giong}. Cài bộ giọng vào {KHAC}, viết ket_noi.py và ket_noi.json theo references/bo-giong-khac.md, rồi chạy lại đúng lệnh này.""")
     sys.exit(2)
 goi_ten = {'claude': f'Claude Code: gõ /{TEN}', 'codex': f'Codex: gõ ${TEN}'}
-print('\nCÀI XONG. Mở cuộc trò chuyện mới. ' + ' · '.join(goi_ten[a] for a in dich) + f'\nVideo sẽ nằm trong {goc}. Đừng đổi tên hay di chuyển thư mục này.')
+cu_goc = [p.parent.name for p in goc.glob('*/project.json')]   # bản skill cũ để phim ngay trong thư mục cài
+if cu_goc: print(f'\nLƯU Ý: dự án làm từ bản cũ còn nằm ngoài video-projects: {", ".join(cu_goc)}. Vẫn sửa và xuất được. Hỏi người dùng có muốn chuyển vào {goc/"video-projects"} không; phim đã xuất trước đây nằm trong thư mục xuat của từng dự án.')
+print('\nCÀI XONG. Mở cuộc trò chuyện mới. ' + ' · '.join(goi_ten[a] for a in dich) + f'\nDự án nằm trong {goc/"video-projects"}, phim xuất xong nằm trong {goc/"video-final"}. Đừng đổi tên hay di chuyển {goc}.')

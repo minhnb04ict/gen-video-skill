@@ -8,7 +8,7 @@ if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', a.name): sys.exit('Tên phim chỉ g�
 st = LEMO/'styles'/a.style
 if a.style.startswith('_') or not (st/'STYLE.md').exists(): sys.exit(f'Không có style "{a.style}". Tìm bằng kho.py.')
 if json.loads((st/'style.json').read_text('utf-8')).get('needs'): sys.exit(f'"{a.style}" cần công cụ tạo ảnh AI, skill này chưa hỗ trợ. Chọn style khác.')
-dst = pathlib.Path(CONFIG['videos'])/a.name
+dst = DU_AN/a.name
 if dst.exists(): sys.exit(f'{dst} đã có. Chọn tên khác, hoặc sửa tiếp phim đó.')
 shutil.copytree(SKILL/'assets/starter', dst); (dst/'style-goc').mkdir(); shutil.copy(st/'STYLE.md', dst/'style-goc/STYLE.md')
 (dst/'project.json').write_text(json.dumps(dict(name=a.name, style=a.style, aspect=a.aspect, fps=a.fps, grain=a.grain, voice=a.voice, captions=D['captions']), ensure_ascii=False, indent=1), 'utf-8')

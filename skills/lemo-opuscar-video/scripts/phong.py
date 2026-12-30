@@ -11,6 +11,7 @@ THAY = {'Fredoka': 'Baloo 2', 'Lilita One': 'Paytone One', 'Titan One': 'Sigmar 
  'Archivo Black': 'Archivo', 'Outfit': 'Be Vietnam Pro', 'Instrument Sans': 'Be Vietnam Pro', 'Schibsted Grotesk': 'Be Vietnam Pro', 'Cairo': 'Be Vietnam Pro', 'Actor': 'Be Vietnam Pro', 'Sunflower': 'Be Vietnam Pro', 'Ledger': 'Lora', 'Redaction': 'Lora', 'Marvel': 'Barlow Condensed', 'Crushed': 'Barlow Condensed', 'Oxanium': 'Chakra Petch', 'Comic Neue': 'Itim', 'Gochi Hand': 'Patrick Hand'}
 VIET = 'aăâbcdđeêghiklmnoôơpqrstuưvxyAĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY0123456789áàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵÁÀẢÃẠẮẰẲẴẶẤẦẨẪẬÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ'
 lenh, a = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 2 else sys.exit(__doc__)
+if lenh != 'thay' and not pathlib.Path(a[0]).is_dir(): a[0] = str(du_an(a[0]))
 if lenh == 'thay':
     for f in a: print(f'{f} → {THAY[f]}' if f in THAY else f'{f}: không có trong bảng. Cứ thử tai, script sẽ báo nếu thiếu dấu.')
 elif lenh == 'tai':

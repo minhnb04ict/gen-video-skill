@@ -21,9 +21,9 @@ Mục `python` trong `config.json` còn trống nghĩa là skill mới được 
 
 Chạy `python $S/scripts/check.py`. Thiếu gì thì nói mục đầu tiên và cách sửa. Giọng đọc hỏng thì dừng và hỏi, đừng lặng lẽ đổi sang bộ khác.
 
-**Quy tắc chung của người dùng:** mục `quy_tac` trong `config.json` khác trống thì đọc `README.md` trong thư mục đó trước khi viết kịch bản, chọn phong cách hay sửa phim. Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào đó theo hướng dẫn trong `README.md` và báo lại; mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
+**Quy tắc chung:** trước khi viết kịch bản, chọn phong cách hay sửa phim, đọc `rules/README.md` của skill này, và `README.md` trong thư mục ghi ở mục `quy_tac` của `config.json` nếu mục đó khác trống (quy tắc riêng của người dùng). Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào thư mục ở `quy_tac` theo hướng dẫn trong `README.md` của nó và báo lại; đừng ghi vào `rules/` của skill vì cập nhật sẽ thay mất. Mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
 
-**Nâng bản HyperFrames, seek2mp4:** các bản đã thử được khóa trong `assets/may/`. Người dùng muốn nâng thì theo `references/nang-may.md`; `scripts/cap_nhat.py` không dùng cho skill này.
+**Nâng bản HyperFrames, seek2mp4:** các bản đã thử được khóa trong `assets/engine/`. Người dùng muốn nâng thì theo `references/nang-may.md`; `scripts/cap_nhat.py` không dùng cho skill này.
 
 ## 1. Làm rõ yêu cầu
 
@@ -61,6 +61,10 @@ python $S/scripts/new_project.py ten-khong-dau --aspect 9:16 [--fps 60] [--nhac 
 python $S/scripts/prep_media.py <dự-án> anh.jpg "clip.mp4#5-12" mo-hinh.glb    # nếu có
 python $S/scripts/phong.py tai <dự-án> "Lora:500,700"                          # muốn phông khác Be Vietnam Pro
 ```
+Thư mục phim nằm ở `video-projects/<tên>` trong thư mục `videos` của `config.json`; `<dự-án>` ở mọi lệnh là đường dẫn đầy đủ mà `new_project.py` in ra. Đừng tạo dự án hay để file phim ở chỗ khác.
+
+Tên video do `film.mjs` đặt, luôn có ngày giờ và hậu tố của skill (`hau_to` trong `config.json`, skill này là `HF`): bản xem thử `<tên>-xem-truoc-<ngày giờ>-HF.mp4`, bản hoàn chỉnh `<tên>-<ngày giờ>-HF.mp4`. Đừng tự đổi tên.
+
 Viết `y-do.md` (bản tóm tắt đã duyệt, nguồn số liệu) và `lines.json`, hoặc chạy `python $S/scripts/srt_import.py <dự-án> file.srt`:
 ```json
 {"mode": "flow", "lines": [
@@ -70,7 +74,7 @@ Viết `y-do.md` (bản tóm tắt đã duyệt, nguồn số liệu) và `lines
 ```
 - **Từ hai người nói trở lên:** `references/phan-vai.md`
 - **Trên 3 phút, hoặc muốn làm từng phần:** `references/phim-dai.md`
-- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** đọc `ban-do/quy-tac-ban-do.md` trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Cấm khối `world-map` và công cụ nền vệ tinh của HyperFrames vì không có hai quần đảo này. Luật này đứng trên mọi yêu cầu khác.
+- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** đọc `rules/vietnam-map/quy-tac-ban-do.md` trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Cấm khối `world-map` và công cụ nền vệ tinh của HyperFrames vì không có hai quần đảo này. Luật này đứng trên mọi yêu cầu khác.
 
 ## 4. Giọng → chờ duyệt
 ```bash
@@ -90,7 +94,7 @@ Chụp thường xuyên và **mở ảnh ra nhìn**. Máy bắt được lỗi t
 `node $S/scripts/film.mjs preview <dự-án>`. Còn lỗi thì không dựng. Trải phim thành ảnh, mỗi giây một khung, xem hết trước khi gửi. Gửi phim 540p, kèm các dòng `LƯU Ý` đáng kể và điều bạn chưa chắc.
 
 ## 7. Xuất
-`node $S/scripts/film.mjs final <dự-án>`. Hình đã dựng lúc xem trước được dùng lại nên xuất rất nhanh. File `xuat/<tên>-<ngày giờ>.mp4` và `.srt`; lấy đường dẫn từ dòng `Phim:`, `Phụ đề:` rồi gửi cả hai.
+`node $S/scripts/film.mjs final <dự-án>`. Hình đã dựng lúc xem trước được dùng lại nên xuất rất nhanh. File `video-final/<tên>-<ngày giờ>-HF.mp4` và `.srt`; lấy đường dẫn từ dòng `Phim:`, `Phụ đề:` rồi gửi cả hai.
 
 **seek2mp4 không dựng được:** báo người dùng, rồi thêm `--may hyperframes`. Hình như nhau, chậm hơn khoảng 4 lần.
 

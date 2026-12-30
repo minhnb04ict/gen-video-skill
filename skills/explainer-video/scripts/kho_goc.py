@@ -13,7 +13,8 @@ def xoa(d):
     """Xóa thư mục do skill này tạo; file trong .git là chỉ đọc nên phải mở quyền trước."""
     def mo(f, p, _): os.chmod(p, stat.S_IWRITE); f(p)
     shutil.rmtree(d, onerror=mo)
-def cat_cu(ten): d = GOC/'ban-cu'/f"{ten}-{time.strftime('%Y%m%d%H%M%S')}"; d.parent.mkdir(exist_ok=True); return d
+def cho(moi, cu): return GOC/cu if (GOC/cu).is_dir() else GOC/moi   # máy cài từ bản cũ đã có thư mục tên tiếng Việt thì dùng tiếp
+def cat_cu(ten): d = cho('old-versions', 'ban-cu')/f"{ten}-{time.strftime('%Y%m%d%H%M%S')}"; d.parent.mkdir(exist_ok=True); return d
 def doi_ten(a, b):
     try: os.rename(a, b)
     except OSError as e: sys.exit(f'DỪNG: không chuyển được {a} ({e.strerror}). Đóng chương trình đang mở thư mục này rồi chạy lại.')

@@ -5,7 +5,7 @@ from kho_goc import *
 BO = ('!/styles/*/demo/', '!/styleboard/', '!/docs/readme/', '!/docs/cover.jpg', '!/styles/*/poster.jpg')
 def chuan_bi(d):
     py = d/'.venv/Scripts/python.exe'; chay('git', 'config', 'lemo.managed', 'false', cwd=d)   # để setup.sh của thư viện không tự cập nhật
-    chay(sys.executable, '-X', 'utf8', SKILL/'ban-do/va-thu-vien.py', d, loi='Chưa gỡ sạch quy tắc bản đồ cũ. Không dùng thư viện cho tới khi sạch.')
+    chay(sys.executable, '-X', 'utf8', SKILL/'rules/vietnam-map/va-thu-vien.py', d, loi='Chưa gỡ sạch quy tắc bản đồ cũ. Không dùng thư viện cho tới khi sạch.')
     if not all((d/'node_modules'/m/'package.json').exists() for m in ('three', 'playwright-core')):
         print('Cài gói Node...', flush=True); chay('npm', 'ci', '--no-audit', '--no-fund', '--loglevel=error', cwd=d, loi='npm không cài được.')
     if not py.exists():

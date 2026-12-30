@@ -21,7 +21,7 @@ Bộ cần khóa API: nhờ họ tự đặt vào biến môi trường của Wi
 python scripts/cai_dat.py --cho claude --giong <ten-ngan>
 ```
 
-`<ten-ngan>`: chữ thường không dấu, ví dụ `piper`. Lệnh này cài phần còn lại của skill và tạo `<thư mục cài>/bo-giong/<ten-ngan>/` gồm `ket_noi.py`, `ket_noi.json`. Mã thoát 2 nghĩa là chỉ còn bước nối giọng.
+`<ten-ngan>`: chữ thường không dấu, ví dụ `piper`. Lệnh này cài phần còn lại của skill và tạo `<thư mục cài>/voices/<ten-ngan>/` gồm `ket_noi.py`, `ket_noi.json`. Mã thoát 2 nghĩa là chỉ còn bước nối giọng.
 
 Cài bộ giọng vào chính thư mục đó, bằng môi trường Python riêng (`<thư mục>/env`), không cài vào Python của máy hay của skill. Mô hình cũng tải vào đây. Khóa đúng phiên bản đã cài.
 
@@ -44,12 +44,12 @@ Cài bộ giọng vào chính thư mục đó, bằng môi trường Python riê
 Chạy lại đúng lệnh ở bước 2, hoặc:
 
 ```
-python $S/scripts/voice.py noi "<thư mục cài>/bo-giong/<ten-ngan>"
+python $S/scripts/voice.py noi "<thư mục cài>/voices/<ten-ngan>"
 ```
 
 Lệnh đọc thử một câu, đạt mới đổi `config.json`; hỏng thì giọng cũ vẫn nguyên. Gửi `nghe-thu.wav` cho người dùng nghe. Bạn không nghe được, nên họ là người quyết định giọng có đúng dấu tiếng Việt không.
 
-Có cả hai skill thì nối từng skill. Quay về VieNeu: `voice.py noi vieneu`; máy chưa có VieNeu thì `cai_dat.py --cho claude --giong vieneu`.
+Có nhiều skill trong bộ thì nối từng skill. Quay về VieNeu: `voice.py noi vieneu`; máy chưa có VieNeu thì `cai_dat.py --cho claude --giong vieneu`.
 
 ## Khi làm phim
 

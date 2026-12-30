@@ -18,9 +18,9 @@ Trả lời bằng ngôn ngữ của người dùng, lời thường, ít thuậ
 
 Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc: gợi ý VieNeu, họ muốn bộ khác thì theo `references/bo-giong-khac.md`. Đồng ý rồi thì chạy `scripts/cai_dat.py --cho claude --giong vieneu` (Codex: `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
 
-Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu Bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
+Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
 
-**Quy tắc chung của người dùng:** mục `quy_tac` trong `config.json` khác trống thì đọc `README.md` trong thư mục đó trước khi viết kịch bản, chọn phong cách hay sửa phim. Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào đó theo hướng dẫn trong `README.md` và báo lại; mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
+**Quy tắc chung:** trước khi viết kịch bản, chọn phong cách hay sửa phim, đọc `rules/README.md` của skill này, và `README.md` trong thư mục ghi ở mục `quy_tac` của `config.json` nếu mục đó khác trống (quy tắc riêng của người dùng). Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào thư mục ở `quy_tac` theo hướng dẫn trong `README.md` của nó và báo lại; đừng ghi vào `rules/` của skill vì cập nhật sẽ thay mất. Mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
 
 **Hỏi có gì mới, muốn cập nhật hay quay lại bản cũ:** làm theo `references/cap-nhat.md`. Đừng tự `git pull` bộ dựng hình.
 
@@ -37,7 +37,7 @@ Rồi xem họ đang có gì:
 Ba trường hợp cần đọc thêm, dù họ bắt đầu bằng cách nào:
 - **Có từ hai người nói trở lên:** `references/phan-vai.md`
 - **Dài hơn khoảng 3 phút, hoặc muốn làm từng phần:** `references/phim-dai.md`
-- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** `ban-do/quy-tac-ban-do.md`, đọc trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Luật này đứng trên mọi yêu cầu về phong cách.
+- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** `rules/vietnam-map/quy-tac-ban-do.md`, đọc trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Luật này đứng trên mọi yêu cầu về phong cách.
 
 Ảnh, clip, logo, số liệu có thể đi kèm bất kỳ cách nào ở trên. Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi video; còn lại dùng mặc định và nói rõ đã chọn gì.
 
@@ -62,6 +62,10 @@ Tìm bằng `python $S/scripts/kho.py tim <từ khóa tiếng Anh>`. Đề xuấ
 ```bash
 python $S/scripts/new_project.py ten-khong-dau --style <id> [--aspect 16:9] [--voice "Trúc Ly"] [--bgm none]
 ```
+Thư mục phim nằm ở `video-projects/<tên>` trong thư mục `videos` của `config.json`; `<dự-án>` ở mọi lệnh là đường dẫn đầy đủ mà `new_project.py` in ra. Đừng tạo dự án hay để file phim ở chỗ khác.
+
+Tên video do `film.mjs` đặt, luôn có ngày giờ và hậu tố của skill (`hau_to` trong `config.json`, skill này là `EV`): bản xem thử `<tên>-xem-truoc-<ngày giờ>-EV.mp4`, bản hoàn chỉnh `<tên>-<ngày giờ>-EV.mp4`. Đừng tự đổi tên.
+
 Mỗi video một thư mục riêng; repo engine giữ nguyên để cập nhật được. Demo của style được chép vào `style-goc/` để tham khảo và lấy code.
 
 ### 3. Ảnh và clip (nếu có)
@@ -111,7 +115,7 @@ Gửi phim 540p và ba ảnh đầu/giữa/cuối, kèm những điểm bạn ch
 ```bash
 node $S/scripts/film.mjs final <dự-án>
 ```
-Phim dài trên 1 phút thì chạy nền. File mang tên video kèm ngày giờ xuất viết liền, ví dụ `xuat/vi-sao-hoang-hon-do-20261230124105.mp4` và `.srt` cùng tên, nên mỗi lần xuất là một file mới, không đè bản cũ. Lấy đường dẫn đúng từ dòng `Phim:` và `Phụ đề:` rồi gửi cả hai.
+Phim dài trên 1 phút thì chạy nền. File mang tên video kèm ngày giờ xuất viết liền, ví dụ `video-final/vi-sao-hoang-hon-do-20261230124105-EV.mp4` và `.srt` cùng tên, nên mỗi lần xuất là một file mới, không đè bản cũ. Lấy đường dẫn đúng từ dòng `Phim:` và `Phụ đề:` rồi gửi cả hai.
 
 Chỉ làm ảnh bìa khi được yêu cầu, theo `skills/explainer-video/references/thumbnails.md` trong thư mục engine.
 

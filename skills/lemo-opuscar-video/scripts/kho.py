@@ -61,7 +61,7 @@ def mau(o):
     if g == 'flow-field': sys.exit('Mã mẫu của flow-field có đường lưỡi bò, không tải.')
     r = subprocess.run(['git', 'sparse-checkout', 'add', f'/styles/{g}/demo/'], cwd=LEMO, env={**os.environ, 'MSYS_NO_PATHCONV': '1'}, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if not (LEMO/'styles'/g/'demo').is_dir(): sys.exit('Không tải được: ' + r.stderr[-400:])
-    if subprocess.run([sys.executable, '-X', 'utf8', str(SKILL/'ban-do/va-thu-vien.py'), str(LEMO)]).returncode: sys.exit('Mã mẫu chứa bản đồ sai quy tắc. Xem các dòng ở trên, không dùng những file đó.')
+    if subprocess.run([sys.executable, '-X', 'utf8', str(SKILL/'rules/vietnam-map/va-thu-vien.py'), str(LEMO)]).returncode: sys.exit('Mã mẫu chứa bản đồ sai quy tắc. Xem các dòng ở trên, không dùng những file đó.')
     print('Mã mẫu:', LEMO/'styles'/g/'demo', '\nChỉ học kỹ thuật (nét vẽ, vật liệu, ánh sáng), không lấy lại truyện, cảnh, đạo cụ.')
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = p.add_subparsers(dest='lenh', required=True); u.add_parser('nhom')
 q = u.add_parser('tim'); q.add_argument('tu', nargs='+'); q.add_argument('--so', type=int, default=8)

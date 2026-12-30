@@ -6,7 +6,7 @@ p.add_argument('--fps', type=int, default=D['fps'], choices=[24, 25, 30, 60]); p
 a = p.parse_args()
 if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', a.name): sys.exit('Tên phim chỉ gồm chữ thường không dấu, số và dấu gạch ngang.')
 if not (MAY/'lib/three.js').is_file(): sys.exit('Chưa có bộ máy dựng phim. Chạy scripts/cai_thu_vien.py.')
-dst = pathlib.Path(CONFIG['videos'])/a.name
+dst = DU_AN/a.name
 if dst.exists(): sys.exit(f'{dst} đã có. Chọn tên khác, hoặc sửa tiếp phim đó.')
 shutil.copytree(SKILL/'assets/starter', dst)
 for f in ('gsap.js', 'three.js'): shutil.copy(MAY/'lib'/f, dst/'lib'/f)

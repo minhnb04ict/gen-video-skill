@@ -3,6 +3,7 @@
   python prep_media.py <dự-án> anh.jpg clip.mp4 xe.glb ["clip.mp4#5-12"] ...   (#a-b: chỉ lấy từ giây a đến b)
 
 In ra thẻ HTML để dán vào cảnh. Tiếng gốc của clip bị bỏ. Ghi media/manifest.json, media/kho.js (ảnh và mô hình cho cảnh 3D) và media/_xem.jpg (bảng ảnh thu nhỏ để xem nội dung từng file)."""
+from common import du_an
 import sys, json, re, subprocess, pathlib, unicodedata, base64
 from PIL import Image, ImageOps, ImageDraw
 sys.stdout.reconfigure(encoding='utf-8')
@@ -16,7 +17,7 @@ def slug(s):
 
 def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
-    media = pathlib.Path(sys.argv[1]) / 'media'; media.mkdir(parents=True, exist_ok=True)
+    media = du_an(sys.argv[1]) / 'media'; media.mkdir(parents=True, exist_ok=True)
     mf = media / 'manifest.json'
     items = json.loads(mf.read_text('utf-8'))['items'] if mf.exists() else {}
     for arg in sys.argv[2:]:

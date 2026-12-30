@@ -222,9 +222,9 @@ def noi(o):
     f.write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8'); print(f"ĐÃ NỐI {ten_bo}. Giọng mặc định: {c['defaults']['voice']}")
 
 p = argparse.ArgumentParser(); s = p.add_subparsers(dest='cmd', required=True); s.add_parser('list'); s.add_parser('noi').add_argument('bo')
-q = s.add_parser('sample'); q.add_argument('project', type=pathlib.Path); q.add_argument('--text', required=True); q.add_argument('--voices', required=True); q.add_argument('--takes', type=int, default=2)
-q = s.add_parser('vai'); q.add_argument('project', type=pathlib.Path); q.add_argument('--vai', default=''); q.add_argument('--voices', default='')
-q = s.add_parser('read'); q.add_argument('project', type=pathlib.Path); q.add_argument('--redo', default=''); q.add_argument('--max-speed', type=float, default=1.15)
+q = s.add_parser('sample'); q.add_argument('project', type=du_an); q.add_argument('--text', required=True); q.add_argument('--voices', required=True); q.add_argument('--takes', type=int, default=2)
+q = s.add_parser('vai'); q.add_argument('project', type=du_an); q.add_argument('--vai', default=''); q.add_argument('--voices', default='')
+q = s.add_parser('read'); q.add_argument('project', type=du_an); q.add_argument('--redo', default=''); q.add_argument('--max-speed', type=float, default=1.15)
 o = p.parse_args()
 if o.cmd == 'list' and BO_GIONG:
     for a, b in khac().voices(): print(a + (f' — {b}' if b else ''))

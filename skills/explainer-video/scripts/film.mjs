@@ -2,7 +2,7 @@
 // Kiểm tra, xem trước và xuất phim.
 //   node film.mjs stills  <dự-án> [giây ...]   ảnh nhanh + kiểm tra (mặc định: giữa mỗi câu đọc)
 //   node film.mjs preview <dự-án>              540p kèm 3 ảnh đầu/giữa/cuối, vào thư mục xem-truoc/
-//   node film.mjs final   <dự-án>              1080p kèm SRT, vào thư mục xuat/  (chỉ sau khi người dùng duyệt)
+//   node film.mjs final   <dự-án>              1080p kèm SRT, vào video-final/  (chỉ sau khi người dùng duyệt)
 // Phim dài có chia phần (timeline.json có "parts"):
 //   node film.mjs noi     <dự-án>              soát chỗ nối: ảnh cuối phần trước cạnh ảnh đầu phần sau, so CUOI với DAU
 //   stills|preview ... --phan p02              chỉ làm một phần
@@ -17,8 +17,11 @@ const engine = f => import(pathToFileURL(path.join(cfg.engine, 'core/render', f)
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i < 0 ? null : argv.splice(i, 2)[1] || ''; };
 const only = opt('--phan'), again = (opt('--lam-lai') || '').split(',').filter(Boolean);
 const [mode, projArg, ...times] = argv, stop = m => { console.error(m); process.exit(1); };
+process.on('uncaughtException', e => stop('LỖI: ' + String(e.message || e).slice(0, 1500)));
 if (!['stills', 'preview', 'final', 'noi'].includes(mode) || !projArg) stop('Dùng: node film.mjs stills|preview|final|noi <dự-án> [--phan p02]');
-const proj = path.resolve(projArg), at = (...p) => path.join(proj, ...p);
+const thayDuAn = x => { const o = [path.resolve(x), path.join(cfg.videos, 'video-projects', x)].find(p => fs.existsSync(path.join(p, 'project.json'))); return o || stop(`Không thấy dự án "${x}". Dự án nằm trong ${path.join(cfg.videos, 'video-projects')}`); };   // nhận đường dẫn, hoặc chỉ tên phim
+const proj = thayDuAn(projArg), at = (...p) => path.join(proj, ...p);
+if (!fs.existsSync(at('timeline.json'))) stop('Chưa có timeline.json. Chạy voice.py read trước: độ dài giọng quyết định thời gian cảnh.');
 const pj = JSON.parse(fs.readFileSync(at('project.json'), 'utf8'));
 const { startStaticServer, REPO_ROOT } = await engine('server.mjs');
 const { launchHeadlessBrowser } = await engine('browser.mjs');
@@ -32,6 +35,7 @@ const parts = (tl.parts || []).map(p => ({ ...p, from: Math.ceil(p.start * pj.fp
 parts.forEach((p, i) => { p.to = parts[i + 1]?.from ?? Math.round(tl.duration * pj.fps); });
 const part = only && parts.find(p => p.id === only);
 if (only !== null && !part) stop(`Không có phần "${only}". Có: ${parts.map(p => p.id).join(', ') || 'phim này không chia phần'}`);
+if (times.some(x => !Number.isFinite(Number(x)))) stop('Giây chụp ảnh phải là số.');
 if (only && mode === 'final') stop('Bản xuất luôn là cả phim. Bỏ --phan.');
 if (mode === 'noi' && parts.length < 2) stop('Phim này không chia phần.');
 for (const x of again) if (x !== 'het' && !parts.some(p => p.id === x)) stop(`--lam-lai: không có phần "${x}".`);
@@ -133,7 +137,9 @@ const problems = [], note = [];
   if (q.status !== 0) problems.push(out.trim()); else note.push(...out.split(/\r?\n/).filter(l => /MẮT|TỰ SOÁT/.test(l))); }
 const lines = part ? tl.lines.filter(l => l.phan === part.id) : tl.lines;
 const spread = d => lines.length ? lines.map(l => (l.start + l.end) / 2) : Array.from({ length: 8 }, (_, i) => (i + 0.5) / 8 * d);
-const dir = at(mode === 'final' ? 'xuat' : 'xem-truoc');
+/** Bản xuất dựng trong dự án, xong mới đưa sang video-final, nên ở đó chỉ có phim hoàn chỉnh. */
+const raFinal = f => { const o = path.join(cfg.videos, 'video-final', path.basename(f)); fs.mkdirSync(path.dirname(o), { recursive: true }); fs.copyFileSync(f, o); fs.rmSync(f); return o; };
+const dir = at(mode === 'final' ? 'dung/ban-xuat' : 'xem-truoc');
 
 const pick = mode === 'stills' ? d => (times.length ? times.map(Number) : spread(d)).map(t => [`t${t.toFixed(2)}.png`, t])
   : mode === 'preview' ? d => { const [a, b] = range || [0, d]; return [['1-dau.png', a], ['2-giua.png', (a + b) / 2], ['3-cuoi.png', b - 0.1]]; }
@@ -171,14 +177,15 @@ if (mode === 'noi') { /* đã in ở trên */ }
 else if (mode === 'stills') console.log('Ảnh:', info.files.join('\n     '));
 else if (problems.length) console.log('Chưa dựng phim vì còn lỗi ở dưới.');
 else {
-  // Bản xuất mang ngày giờ viết liền (năm tháng ngày giờ phút giây, giờ máy) để không bao giờ trùng tên.
+  // Tên phim: ngày giờ viết liền (năm tháng ngày giờ phút giây, giờ máy) rồi hậu tố của skill.
   const d = new Date(), when = [d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join('');
-  const tmp = path.join(dir, '_tam'), base = path.join(dir, `${pj.name}-${mode === 'final' ? when : (part ? part.id + '-' : '') + 'xem-truoc'}`);
+  const tmp = path.join(dir, '_tam'); let base = path.join(dir, `${pj.name}-${mode === 'final' ? '' : (part ? part.id + '-' : '') + 'xem-truoc-'}${when}-${cfg.hau_to}`);
   fs.mkdirSync(tmp, { recursive: true });
   const [, wav] = await Promise.all([parts.length ? renderParts(part ? [part] : parts, mode === 'final' ? 1 : 0.5, path.join(tmp, 'hinh.mp4')) : renderSilent(meta.duration, mode === 'final' ? 1 : 0.5, path.join(tmp, 'hinh.mp4')), mixAudio(meta, path.join(tmp, 'tieng.wav'))]);
   await run('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'hinh.mp4'), ...(wav ? [...(range ? ['-ss', String(range[0])] : []), '-i', wav, '-c:a', 'aac', '-b:a', '192k'] : []), '-c:v', 'copy', '-t', String(range ? range[1] - range[0] : meta.duration), '-movflags', '+faststart', base + '.mp4']);
   fs.rmSync(tmp, { recursive: true });
   if (mode === 'final' && fs.existsSync(at('phu-de.srt'))) fs.copyFileSync(at('phu-de.srt'), base + '.srt');
+  if (mode === 'final') { if (fs.existsSync(base + '.srt')) raFinal(base + '.srt'); base = raFinal(base + '.mp4').slice(0, -4); }
   const probe = await run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,nb_frames,duration', '-of', 'compact=p=0', base + '.mp4']);
   const loud = wav ? (await run('ffmpeg', ['-hide_banner', '-i', base + '.mp4', '-vn', '-af', 'ebur128', '-f', 'null', '-'])).match(/I:\s+(-?[\d.]+) LUFS(?![\s\S]*I:)/)?.[1] : null;
   console.log('Phim:', base + '.mp4\n' + probe.trim(), loud ? `\nÂm lượng ${loud} LUFS` : '\nKhông có âm thanh');

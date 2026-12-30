@@ -9,7 +9,7 @@ Mỗi thư mục `skills/<tên>` là một skill độc lập; tên và công d�
 Gom các câu hỏi ở bước 1, 2 và 4 vào ít lượt nhất có thể.
 
 1. **Chọn skill.** Người dùng nói "tất cả" thì cài mọi thư mục trong `skills/`; nói tên thì chỉ cài skill đó; chưa nói thì đưa bảng cho họ chọn.
-2. **Chọn thư mục cài.** Hỏi trong cùng lượt đó: đặt ở đâu, mặc định là `GenVideo` trong thư mục người dùng. Cần khoảng 4 GB trống, tải khoảng 1 GB cho một skill, 1,5 GB cho cả hai. Video làm ra cũng nằm ở đây. Máy đã cài một skill trong bộ thì bỏ qua câu này: script tự dùng lại chỗ cũ.
+2. **Chọn thư mục cài.** Hỏi trong cùng lượt đó: đặt ở đâu, mặc định là `GenVideo` trong thư mục người dùng. Cần khoảng 4 GB trống, tải khoảng 1 GB cho một skill, thêm khoảng 0,5 GB cho mỗi skill nữa. Dự án (`video-projects`) và phim hoàn chỉnh (`video-final`) cũng nằm ở đây. Máy đã cài một skill trong bộ thì bỏ qua câu này: script tự dùng lại chỗ cũ.
 3. **Tải repo** vào một thư mục tạm, nếu chưa có: `git clone --depth 1 https://github.com/minhnb04ict/gen-video-skill.git`. Máy chưa có Git thì xin phép rồi chạy `winget install -e --id Git.Git`.
 4. **Kiểm tra máy:** `python skills/<tên>/scripts/cai_dat.py --kiem-tra`. Script in sẵn lệnh `winget` cho từng công cụ còn thiếu. Nói cho người dùng biết sẽ cài gì, họ đồng ý mới chạy, rồi kiểm tra lại. Không cần khởi động lại máy giữa chừng.
    Script cũng cho biết máy đã có giọng đọc tiếng Việt chưa. Chưa có thì **hỏi người dùng**, đừng tự chọn: gợi ý cài VieNeu (miễn phí, chạy trên máy, 25 giọng, khoảng 1 GB), hoặc họ nói tên bộ khác. Chọn bộ khác thì làm theo `skills/<tên>/references/bo-giong-khac.md`: tìm hiểu, báo giấy phép và chi phí, được đồng ý mới cài và nối.
@@ -25,8 +25,8 @@ Gom các câu hỏi ở bước 1, 2 và 4 vào ít lượt nhất có thể.
 ## Lưu ý
 
 - **Codex:** lệnh cài cần mạng và ghi ra ngoài thư mục làm việc, nên xin quyền chạy ngoài sandbox cho riêng lệnh đó.
-- **Cập nhật:** tải bản mới của repo rồi chạy lại bước 5, không cần `--thu-muc` hay `--giong`. Mặc định người dùng đã đổi, quy tắc riêng và video được giữ; bản skill cũ nằm trong `skill-cu` ở thư mục cài. Bộ dựng hình cũ hơn bản skill cần thì script tự nâng và cất bản cũ vào `ban-cu`; mới hơn thì giữ nguyên.
-- **Quy tắc:** script soát bộ dựng hình theo quy tắc bản đồ Việt Nam và quy tắc riêng của người dùng (thư mục `quy-tac` ở nơi cài, nếu có). Báo `KHÔNG ĐẠT` thì chưa được dùng, đừng bỏ bước này.
+- **Cập nhật:** tải bản mới của repo rồi chạy lại bước 5, không cần `--thu-muc` hay `--giong`. Mặc định người dùng đã đổi, quy tắc riêng và video được giữ; bản skill cũ nằm trong `old-skills` ở thư mục cài. Bộ dựng hình cũ hơn bản skill cần thì script tự nâng và cất bản cũ vào `old-versions`; mới hơn thì giữ nguyên. Script in `LƯU Ý` có dự án cũ nằm ngoài `video-projects` thì hỏi người dùng, họ đồng ý mới chuyển.
+- **Quy tắc:** script soát bộ dựng hình theo quy tắc đi kèm skill (thư mục `rules` trong skill, hiện có bản đồ Việt Nam) và quy tắc riêng của người dùng (thư mục `rules` ở nơi cài, nếu có). Báo `KHÔNG ĐẠT` thì chưa được dùng, đừng bỏ bước này.
 - **Thư mục cài** mỗi máy một khác. Lấy từ `config.json` của skill, đừng dùng đường dẫn trong ví dụ.
 - **Lỗi:** đọc dòng `DỪNG:` cho người dùng. Đừng tự đổi giọng đọc, sửa phiên bản, hay cài tay từng phần.
 - **`lemo-opuscar-video`:** chỉ cài thư viện của nó qua script. Bản gốc có hướng dẫn bản đồ sai chủ quyền Việt Nam, script gỡ phần đó.

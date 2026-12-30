@@ -36,5 +36,5 @@ Khi họ để dành hoặc loại ý, ghi vào sổ (tạo nếu chưa có), kh
 ## Đã loại
 - [2026-12-30] Tên ý · lý do nếu có
 ## Đã làm
-- [2026-12-30] Tên ý · thư mục dự án
+- [2026-12-30] Tên ý · dự án ở `video-projects/<tên>`, phim ở `video-final`
 ```

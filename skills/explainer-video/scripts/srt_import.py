@@ -2,7 +2,10 @@
 Mốc phụ đề giữ nguyên. Các dòng của cùng một câu được gộp để VieNeu đọc liền hơi, đúng ngữ điệu.
 Có vai.json thì "Bà: Cháu ăn cơm chưa?" được gán cho vai Bà, tên vai không bị đọc và không hiện trên phụ đề."""
 from common import *
-proj, src = pathlib.Path(sys.argv[1]), sys.argv[2]; cues = read_srt(src); cast = read_cast(proj)
+if len(sys.argv) < 3: sys.exit(__doc__)
+proj, src = du_an(sys.argv[1]), sys.argv[2]
+if not pathlib.Path(src).is_file(): sys.exit(f'Không thấy file SRT: {src}')
+cues = read_srt(src); cast = read_cast(proj)
 if not cues: sys.exit('Không đọc được dòng phụ đề nào trong file SRT.')
 for a, b in zip(cues, cues[1:]):
     if b['start'] < a['end'] - 0.01: print(f"CHÚ Ý: mốc chồng nhau ở {stamp(b['start'])}: {b['text'][:40]}")

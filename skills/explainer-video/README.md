@@ -62,8 +62,8 @@ Muốn dùng bộ khác, cứ nói tên, ví dụ "dùng bộ giọng ... thay V
 
 ### Máy sẽ thay đổi những gì
 
-- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `explainer-video` (dựng hình). Video cũng nằm ở đây.
-- Skill được đặt vào `.claude\skills\explainer-video` (Claude Code) hoặc `.agents\skills\explainer-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `skill-cu` ở thư mục cài.
+- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `explainer-video` (dựng hình). Dự án nằm trong `video-projects`, phim xuất xong nằm trong `video-final`.
+- Skill được đặt vào `.claude\skills\explainer-video` (Claude Code) hoặc `.agents\skills\explainer-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `old-skills` ở thư mục cài.
 - Không sửa Python hay chương trình khác của bạn.
 
 **Đừng đổi tên hay di chuyển thư mục cài.** Lỡ rồi thì nhờ AI cài lại vào vị trí mới.
@@ -96,7 +96,7 @@ Skill dừng ba lần để bạn quyết định:
 2. **Giọng đọc:** nghe thử vài giọng rồi chọn. AI không nghe được âm thanh, nên bạn là người duyệt.
 3. **Bản xem trước:** ưng rồi mới xuất 1080p.
 
-Phim hoàn chỉnh nằm ở `<thư mục cài>\<tên video>\xuat\`, tên file kèm ngày giờ nên không đè bản cũ. Máy cần vài phút để dựng một video khoảng 45 giây.
+Phim hoàn chỉnh nằm ở `<thư mục cài>\video-final\`, chung cho mọi skill; các file để sửa lại phim nằm ở `<thư mục cài>\video-projects\<tên video>\`. Tên file có ngày giờ và hậu tố `EV` cho biết phim làm bằng skill này, ví dụ `ten-phim-20261230124105-EV.mp4`; bản xem thử có thêm `xem-truoc`. Mỗi lần dựng là một file mới, không đè bản cũ. Máy cần vài phút để dựng một video khoảng 45 giây.
 
 ## Đổi mặc định
 
@@ -119,19 +119,19 @@ Cập nhật skill explainer-video từ https://github.com/minhnb04ict/gen-video
 
 Phần đã tải, video, sổ ý tưởng và các mặc định bạn đã đổi được giữ lại.
 
-Bộ dựng hình cũ hơn bản skill cần cũng được nâng theo; bản cũ cất trong `ban-cu` ở thư mục cài.
+Bộ dựng hình cũ hơn bản skill cần cũng được nâng theo; bản cũ cất trong `old-versions` ở thư mục cài.
 
 Muốn nâng bộ dựng hình trước khi skill có bản mới, nói với AI: "bộ dựng hình của explainer-video có gì mới không?". AI tải bản mới ra chỗ riêng, soát quy tắc, dựng thử, báo cho bạn rồi mới đổi. Không ưng thì nói "quay lại bản cũ".
 
 ## Quy tắc riêng
 
-Nói với AI "từ nay mọi phim luôn..." hoặc "đừng bao giờ...". Quy tắc được ghi vào thư mục `quy-tac` ở nơi cài, dùng chung cho các skill trong bộ và không mất khi cập nhật. Quy tắc máy kiểm tra được thì phim vi phạm sẽ không dựng được; quy tắc còn lại AI tự đối chiếu, bạn vẫn nên xem lại.
+Nói với AI "từ nay mọi phim luôn..." hoặc "đừng bao giờ...". Quy tắc được ghi vào thư mục `rules` ở nơi cài, dùng chung cho các skill trong bộ và không mất khi cập nhật. Quy tắc máy kiểm tra được thì phim vi phạm sẽ không dựng được; quy tắc còn lại AI tự đối chiếu, bạn vẫn nên xem lại.
 
 Quy tắc bản đồ Việt Nam có sẵn trong skill: không có đường lưỡi bò, Hoàng Sa và Trường Sa ghi đúng tên và là của Việt Nam. Máy không nhìn được đường vẽ sẵn trong ảnh, nên phim có bản đồ thì bạn cần tự xem.
 
 ## Gỡ cài đặt
 
-1. Chép các video muốn giữ ra chỗ khác.
+1. Chép `video-final` (phim hoàn chỉnh) và `video-projects` (file để sửa lại phim) ra chỗ khác nếu muốn giữ.
 2. Xóa thư mục skill: `.claude\skills\explainer-video` hoặc `.agents\skills\explainer-video` trong thư mục người dùng.
 3. Xóa thư mục cài. Nếu còn dùng skill khác trong bộ thì giữ lại `vieneu`.
 

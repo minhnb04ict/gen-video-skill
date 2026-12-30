@@ -4,7 +4,7 @@ Chạy lại sau khi thêm bớt câu; sau đó chạy voice.py read."""
 from common import *
 import shutil
 if len(sys.argv) < 3: sys.exit(__doc__)
-proj = pathlib.Path(sys.argv[1]); f = proj/'lines.json'; spec = json.loads(f.read_text('utf-8')); L = spec['lines']; ids = [l['id'] for l in L]; starts = {}; names = {}
+proj = du_an(sys.argv[1]); f = proj/'lines.json'; spec = json.loads(f.read_text('utf-8')); L = spec['lines']; ids = [l['id'] for l in L]; starts = {}; names = {}
 for a in sys.argv[2:]:
     m = re.fullmatch(r'(p\d{2,3})=([\w-]+)(?::(.+))?', a)
     if not m: sys.exit(f'Sai dạng: {a}. Ví dụ p01=c01:"Mở đầu"')
@@ -17,7 +17,7 @@ if order != sorted(order): sys.exit('Mã phần phải tăng dần theo thứ t�
 cur = None
 for l in L: cur = starts.get(l['id'], cur); l['phan'] = cur
 spec['phan'] = names; f.write_text(json.dumps(spec, ensure_ascii=False, indent=1), 'utf-8')
-tpl = SKILL/'assets/phim-dai'; made = []
+tpl = SKILL/'assets/long-film'; made = []
 for src in (tpl/'chung').iterdir():
     dst = proj/'chung'/src.name
     if not dst.exists(): dst.parent.mkdir(exist_ok=True); shutil.copy(src, dst); made.append(dst)

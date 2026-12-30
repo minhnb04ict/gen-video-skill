@@ -1,15 +1,15 @@
 """Nâng bộ dựng hình của skill lên bản mới, thử ở chỗ riêng trước. Giống hệt nhau ở mọi skill. Cách làm đầy đủ: references/cap-nhat.md
   python cap_nhat.py xem              có gì mới, không đổi gì
-  python cap_nhat.py tai [commit]     tạo bản thử: kho bản mới và một bản sao của skill, ở cap-nhat/<tên skill>/ trong thư mục cài
+  python cap_nhat.py tai [commit]     tạo bản thử: kho bản mới và một bản sao của skill, ở updates/<tên skill>/ trong thư mục cài
   python cap_nhat.py thu [--style X]  trong bản thử: soát quy tắc, kiểm tra công cụ, dựng một phim ngắn
   python cap_nhat.py doi              đưa bản thử vào dùng. Chỉ chạy khi đã thử đạt và người dùng đồng ý. Hỏng thì tự quay lại
   python cap_nhat.py quay-lai         dùng lại bản trước lần đổi gần nhất
   python cap_nhat.py bo               bỏ bản thử
-Bản cũ được cất trong ban-cu/, không bị xóa."""
+Bản cũ được cất trong old-versions/, không bị xóa."""
 from kho_goc import *
 import argparse, hashlib, urllib.request
 TEN = re.search(r'^name:\s*([\w-]+)', (SKILL/'SKILL.md').read_text('utf-8'), re.M)[1]
-T = GOC/'cap-nhat'/TEN; TS = T/'skill'; TK = T/KHO.name; SO = GOC/'ban-cu'/f'{TEN}.json'
+T = cho('updates', 'cap-nhat')/TEN; TS = T/'skill'; TK = T/KHO.name; SO = cho('old-versions', 'ban-cu')/f'{TEN}.json'
 BO = shutil.ignore_patterns('__pycache__', '*.pyc', '.git')
 ghi = lambda f, x: f.write_text(json.dumps(x, ensure_ascii=False, indent=2) + '\n', 'utf-8', newline='\n')
 doc = lambda f: json.loads(f.read_text('utf-8'))
@@ -91,7 +91,7 @@ def quay_lai():
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('viec', choices=['xem', 'tai', 'thu', 'doi', 'quay-lai', 'bo']); p.add_argument('commit', nargs='?'); p.add_argument('--style')
     o = p.parse_args()
-    if SKILL.parent.parent.name == 'cap-nhat': sys.exit('Đây là skill thử. Chạy cap_nhat.py của skill thật.')
+    if SKILL.parent.parent.name in ('updates', 'cap-nhat'): sys.exit('Đây là skill thử. Chạy cap_nhat.py của skill thật.')
     if not CONFIG[BAN['khoa']] or not CONFIG['videos']: sys.exit('Skill chưa cài xong. Chạy scripts/cai_dat.py trước.')
     if o.viec == 'xem': xem()
     elif o.viec == 'tai': tai_ban(o.commit)

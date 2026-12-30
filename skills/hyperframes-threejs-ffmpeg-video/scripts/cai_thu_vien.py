@@ -1,8 +1,8 @@
-"""Cài hoặc sửa bộ máy dựng phim (HyperFrames, seek2mp4, GSAP, Three.js) đúng bản đã thử, ghi trong assets/may/: python cai_thu_vien.py
+"""Cài hoặc sửa bộ máy dựng phim (HyperFrames, seek2mp4, GSAP, Three.js) đúng bản đã thử, ghi trong assets/engine/: python cai_thu_vien.py
 Chạy lại được nhiều lần, phần đã xong thì bỏ qua. Không cập nhật bằng lệnh của HyperFrames: bản mới chưa được thử với skill."""
 from common import *
 import hashlib, shutil, subprocess, time
-G = SKILL/'assets/may'; TEN = ('package.json', 'package-lock.json', 'three-gop.js'); DAU = MAY/'da-cai.txt'
+G = SKILL/'assets/engine'; TEN = ('package.json', 'package-lock.json', 'three-gop.js'); DAU = MAY/'da-cai.txt'
 def chay(*a, loi, lan=1, **k):
     a = [str(x) for x in a]
     for i in range(lan):   # Windows hay khóa file vài giây sau khi chương trình vừa đóng
@@ -23,8 +23,8 @@ if not xong or not all((N/m/'package.json').is_file() for m in ('hyperframes', '
     chay('npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error', lan=3, loi='npm không cài được. Kiểm tra mạng; báo EBUSY thì đóng cửa sổ lệnh đang mở thư mục hyperframes-video, rồi chạy lại.')
 # Công cụ nền vệ tinh của HyperFrames không có Hoàng Sa, Trường Sa theo quy tắc: gỡ hẳn.
 for p in (N/'hyperframes').rglob('bake-basemap*'): p.unlink()
-for f in sorted((SKILL/'ban-do').glob('kho-*.py')):
-    for m in ('hyperframes', 'seek2mp4'): chay(sys.executable, '-X', 'utf8', f, N/m, loi='DỪNG: bộ máy còn nội dung bản đồ bị cấm. Đừng dùng cho tới khi sạch.', capture_output=True, text=True, encoding='utf-8')
+for f in sorted((SKILL/'rules').rglob('kho-*.py')):
+    for m in ('hyperframes', 'seek2mp4'): chay(sys.executable, '-X', 'utf8', f, N/m, loi='DỪNG: bộ máy trái quy tắc trong rules/. Đừng dùng cho tới khi sạch.', capture_output=True, text=True, encoding='utf-8')
 if not (MAY/'lib/three.js').is_file() or not xong:
     chay('node', N/'esbuild/bin/esbuild', 'three-gop.js', '--bundle', '--format=iife', '--global-name=THREE', '--minify', '--log-level=error', '--outfile=lib/three.js', loi='Không gộp được Three.js.')
     (MAY/'lib/gsap.js').write_text('\n;'.join(re.sub(r'//# sourceMappingURL.*', '', (N/f'gsap/dist/{p}.min.js').read_text('utf-8')) for p in ('gsap', 'SplitText', 'DrawSVGPlugin', 'MorphSVGPlugin', 'MotionPathPlugin', 'CustomEase')), 'utf-8')

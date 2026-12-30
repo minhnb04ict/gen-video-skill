@@ -65,8 +65,8 @@ Muốn dùng bộ khác, cứ nói tên, ví dụ "dùng bộ giọng ... thay V
 
 ### Máy sẽ thay đổi những gì
 
-- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `hyperframes-video` (bộ máy dựng phim, khoảng 500 MB). Video cũng nằm ở đây.
-- Skill được đặt vào `.claude\skills\hyperframes-threejs-ffmpeg-video` (Claude Code) hoặc `.agents\skills\hyperframes-threejs-ffmpeg-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `skill-cu` ở thư mục cài.
+- Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `hyperframes-video` (bộ máy dựng phim, khoảng 500 MB). Dự án nằm trong `video-projects`, phim xuất xong nằm trong `video-final`.
+- Skill được đặt vào `.claude\skills\hyperframes-threejs-ffmpeg-video` (Claude Code) hoặc `.agents\skills\hyperframes-threejs-ffmpeg-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `old-skills` ở thư mục cài.
 - seek2mp4 ghi kết quả tự thử vào `AppData\Local\seek2mp4`. Nếu HyperFrames cần trình duyệt riêng, nó để ở `.cache\hyperframes`.
 - Không gửi số liệu sử dụng: phần thống kê của HyperFrames được tắt.
 - Không sửa Python hay chương trình khác của bạn.
@@ -99,7 +99,7 @@ Skill dừng ba lần để bạn quyết định:
 2. **Giọng đọc:** nghe thử rồi chọn. AI không nghe được âm thanh, nên bạn là người duyệt.
 3. **Bản xem trước:** ưng rồi mới xuất 1080p.
 
-Phim hoàn chỉnh nằm ở `<thư mục cài>\<tên video>\xuat\`, tên file kèm ngày giờ nên không đè bản cũ. Trên máy thử (i5-12400F, RTX 2060), một phim 12 giây có cảnh 3D dựng hình hết khoảng 4 giây; phần lâu nhất là AI viết cảnh.
+Phim hoàn chỉnh nằm ở `<thư mục cài>\video-final\`, chung cho mọi skill; các file để sửa lại phim nằm ở `<thư mục cài>\video-projects\<tên video>\`. Tên file có ngày giờ và hậu tố `HF` cho biết phim làm bằng skill này, ví dụ `ten-phim-20261230124105-HF.mp4`; bản xem thử có thêm `xem-truoc`. Mỗi lần dựng là một file mới, không đè bản cũ. Trên máy thử (i5-12400F, RTX 2060), một phim 12 giây có cảnh 3D dựng hình hết khoảng 4 giây; phần lâu nhất là AI viết cảnh.
 
 ## Đổi mặc định
 
@@ -125,13 +125,13 @@ Phần đã tải, video, sổ ý tưởng và các mặc định bạn đã đ�
 
 ## Quy tắc riêng
 
-Nói với AI "từ nay mọi phim luôn..." hoặc "đừng bao giờ...". Quy tắc được ghi vào thư mục `quy-tac` ở nơi cài, dùng chung cho các skill trong bộ và không mất khi cập nhật. Quy tắc máy kiểm tra được thì phim vi phạm sẽ không dựng được; quy tắc còn lại AI tự đối chiếu, bạn vẫn nên xem lại.
+Nói với AI "từ nay mọi phim luôn..." hoặc "đừng bao giờ...". Quy tắc được ghi vào thư mục `rules` ở nơi cài, dùng chung cho các skill trong bộ và không mất khi cập nhật. Quy tắc máy kiểm tra được thì phim vi phạm sẽ không dựng được; quy tắc còn lại AI tự đối chiếu, bạn vẫn nên xem lại.
 
 Quy tắc bản đồ Việt Nam có sẵn trong skill: không có đường lưỡi bò, Hoàng Sa và Trường Sa ghi đúng tên và là của Việt Nam. Máy không nhìn được đường vẽ sẵn trong ảnh, nên phim có bản đồ thì bạn cần tự xem.
 
 ## Gỡ cài đặt
 
-1. Chép các video muốn giữ ra chỗ khác.
+1. Chép `video-final` (phim hoàn chỉnh) và `video-projects` (file để sửa lại phim) ra chỗ khác nếu muốn giữ.
 2. Xóa thư mục skill: `.claude\skills\hyperframes-threejs-ffmpeg-video` hoặc `.agents\skills\hyperframes-threejs-ffmpeg-video` trong thư mục người dùng.
 3. Xóa thư mục cài. Nếu còn dùng skill khác trong bộ thì giữ lại `vieneu`.
 
