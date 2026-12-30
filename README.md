@@ -15,7 +15,7 @@ Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code
 ## Cài một skill
 
 1. Bấm vào tên skill ở bảng trên để đọc yêu cầu máy và hướng dẫn cài chi tiết.
-2. Vào **Releases** ở cột bên phải, tải file zip **có tên bắt đầu bằng tên skill đó**.
+2. Vào [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file zip **có tên bắt đầu bằng tên skill đó**.
 3. Giải nén, rồi làm theo hướng dẫn trong `README.md` của skill.
 
 Chưa có bản nào trong Releases thì bấm **Code → Download ZIP**, giải nén và mở thư mục `skills\<tên skill>`.
@@ -37,7 +37,7 @@ gen-video-skill/
 
 ## Báo lỗi
 
-Mở **Issues**, ghi **tên skill** ở đầu tiêu đề và dán thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
+Mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi **tên skill** ở đầu tiêu đề và dán thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
 
 ## Giấy phép
 

@@ -1,6 +1,6 @@
 # explainer-video: video giải thích tiếng Việt
 
-Một skill trong bộ **Gen Video Skill**.
+Một skill trong bộ [**Gen Video Skill**](https://github.com/minhnb04ict/gen-video-skill).
 
 Skill cho [Claude Code](https://claude.com/claude-code) trên Windows: biến ý tưởng, kịch bản hoặc file SRT thành video có giọng đọc tiếng Việt. Hình và giọng đều được tạo ngay trên máy bạn, không mất phí API tạo hình hay tạo giọng.
 
@@ -44,8 +44,8 @@ Máy đã có Python bản khác vẫn cần thêm 3.12. Hai bản nằm cạnh 
 
 ### Bước 1. Tải về
 
-- **Cách dễ nhất:** vào mục **Releases** ở trang chính của repo, tải file có tên bắt đầu bằng `explainer-video-v`.
-- Nếu chưa có bản nào trong Releases: ở trang chính của repo, bấm nút xanh **Code → Download ZIP**. Sau khi giải nén, mở thư mục `skills\explainer-video`.
+- **Cách dễ nhất:** vào mục [**Releases**](https://github.com/minhnb04ict/gen-video-skill/releases), tải file có tên bắt đầu bằng `explainer-video-v`.
+- Nếu chưa có bản nào trong Releases: ở [trang chính của repo](https://github.com/minhnb04ict/gen-video-skill), bấm nút xanh **Code → Download ZIP**. Sau khi giải nén, mở thư mục `skills\explainer-video`.
 
 ### Bước 2. Giải nén
 
@@ -87,7 +87,7 @@ CÀI XONG. Mở cuộc trò chuyện mới trong Claude Code rồi gõ /explaine
 Dành cho người quen dùng Git:
 
 ```powershell
-git clone <địa-chỉ-repo> gen-video-skill
+git clone https://github.com/minhnb04ict/gen-video-skill.git
 cd gen-video-skill\skills\explainer-video
 powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -Thu-muc D:\GenVideo
 ```
@@ -160,7 +160,7 @@ Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong S
 | Skill báo thiếu VieNeu hay bộ dựng hình | Thư mục cài đã bị đổi tên hoặc di chuyển. Chạy lại bộ cài |
 | Giọng đọc sai một từ hoặc con số | Nhờ Claude đổi cách đọc riêng câu đó, ví dụ "câu 3 đọc là hai phẩy năm" |
 
-Vẫn chưa được thì mở **Issues** ở trang chính của repo, ghi `explainer-video` ở đầu tiêu đề và dán nội dung cửa sổ cài đặt hoặc thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
+Vẫn chưa được thì mở [**Issues**](https://github.com/minhnb04ict/gen-video-skill/issues), ghi `explainer-video` ở đầu tiêu đề và dán nội dung cửa sổ cài đặt hoặc thông báo lỗi. Nhớ xóa tên người dùng và đường dẫn riêng trước khi dán.
 
 ## Giấy phép
 
