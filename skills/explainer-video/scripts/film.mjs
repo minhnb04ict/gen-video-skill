@@ -7,7 +7,7 @@
 //   node film.mjs noi     <dự-án>              soát chỗ nối: ảnh cuối phần trước cạnh ảnh đầu phần sau, so CUOI với DAU
 //   stills|preview ... --phan p02              chỉ làm một phần
 //   preview|final  ... --lam-lai p01,p03|het   dựng lại dù không thấy đổi. Bình thường phần không đổi được dùng lại, bị ngắt thì chạy lại lệnh là làm tiếp
-import crypto from 'node:crypto'; import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
+import crypto from 'node:crypto'; import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -128,6 +128,9 @@ async function mixAudio(meta, out) {
 }
 
 const problems = [], note = [];
+// Chốt quy tắc: bản đồ Việt Nam và quy tắc riêng của người dùng. Không đạt, hoặc không kiểm tra được, thì không dựng.
+{ const q = spawnSync(cfg.python || 'python', ['-X', 'utf8', path.join(here, 'quy_tac.py'), proj], { encoding: 'utf8' }), out = (q.stdout || '') + (q.stderr || '') + (q.error?.message || '');
+  if (q.status !== 0) problems.push(out.trim()); else note.push(...out.split(/\r?\n/).filter(l => /MẮT|TỰ SOÁT/.test(l))); }
 const lines = part ? tl.lines.filter(l => l.phan === part.id) : tl.lines;
 const spread = d => lines.length ? lines.map(l => (l.start + l.end) / 2) : Array.from({ length: 8 }, (_, i) => (i + 0.5) / 8 * d);
 const dir = at(mode === 'final' ? 'xuat' : 'xem-truoc');

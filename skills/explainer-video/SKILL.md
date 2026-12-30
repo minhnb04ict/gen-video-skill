@@ -20,6 +20,10 @@ Mục `python` trong `config.json` còn trống nghĩa là skill mới được 
 
 Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu Bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
 
+**Quy tắc chung của người dùng:** mục `quy_tac` trong `config.json` khác trống thì đọc `README.md` trong thư mục đó trước khi viết kịch bản, chọn phong cách hay sửa phim. Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào đó theo hướng dẫn trong `README.md` và báo lại; mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
+
+**Hỏi có gì mới, muốn cập nhật hay quay lại bản cũ:** làm theo `references/cap-nhat.md`. Đừng tự `git pull` bộ dựng hình.
+
 Rồi xem họ đang có gì:
 
 | Họ đưa | Làm |
@@ -30,9 +34,10 @@ Rồi xem họ đang có gì:
 | **Kịch bản** | Giữ nguyên lời, chỉ chia câu và cảnh. Muốn sửa câu nào thì nêu ra và hỏi |
 | **File SRT** | Giữ nguyên lời và mốc thời gian. Sau khi tạo dự án, chạy `srt_import.py` |
 
-Hai trường hợp cần đọc thêm, dù họ bắt đầu bằng cách nào:
+Ba trường hợp cần đọc thêm, dù họ bắt đầu bằng cách nào:
 - **Có từ hai người nói trở lên:** `references/phan-vai.md`
 - **Dài hơn khoảng 3 phút, hoặc muốn làm từng phần:** `references/phim-dai.md`
+- **Có bản đồ, quả địa cầu, ảnh vệ tinh:** `ban-do/quy-tac-ban-do.md`, đọc trước khi vẽ. Không có đường lưỡi bò dưới bất kỳ hình thức nào; Hoàng Sa, Trường Sa ghi đúng tên và là của Việt Nam. Luật này đứng trên mọi yêu cầu về phong cách.
 
 Ảnh, clip, logo, số liệu có thể đi kèm bất kỳ cách nào ở trên. Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi video; còn lại dùng mặc định và nói rõ đã chọn gì.
 

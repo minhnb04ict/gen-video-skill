@@ -33,9 +33,9 @@ const run = (cmd, args, o = {}) => new Promise((ok, no) => { const p = spawn(cmd
 const cong = f => path.join(LEMO, 'core/render', f), PY = path.join(LEMO, '.venv/Scripts/python.exe'), problems = [], note = [];
 const loi = s => s.split(/\r?\n/).filter(l => /LỖI|^  \S/.test(l)).map(l => l.replace(/^\s*(LỖI:)?\s*/, '')).filter(Boolean);
 
-// 1. Luật cứng: phông tiếng Việt và bản đồ. Không đạt thì không dựng.
-{ const [f, b] = await Promise.all([run(cfg.python, [path.join(here, 'phong.py'), 'soat', proj], { cho: true }), run(cfg.python, ['-X', 'utf8', path.join(here, '../ban-do/kiem-ban-do.py'), proj], { cho: true })]);
-  if (f.c) problems.push(...(loi(f.out).length ? loi(f.out) : [f.out.slice(-400)])); if (b.c) problems.push('BẢN ĐỒ KHÔNG ĐẠT:\n' + b.out.trim()); else if (/MẮT/.test(b.out)) note.push('Phim có bản đồ: phóng to từng cảnh bản đồ, tự nhìn và gửi người dùng duyệt.'); }
+// 1. Luật cứng: phông tiếng Việt, bản đồ và quy tắc riêng của người dùng. Không đạt thì không dựng.
+{ const [f, b] = await Promise.all([run(cfg.python, [path.join(here, 'phong.py'), 'soat', proj], { cho: true }), run(cfg.python, ['-X', 'utf8', path.join(here, 'quy_tac.py'), proj], { cho: true })]);
+  if (f.c) problems.push(...(loi(f.out).length ? loi(f.out) : [f.out.slice(-400)])); if (b.c) problems.push(b.out.trim()); else note.push(...b.out.split(/\r?\n/).filter(l => /MẮT|TỰ SOÁT/.test(l))); }
 
 process.on('uncaughtException', e => stop('LỖI TRANG HOẶC CÔNG CỤ: ' + String(e.message || e).slice(0, 900)));   // await ở cấp ngoài cũng đi vào đây
 // 2. Mở trang: ảnh, chữ đè, ảnh/clip hỏng, trạng thái các phần.

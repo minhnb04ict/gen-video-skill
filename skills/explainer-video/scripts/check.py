@@ -16,5 +16,6 @@ row('Chrome/Edge', any((pathlib.Path(p)/x).exists() for p in pf if p for x in ('
 for m in ('numpy', 'scipy', 'PIL'):
     try: __import__(m); row('Python ' + m, True)
     except ImportError: row('Python ' + m, False, 'dùng python ghi trong config.json, hoặc cài numpy scipy pillow')
+if CONFIG.get('quy_tac'): row('Quy tắc chung', (pathlib.Path(CONFIG['quy_tac'])/'README.md').is_file(), CONFIG['quy_tac'] + ' (đọc README.md trước khi làm)')
 print(f"Còn trống: {shutil.disk_usage(CONFIG['videos'] or '.').free/2**30:.0f} GB")
 sys.exit(bool(bad))

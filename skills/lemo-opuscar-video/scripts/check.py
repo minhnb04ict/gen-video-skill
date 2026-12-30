@@ -15,4 +15,5 @@ else: row('VieNeu', VIENEU_PY.exists() and (V/'models/hub').is_dir(), str(V))
 for t in ('git', 'node', 'ffmpeg', 'ffprobe'): row(t, bool(shutil.which(t)), shutil.which(t) or 'mở lại ứng dụng nếu vừa cài xong')
 pf = [os.environ.get(k, '') for k in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA')]
 row('Chrome/Edge', any((pathlib.Path(p)/x).exists() for p in pf if p for x in ('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')))
+if CONFIG.get('quy_tac'): row('Quy tắc chung', (pathlib.Path(CONFIG['quy_tac'])/'README.md').is_file(), CONFIG['quy_tac'] + ' (đọc README.md trước khi làm)')
 print(f"Còn trống: {shutil.disk_usage(CONFIG['videos'] or '.').free/2**30:.0f} GB"); sys.exit(bool(bad))

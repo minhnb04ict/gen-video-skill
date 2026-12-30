@@ -19,6 +19,10 @@ Mục `python` trong `config.json` còn trống nghĩa là skill mới được 
 
 Chạy `python $S/scripts/check.py`. Thiếu phần của thư viện thì `python $S/scripts/cai_thu_vien.py` (hỏi trước nếu phải tải mới, khoảng 400 MB). Bộ giọng hỏng thì dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
 
+**Quy tắc chung của người dùng:** mục `quy_tac` trong `config.json` khác trống thì đọc `README.md` trong thư mục đó trước khi viết kịch bản, chọn phong cách hay sửa phim. Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào đó theo hướng dẫn trong `README.md` và báo lại; mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
+
+**Hỏi có gì mới, muốn cập nhật hay quay lại bản cũ:** làm theo `references/cap-nhat.md`. Đừng tự `git pull` bộ dựng hình.
+
 | Họ đưa | Làm |
 |---|---|
 | **Chưa có gì** | `references/len-y-tuong.md`, phần "Chưa có ý tưởng" |
@@ -101,4 +105,4 @@ Sửa đúng chỗ cần: lời ở `lines.json` rồi `voice.py read` (chỉ c�
 - Manga Panels, Text Flash Cuts, Comic History cần công cụ tạo ảnh AI, chưa hỗ trợ. Whiteboard, Chalkboard, Pen Plotter viết chữ từng nét, chưa có bộ nét tiếng Việt.
 - Hợp nhất với phim 20 giây đến 2 phút. Không hứa phim sẽ viral.
 - Số liệu, sự kiện cần nguồn; ghi vào `y-do.md`. Không dùng nhân vật, logo, giai điệu của người khác. Giọng clone thuộc về một người thật: chỉ dùng khi người dùng gọi tên giọng đó.
-- Không cập nhật thư viện bằng `setup.sh` của nó: bản gốc có quy tắc bản đồ sai. Chỉ dùng `cai_thu_vien.py`.
+- Không cập nhật thư viện bằng `setup.sh` của nó: bản gốc có quy tắc bản đồ sai. Chỉ dùng `cap_nhat.py` và `cai_thu_vien.py`.

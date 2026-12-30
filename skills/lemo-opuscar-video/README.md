@@ -122,6 +122,16 @@ Cập nhật skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-vi
 
 Phần đã tải, video, sổ ý tưởng và các mặc định bạn đã đổi được giữ lại. Đừng cập nhật thư viện bằng `setup.sh` của nó, vì bản gốc có quy tắc bản đồ sai.
 
+Bộ dựng hình cũ hơn bản skill cần cũng được nâng theo; bản cũ cất trong `ban-cu` ở thư mục cài.
+
+Muốn nâng bộ dựng hình trước khi skill có bản mới, nói với AI: "bộ dựng hình của lemo-opuscar-video có gì mới không?". AI tải bản mới ra chỗ riêng, soát quy tắc, dựng thử, báo cho bạn rồi mới đổi. Không ưng thì nói "quay lại bản cũ".
+
+## Quy tắc riêng
+
+Nói với AI "từ nay mọi phim luôn..." hoặc "đừng bao giờ...". Quy tắc được ghi vào thư mục `quy-tac` ở nơi cài, dùng chung cho các skill trong bộ và không mất khi cập nhật. Quy tắc máy kiểm tra được thì phim vi phạm sẽ không dựng được; quy tắc còn lại AI tự đối chiếu, bạn vẫn nên xem lại.
+
+Quy tắc bản đồ Việt Nam có sẵn trong skill: không có đường lưỡi bò, Hoàng Sa và Trường Sa ghi đúng tên và là của Việt Nam. Máy không nhìn được đường vẽ sẵn trong ảnh, nên phim có bản đồ thì bạn cần tự xem.
+
 ## Gỡ cài đặt
 
 1. Chép các video muốn giữ ra chỗ khác.

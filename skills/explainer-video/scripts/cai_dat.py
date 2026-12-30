@@ -13,7 +13,6 @@ SRC = pathlib.Path(__file__).resolve().parents[1]; NHA = pathlib.Path.home()
 TEN = re.search(r'^name:\s*([\w-]+)', (SRC/'SKILL.md').read_text('utf-8'), re.M)[1]
 NOI = {'claude': pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or NHA/'.claude')/'skills', 'codex': NHA/'.agents/skills'}
 CODEX_CU = pathlib.Path(os.environ.get('CODEX_HOME') or NHA/'.codex')/'skills'   # nơi $skill-installer của Codex đặt skill
-MAY = {'engine': ('https://github.com/doorlessai/explainer-video.git', 'be559f988bb6f46134d199ba865d2df65f42a708')}
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument('--kiem-tra', action='store_true'); p.add_argument('--cho', choices=['claude', 'codex', 'ca-hai']); p.add_argument('--thu-muc'); p.add_argument('--giong')
 o = p.parse_args(); os.environ.update(PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
@@ -67,7 +66,8 @@ else:
     cu = [doc(f) for d in [*dich.values(), SRC] for f in [d/'config.json']] + [doc(f) for r in (*NOI.values(), CODEX_CU) if r.is_dir() for f in r.glob('*/config.json')]
     goc = next((pathlib.Path(c['videos']) for c in cu if c.get('videos') and c.get('vieneu') and pathlib.Path(c['videos']).is_dir()), NHA/'GenVideo')
 print('Thư mục cài:', goc)
-V = goc/'vieneu'; vpy = V/'env/Scripts/python.exe'; co_giong = vpy.exists() and not subprocess.run([str(vpy), '-c', "import importlib.metadata as m,sys;sys.exit(m.version('vieneu')!='3.8.3')"], capture_output=True).returncode
+CAN = re.search(r'^vieneu==(\S+)', (SRC/'scripts/vieneu-requirements.txt').read_text('utf-8'), re.M)[1]   # bản giọng skill cần
+V = goc/'vieneu'; vpy = V/'env/Scripts/python.exe'; co_giong = vpy.exists() and not subprocess.run([str(vpy), '-c', "import importlib.metadata as m,sys;sys.exit(m.version('vieneu')!=sys.argv[1])", CAN], capture_output=True).returncode
 
 # Giọng đọc: giữ bộ đang dùng; chưa có bộ nào thì để người dùng chọn.
 dang = next((c['bo_giong'] for d in dich.values() for c in [doc(d/'config.json')] if c.get('bo_giong') and pathlib.Path(c['bo_giong']).is_dir()), '')
@@ -101,15 +101,7 @@ if not KHAC: buoc('Mô hình giọng (khoảng 600 MB nếu chưa có)'); chay([
 if KHAC and not (KHAC/'ket_noi.py').exists():
     KHAC.mkdir(parents=True, exist_ok=True)
     for f in (SRC/'assets/bo-giong-mau').iterdir(): (KHAC/f.name).write_text(f.read_text('utf-8').replace('__TEN__', o.giong), 'utf-8')
-goi = doc(SRC/'config.json'); con = False
-if 'engine' in goi:
-    buoc('Bộ dựng hình Explainer Video'); E = goc/'explainer-video'; mang = 'Không tải được từ GitHub. Kiểm tra mạng rồi chạy lại.'
-    if not (E/'core/runtime/stage.js').exists():
-        if E.exists() and any(x.name != '.git' for x in E.iterdir()): dung(f'{E} đã có nhưng không phải bộ dựng hình. Chọn --thu-muc khác.')
-        E.mkdir(exist_ok=True); chay(['git', 'init', '-q'], mang, cwd=E); chay(['git', 'fetch', '-q', '--depth', '1', *MAY['engine']], mang, cwd=E); chay(['git', '-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD'], mang, cwd=E)
-    if not (E/'node_modules/three/package.json').exists(): chay(['npm', 'ci', '--no-audit', '--no-fund', '--loglevel=error'], 'npm không cài được thư viện.', cwd=E)
-    print('Xong.')
-
+con = False
 for ai, d in dich.items():
     buoc(f'Đặt skill cho {ai}'); that = pathlib.Path(os.path.realpath(d)); lien_ket = d.exists() and that != pathlib.Path(os.path.realpath(d.parent))/d.name; cu = doc(d/'config.json')
     if that == SRC: print('Skill đang nằm đúng chỗ.')
@@ -118,10 +110,13 @@ for ai, d in dich.items():
         if d.exists(): luu = goc/'skill-cu'/f"{TEN}-{ai}-{time.strftime('%Y%m%d%H%M%S')}"; luu.parent.mkdir(exist_ok=True); shutil.move(str(d), str(luu)); print('Bản cũ cất ở', luu)
         d.parent.mkdir(parents=True, exist_ok=True); shutil.copytree(SRC, d, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.git'))
     if not lien_ket:   # giữ các mặc định người dùng đã đổi
-        c = doc(d/'config.json'); c['defaults'].update({k: v for k, v in cu.get('defaults', {}).items() if k in c['defaults']}); c['bo_giong'] = cu.get('bo_giong', '')
-        duong = dict(engine=goc/'explainer-video', lemo=goc/'lemo-opuscar', vieneu=V, python=vpy, videos=goc, ideas=goc/'y-tuong.md'); c.update({k: v.as_posix() for k, v in duong.items() if k in c})
+        c = doc(d/'config.json'); c.setdefault('defaults', {}).update({k: v for k, v in cu.get('defaults', {}).items() if k in c['defaults']}); c['bo_giong'] = cu.get('bo_giong', ''); b = doc(d/'ban.json')
+        duong = dict(vieneu=V, python=vpy, videos=goc, ideas=goc/'y-tuong.md'); c.update({k: v.as_posix() for k, v in duong.items() if k in c})
+        if b: c[b['khoa']] = (goc/b['repo'].rsplit('/', 1)[-1].removesuffix('.git')).as_posix()   # bộ dựng hình nằm trong thư mục mang tên repo của nó
+        if 'quy_tac' in c: c['quy_tac'] = (goc/'quy-tac').as_posix() if (goc/'quy-tac/README.md').is_file() else cu.get('quy_tac', '')   # quy tắc riêng của người dùng, không có thì để trống
         (d/'config.json').write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8')
-    if (d/'scripts/cai_thu_vien.py').exists(): buoc('Thư viện phong cách (khoảng 400 MB nếu chưa có)'); chay([vpy, d/'scripts/cai_thu_vien.py'], 'Chưa cài xong thư viện, xem dòng báo ở trên.')
+    if (d/'scripts/cai_thu_vien.py').exists(): buoc('Bộ dựng hình (khoảng 400 MB nếu chưa có)'); chay([vpy, '-X', 'utf8', d/'scripts/cai_thu_vien.py'], 'Chưa cài xong bộ dựng hình, xem dòng báo ở trên.')
+    if (d/'scripts/quy_tac.py').exists(): buoc('Soát quy tắc'); chay([vpy, '-X', 'utf8', d/'scripts/quy_tac.py', '--kho'], 'Bộ dựng hình chưa theo đúng quy tắc, xem dòng báo ở trên. Đừng dùng cho tới khi sửa xong.')
     if KHAC or doc(d/'config.json').get('bo_giong'):
         buoc('Nối giọng đọc')
         if KHAC and 'raise NotImplementedError' in (KHAC/'ket_noi.py').read_text('utf-8'): con = True; continue

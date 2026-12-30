@@ -25,7 +25,9 @@ Gom các câu hỏi ở bước 1, 2 và 4 vào ít lượt nhất có thể.
 ## Lưu ý
 
 - **Codex:** lệnh cài cần mạng và ghi ra ngoài thư mục làm việc, nên xin quyền chạy ngoài sandbox cho riêng lệnh đó.
-- **Cập nhật:** tải bản mới của repo rồi chạy lại bước 5, không cần `--thu-muc` hay `--giong`. Mặc định người dùng đã đổi và video được giữ; bản skill cũ nằm trong `skill-cu` ở thư mục cài.
+- **Cập nhật:** tải bản mới của repo rồi chạy lại bước 5, không cần `--thu-muc` hay `--giong`. Mặc định người dùng đã đổi, quy tắc riêng và video được giữ; bản skill cũ nằm trong `skill-cu` ở thư mục cài. Bộ dựng hình cũ hơn bản skill cần thì script tự nâng và cất bản cũ vào `ban-cu`; mới hơn thì giữ nguyên.
+- **Quy tắc:** script soát bộ dựng hình theo quy tắc bản đồ Việt Nam và quy tắc riêng của người dùng (thư mục `quy-tac` ở nơi cài, nếu có). Báo `KHÔNG ĐẠT` thì chưa được dùng, đừng bỏ bước này.
+- **Thư mục cài** mỗi máy một khác. Lấy từ `config.json` của skill, đừng dùng đường dẫn trong ví dụ.
 - **Lỗi:** đọc dòng `DỪNG:` cho người dùng. Đừng tự đổi giọng đọc, sửa phiên bản, hay cài tay từng phần.
 - **`lemo-opuscar-video`:** chỉ cài thư viện của nó qua script. Bản gốc có hướng dẫn bản đồ sai chủ quyền Việt Nam, script gỡ phần đó.
 
