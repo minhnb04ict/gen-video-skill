@@ -18,6 +18,10 @@ Cài skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill c
 Cài skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
 ```
 
+```text
+Cài skill hyperframes-threejs-ffmpeg-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
+```
+
 Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI sẽ hỏi. Máy chưa có giọng đọc tiếng Việt thì AI gợi ý cài VieNeu, hoặc nối bộ giọng khác mà bạn chọn. AI tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải về. Cần khoảng 4 GB trống. Xong thì mở cuộc trò chuyện mới và gõ tên skill.
 
 > **Dành cho AI đang cài giúp người dùng:** đừng chỉ chép thư mục skill. Hãy `git clone` repo này rồi làm theo [AGENTS.md](AGENTS.md); mỗi skill có `scripts/cai_dat.py` để cài luôn các công cụ nó cần.
@@ -29,6 +33,7 @@ Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
 | [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.3 |
+| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, VieNeu-TTS | 1.0 |
 | [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.3 |
 
 <!-- HET-DANH-SACH -->

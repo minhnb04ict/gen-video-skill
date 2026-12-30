@@ -1,0 +1,1 @@
+{"name":"hyperframes-may","private":true,"description":"Bo may dung phim cho skill hyperframes-threejs-ffmpeg-video","dependencies":{"gsap":"3.15.1","hyperframes":"0.10.82","seek2mp4":"0.2.12","three":"0.188.0"}}

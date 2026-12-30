@@ -1,0 +1,12 @@
+/* Khung chung. Đổi giao diện phim trong index.html, đừng sửa ở đây. */
+* { box-sizing: border-box; margin: 0; }
+body { background: #000; overflow: hidden; }
+#root { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+#nen3d { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); z-index: 1; }
+.canh { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); z-index: 2; padding: var(--tren) var(--phai) var(--duoi) var(--trai); display: flex; flex-direction: column; }
+.tu, .kt { display: inline-block; }
+.day { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+#phu-de { position: absolute; z-index: 9; left: var(--trai); right: var(--phai); bottom: var(--duoi); text-align: center; font-size: var(--pd-co, 54px); font-weight: 800; line-height: 1.25; color: var(--pd-mau, #fff); text-shadow: 0 3px 14px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.9); }
+#phu-de .pd { position: absolute; left: 0; right: 0; bottom: 0; text-wrap: balance; }
+#phu-de .dang { color: var(--pd-nhan, #ffd23f); }
+#phu-de.pd-the .pd { left: 50%; right: auto; width: max-content; max-width: 100%; transform: translateX(-50%); padding: .3em .7em; border-radius: .4em; background: var(--pd-nen, rgba(12,14,22,.86)); text-shadow: none; }

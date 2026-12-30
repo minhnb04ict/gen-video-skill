@@ -30,5 +30,6 @@ Gom các câu hỏi ở bước 1, 2 và 4 vào ít lượt nhất có thể.
 - **Thư mục cài** mỗi máy một khác. Lấy từ `config.json` của skill, đừng dùng đường dẫn trong ví dụ.
 - **Lỗi:** đọc dòng `DỪNG:` cho người dùng. Đừng tự đổi giọng đọc, sửa phiên bản, hay cài tay từng phần.
 - **`lemo-opuscar-video`:** chỉ cài thư viện của nó qua script. Bản gốc có hướng dẫn bản đồ sai chủ quyền Việt Nam, script gỡ phần đó.
+- **`hyperframes-threejs-ffmpeg-video`:** cần Node.js 22.19 trở lên. Bộ máy chỉ cài qua script (gói npm khóa bản, gỡ công cụ bản đồ sai). seek2mp4 nên có card NVIDIA; tự thử hỏng thì báo người dùng.
 
 Sửa hoặc thêm skill vào repo: xem `THEM-SKILL.md`.

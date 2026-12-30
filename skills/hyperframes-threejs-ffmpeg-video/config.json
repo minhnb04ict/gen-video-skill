@@ -1,0 +1,15 @@
+{
+  "bo_giong": "",
+  "vieneu": "",
+  "python": "",
+  "videos": "",
+  "ideas": "",
+  "quy_tac": "",
+  "defaults": {
+    "voice": "Adam bựa",
+    "aspect": "9:16",
+    "fps": 30,
+    "nhac": "nhe",
+    "captions": true
+  }
+}

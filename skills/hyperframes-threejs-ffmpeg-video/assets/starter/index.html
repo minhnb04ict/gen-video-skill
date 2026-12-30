@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phim</title>
+<link rel="stylesheet" href="./lib/phim.css">
+<script src="./lib/gsap.js"></script>
+<script src="./lib/three.js"></script>
+<script src="./lib/du-lieu.js"></script>
+<script src="./lib/phim.js"></script>
+<style>
+/* Giao diện của phim này. Phông: scripts/phong.py tải vào fonts/. */
+#root { font-family: 'Be Vietnam Pro', sans-serif; color: #f5f7ff; background: #0d1226; --pd-nhan: #ffd23f; }
+.canh { justify-content: flex-start; }
+.canh h1 { font-size: 92px; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<!-- film.mjs điền data-width, data-height, data-duration. -->
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="10">
+  <canvas id="nen3d"></canvas>
+  <!-- Mỗi cảnh một section. data-tu: câu mở cảnh, data-den: câu cuối. film.mjs điền mốc theo giọng. -->
+  <!-- CANH -->
+  <!-- PHAN:DAU --><!-- PHAN:HET -->
+</div>
+<script>
+moPhim(P => {
+  const { T, tl, chu, cau, tieng } = P, s = P.san('#nen3d', { fov: 32 });
+  const den = new THREE.DirectionalLight('#ffe2b8', 3); den.position.set(4, 6, 6); den.castShadow = true; s.scene.add(den);
+  const vat = new THREE.Mesh(new THREE.RoundedBoxGeometry(2, 2, 2, 6, .25), new THREE.MeshStandardMaterial({ color: '#5b8cff', roughness: .35 })); s.scene.add(vat);
+  s.camera.position.set(0, 0, 13); if (P.W > P.H) vat.position.x = 2.6; else vat.position.y = P.doc ? -.6 : -.4;
+  s.moi(t => { vat.rotation.set(.35 + t * .15, t * .5, 0); });
+  // Khung khởi đầu: mỗi câu một dòng chữ lớn. Thay bằng cảnh thật.
+  for (const e of P.$$('.canh:has(h1)')) { chu(e.querySelector('h1'), cau(e.dataset.tu).start, { kieu: 'len' }); if (e.dataset.tu !== tl.lines[0].id) tieng('vut', cau(e.dataset.tu).start - .1, .15); }
+  P.phuDe({ kieu: 'nhan' });
+});
+</script>
+</body>
+</html>

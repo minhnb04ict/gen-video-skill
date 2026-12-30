@@ -1,0 +1,14 @@
+{
+  "ten": "hyperframes-threejs-ffmpeg-video",
+  "phien_ban": "1.0",
+  "mo_ta": "Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip",
+  "cong_cu": "HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, VieNeu-TTS",
+  "xoa_trong_config": [
+    "bo_giong",
+    "vieneu",
+    "python",
+    "videos",
+    "ideas",
+    "quy_tac"
+  ]
+}
