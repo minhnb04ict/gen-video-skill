@@ -46,9 +46,10 @@ Muốn dùng ở nhiều AI cùng lúc thì nói thêm "cài cho cả Claude Cod
 
 - **Dùng ngay:** chọn Nhiệm vụ rồi dán câu này, đổi tên skill nếu cần:
   ```text
-  Đọc https://github.com/minhnb04ict/gen-video-skill/tree/main/gemini/explainer-video rồi làm video theo hướng dẫn đó cho tôi
+  Đọc https://raw.githubusercontent.com/minhnb04ict/gen-video-skill/main/gemini/explainer-video/SKILL.md và các file .md nó nhắc tới, rồi làm video theo đúng bản đó cho tôi. Bỏ qua kỹ năng cùng tên đã cài trong Gemini nếu có.
   ```
 - **Lưu thành skill:** tải repo về máy (nút Code, Download ZIP) và giải nén. Vào gemini.google.com, chọn Tùy chỉnh, Skills, Tạo, Tải lên, rồi chọn thư mục `gemini/explainer-video`. Mỗi lần tải lên một skill. Đừng chọn thư mục trong `skills`, vì đó là bản có mã.
+- **Đã lưu bản cũ trong Gemini:** xóa bản cũ ở mục Kỹ năng rồi tải bản mới lên. Còn bản cũ thì Gemini có thể dùng nó thay cho link bạn dán.
 
 Gemini cần mạng cho máy tính từ xa: bật "Network access for remote computer" trong cài đặt Nhiệm vụ. Google đang mở dần tùy chọn này nên có thể tài khoản của bạn chưa có.
 
