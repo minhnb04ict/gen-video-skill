@@ -7,6 +7,8 @@ def row(name, ok, info=''):
     global bad; bad += not ok; print(('CÓ    ' if ok else 'THIẾU ') + name + (f' · {info}' if info else ''))
 sua = 'chạy cai_thu_vien.py'
 row('Thư viện Lemo-Opuscar', (LEMO/'core/render/video.mjs').exists(), str(LEMO) if (LEMO/'core/render/video.mjs').exists() else sua)
+from kho_goc import phong_cach
+c, t = phong_cach(LEMO); row('Phong cách', c == t > 0, (f'{c}/{t}' if t else f'mới có {c}, tải dở') + ('' if c == t > 0 else f', {sua} để tải tiếp'))
 d = LEMO/'DIRECTOR.md'; row('Quy tắc bản đồ Việt Nam trong thư viện', d.exists() and 'quy tắc bản đồ Việt Nam' in d.read_text('utf-8') and not (LEMO/'styles/flow-field/demo').exists(), sua + ' nếu thiếu')
 row('Gói Node của thư viện', all((LEMO/'node_modules'/m/'package.json').exists() for m in ('three', 'playwright-core')), sua + ' nếu thiếu')
 row('Python của thư viện', LEMO_PY.exists() and not subprocess.run([str(LEMO_PY), '-c', 'import scipy,soundfile,soxr,numba,fontTools,brotli'], capture_output=True).returncode, sua + ' nếu thiếu')

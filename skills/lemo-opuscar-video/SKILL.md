@@ -1,23 +1,26 @@
 ---
 name: lemo-opuscar-video
 description: >-
-  Làm phim ngắn nghệ thuật, kể chuyện bằng tiếng Việt theo 99 phong cách của thư viện Lemo-Opuscar (giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ...), giọng đọc VieNeu, từ con số không đến MP4 và SRT.
+  Làm phim ngắn nghệ thuật, kể chuyện bằng tiếng Việt theo 99 phong cách của thư viện Lemo-Opuscar (giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ...), giọng đọc người dùng chọn, từ con số không đến MP4 và SRT.
   Dùng skill này khi người dùng gọi tên lemo-opuscar-video, Lemo, Opuscar; khi họ muốn phim có chất nghệ thuật, thơ, cổ tích, kỷ niệm, cảm xúc, phim hoạt hình ngắn, trailer, giới thiệu thương hiệu bằng một phong cách mỹ thuật cụ thể,
   từ một ý tưởng, kịch bản, file SRT hoặc chưa có gì; khi họ hỏi Lemo-Opuscar có phong cách nào, hợp với gì; và khi sửa một phim đã làm bằng skill này. Có phân vai nhiều giọng (trẻ em, người già, nam, nữ) và phim dài nhiều phần.
   Make Vietnamese narrated art and story films in Lemo-Opuscar styles. Video giải thích kiến thức, hướng dẫn, số liệu, Shorts thông thường và ảnh bìa YouTube thì dùng explainer-video.
+compatibility: Windows 10/11, AI agent chạy được lệnh trên máy (Claude Code, Codex, Google Antigravity, Gemini CLI). Cần Git, Node.js, Python 3.12, FFmpeg, Chrome; scripts/cai_dat.py kiểm tra và cài phần còn lại. Cần mạng lúc cài.
 ---
 
 # Phim nghệ thuật tiếng Việt
 
-**Lemo-Opuscar** cho phong cách, công cụ dựng hình, nhạc và tiếng động bằng code. **VieNeu** đọc lời trên máy. Người dùng chỉ cần một ý tưởng; ảnh, clip, logo là tùy chọn.
+**Lemo-Opuscar** cho phong cách, công cụ dựng hình, nhạc và tiếng động bằng code. Bộ giọng người dùng chọn (gợi ý VieNeu) đọc lời. Người dùng chỉ cần một ý tưởng; ảnh, clip, logo là tùy chọn.
 
 Trả lời bằng tiếng Việt thường ngày, ít thuật ngữ. `$S` là thư mục chứa file này. `python` trong các lệnh là chương trình ghi ở mục `python` của `config.json`; mặc định (giọng, khổ, tốc độ khung) cũng nằm ở đó. `<thư viện>` là mục `lemo`.
 
 ## Bắt đầu
 
-Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc: gợi ý VieNeu, họ muốn bộ khác thì theo `references/bo-giong-khac.md`. Đồng ý rồi thì chạy `scripts/cai_dat.py --cho claude --giong vieneu` (Codex: `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào, **chưa có giọng đọc, bộ dựng hình và phong cách**. Cài xong mới làm phim, và đừng tự chép tay từng phần. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc. **Người dùng đã nêu bộ giọng nào thì dùng bộ đó**, theo `references/bo-giong-khac.md`. Chưa nêu thì hỏi; VieNeu là gợi ý, không phải mặc định, nên chưa được chọn thì đừng cài. Có câu trả lời rồi thì chạy `scripts/cai_dat.py --cho <AI> --giong <bộ giọng>` bằng Python của máy; `<bộ giọng>` là `vieneu` hoặc tên ngắn của bộ khác; `<AI>` là `claude` (Claude Code), `codex` (Codex) hoặc `gemini` (Google Antigravity, Gemini CLI). Đọc phần đầu file đó trước. Lệnh này có thể mất hơn 10 phút: chạy nền hoặc đặt thời gian chờ dài. Bị ngắt thì chạy lại đúng lệnh cũ, script tải tiếp phần thiếu. Chỉ khi thấy `CÀI XONG` mới là xong.
 
-Chạy `python $S/scripts/check.py`. Thiếu phần của thư viện thì `python $S/scripts/cai_thu_vien.py` (hỏi trước nếu phải tải mới, khoảng 400 MB). Bộ giọng hỏng thì dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
+Bạn là ứng dụng Gemini ở chế độ Nhiệm vụ, tức lệnh chạy trên máy tính từ xa của Google: đừng dùng bản này. Dùng bản chỉ có chữ ở `gemini/lemo-opuscar-video` trong https://github.com/minhnb04ict/gen-video-skill, với giọng Gemini TTS.
+
+Chạy `python $S/scripts/check.py`. Thiếu phần của thư viện thì `python $S/scripts/cai_thu_vien.py` (hỏi trước nếu phải tải mới, khoảng 400 MB). Bộ giọng hỏng thì dừng và hỏi, không lặng lẽ đổi sang giọng khác. Dùng bộ giọng người dùng đã chọn: mục `bo_giong` trong `config.json` trống là VieNeu, khác trống là bộ khác và phải đọc `references/bo-giong-khac.md`. Họ muốn đổi bộ giọng lúc nào cũng được, theo file đó.
 
 **Quy tắc chung:** trước khi viết kịch bản, chọn phong cách hay sửa phim, đọc `rules/README.md` của skill này, và `README.md` trong thư mục ghi ở mục `quy_tac` của `config.json` nếu mục đó khác trống (quy tắc riêng của người dùng). Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào thư mục ở `quy_tac` theo hướng dẫn trong `README.md` của nó và báo lại; đừng ghi vào `rules/` của skill vì cập nhật sẽ thay mất. Mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
 

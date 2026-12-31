@@ -7,7 +7,8 @@ def row(name, ok, info=''):
     global bad; bad += not ok; print(('CÓ    ' if ok else 'THIẾU ') + name + (f' · {info}' if info else ''))
 row('Explainer Video', (E/'core/runtime/stage.js').exists(), str(E))
 row('Thư viện three', (E/'node_modules/three/package.json').exists(), 'nếu thiếu: chạy npm install trong thư mục engine')
-row('Style', (E/'styles').is_dir(), f"{len([d for d in (E/'styles').glob('*') if d.is_dir()]) if (E/'styles').is_dir() else 0} mẫu")
+from kho_goc import phong_cach
+c, t = phong_cach(E); row('Phong cách', c == t > 0, (f'{c}/{t}' if t else f'mới có {c}, tải dở') + ('' if c == t > 0 else ', chạy cai_thu_vien.py để tải tiếp'))
 if BO_GIONG: row('Bộ giọng ' + pathlib.Path(BO_GIONG).name, pathlib.Path(CONFIG['python']).exists() and all((pathlib.Path(BO_GIONG)/f).is_file() for f in ('ket_noi.py', 'ket_noi.json')), BO_GIONG)
 else: row('VieNeu', VIENEU_PY.exists() and (V/'models/hub').is_dir(), str(V))
 for t in ('node', 'ffmpeg', 'ffprobe'): row(t, bool(shutil.which(t)), shutil.which(t) or 'mở lại ứng dụng nếu vừa cài xong')

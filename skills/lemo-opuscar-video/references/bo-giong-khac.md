@@ -1,6 +1,6 @@
 # Dùng bộ giọng tiếng Việt khác VieNeu
 
-Mặc định và được gợi ý là VieNeu: miễn phí, chạy trên máy, đã thử với skill này. Người dùng muốn bộ khác thì hỗ trợ, theo các bước dưới. Đừng tự đề nghị đổi khi họ đang dùng tốt.
+Lựa chọn của người dùng luôn đứng trước. VieNeu chỉ là gợi ý, vì miễn phí, chạy trên máy và đã thử với skill này. Người dùng nêu bộ khác thì làm theo các bước dưới, đừng cài VieNeu kèm theo. Đừng tự đề nghị đổi khi họ đang dùng tốt.
 
 ## 1. Tìm hiểu và xin phép
 

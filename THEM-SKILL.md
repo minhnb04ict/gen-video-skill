@@ -23,7 +23,7 @@ Gói Python riêng của bộ dựng hình phải cài vào môi trường riên
 ## Cập nhật một skill
 
 1. Sửa bản hằng ngày, tăng `phien_ban` trong `goi.json` của skill đó.
-2. `python skill-packaging.py --thu`: chép, kiểm tra, cài thử như người dùng mới cho cả Claude Code và Codex. Không đạt thì chưa push.
+2. `python skill-packaging.py --thu`: chép, kiểm tra, cài thử như người dùng mới cho Claude Code, Codex và Gemini. Không đạt thì chưa push.
 3. Commit, push. Người khác cài từ link nên nhận ngay bản mới; không cần file zip hay Release.
 
 Đổi phần dùng chung (danh sách `CHUNG` trong `skill-packaging.py`) thì chép sang mọi skill và tăng phiên bản mọi skill.
@@ -36,7 +36,17 @@ Mỗi skill có số phiên bản riêng. Sửa skill này không cần phát h�
 
 - Tên thư mục, `name` trong SKILL.md và lệnh gõ trong Claude Code phải giống nhau: chữ thường không dấu, có gạch ngang, theo công cụ hoặc loại video. Tên không được trùng.
 - Mô tả trong SKILL.md phải nói rõ **khi nào dùng skill này thay vì skill kia**. Claude chọn skill dựa vào mô tả, nên hai mô tả na ná nhau sẽ khiến nó gọi nhầm.
+- `SKILL.md` theo chuẩn [Agent Skills](https://agentskills.io/specification) để AI nào cũng đọc được. `skill-packaging.py` kiểm tra: mục được phép ở phần mở đầu, độ dài mô tả, dung lượng file, tên thư mục.
+- Hướng dẫn trong skill không dựa vào tính năng riêng của một AI. Nơi từng AI tìm skill chỉ ghi ở `scripts/noi_cai.py`.
 - Mỗi skill tự đủ, không gọi file của skill khác. Người dùng có thể chỉ cài một cái.
 - Commit bắt đầu bằng tên skill: `explainer-video: sửa ngắt phụ đề`.
 - Không ghi cứng thư mục máy bạn trong skill: đường dẫn chỉ lấy từ `config.json`, bộ cài điền theo máy người dùng.
 - Không đưa lên: API key, giọng clone, video, đường dẫn máy riêng. `skill-packaging.py` sẽ chặn những thứ nó nhận ra, nhưng vẫn nên tự xem lại trước khi push. Skill cần API key thì hướng dẫn người dùng tự đặt bằng biến môi trường.
+
+## Bản cho ứng dụng Gemini
+
+Ứng dụng Gemini có thể từ chối skill có file mã, nên mỗi skill có thêm bản chỉ có chữ ở `gemini/<tên>`.
+
+- Viết tay: `SKILL.md`. Chép `references/giong-gemini.md` từ skill có sẵn, giữ giống nhau. Chỉ được có file `.md`, và không giấu mã trong đó.
+- Tự tạo: `rules/` và `references/phong-cach.md`. Quy tắc nào có nhắc tới file mã thì viết thêm bản chữ cạnh nó trong `rules`, tên `<quy tắc>.gemini.md`.
+- Sửa quy trình ở `skills/<tên>` thì xem bản này có cần sửa theo không.

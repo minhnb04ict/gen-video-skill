@@ -7,6 +7,7 @@
   python cap_nhat.py bo               bỏ bản thử
 Bản cũ được cất trong old-versions/, không bị xóa."""
 from kho_goc import *
+from noi_cai import MOI_NOI
 import argparse, hashlib, urllib.request
 TEN = re.search(r'^name:\s*([\w-]+)', (SKILL/'SKILL.md').read_text('utf-8'), re.M)[1]
 T = cho('updates', 'cap-nhat')/TEN; TS = T/'skill'; TK = T/KHO.name; SO = cho('old-versions', 'ban-cu')/f'{TEN}.json'
@@ -80,7 +81,7 @@ def doi():
     can_thu()
     if not (T/'thu.json').is_file() or doc(T/'thu.json')['dau'] != dau(): sys.exit('Chưa thử đạt, hoặc đã sửa sau khi thử. Chạy "thu" trước.')
     doi_cho(TK, TS); xoa(T)
-    for g in (pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or pathlib.Path.home()/'.claude')/'skills', pathlib.Path.home()/'.agents/skills', pathlib.Path.home()/'.codex/skills'):
+    for g in MOI_NOI:
         d = g/TEN   # bản cho AI khác, dùng chung bộ dựng hình
         if (d/'config.json').is_file() and pathlib.Path(os.path.realpath(d)) != SKILL and doc(d/'config.json').get(BAN['khoa']) == CONFIG[BAN['khoa']]: print(f'CÒN MỘT BẢN KHÁC ở {d}: chạy {SKILL/"scripts/cai_dat.py"} với --cho phù hợp để đưa bản này sang.')
 def quay_lai():

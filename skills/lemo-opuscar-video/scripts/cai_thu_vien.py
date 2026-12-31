@@ -19,4 +19,4 @@ def chuan_bi(d):
 if __name__ == '__main__':
     for t in ('git', 'npm', 'node'):
         if not shutil.which(t): sys.exit(f'Thiếu {t}. Cài rồi chạy lại.')
-    cai(chuan_bi, BO); print('Thư viện sẵn sàng:', KHO)
+    cai(chuan_bi, BO, ('styles/flow-field/', 'styleboard/')); print('Thư viện sẵn sàng:', KHO)

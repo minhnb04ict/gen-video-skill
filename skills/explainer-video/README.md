@@ -2,7 +2,7 @@
 
 Một skill trong bộ [**Gen Video Skill**](https://github.com/minhnb04ict/gen-video-skill).
 
-Skill cho [Claude Code](https://claude.com/claude-code) và [Codex](https://openai.com/codex/) trên Windows: biến ý tưởng, kịch bản hoặc file SRT thành video có giọng đọc tiếng Việt. Hình và giọng đều được tạo ngay trên máy bạn, không mất phí API tạo hình hay tạo giọng.
+Skill cho [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/) và [Google Antigravity](https://antigravity.google/) trên Windows: biến ý tưởng, kịch bản hoặc file SRT thành video có giọng đọc tiếng Việt. Hình và giọng đều được tạo ngay trên máy bạn, không mất phí API tạo hình hay tạo giọng.
 
 > Đây là dự án độc lập, không phải của tác giả Explainer Video hay VieNeu. Skill dùng [Explainer Video](https://github.com/doorlessai/explainer-video) để dựng hình và [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để đọc lời.
 
@@ -26,9 +26,9 @@ Skill cho [Claude Code](https://claude.com/claude-code) và [Codex](https://open
 | Thứ cần có | Ghi chú |
 |---|---|
 | Windows 10 hoặc 11, 64-bit | Chưa hỗ trợ macOS và Linux |
-| [Claude Code](https://claude.com/claude-code) hoặc [Codex](https://openai.com/codex/) | Đã đăng nhập và dùng được |
+| [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/) hoặc [Google Antigravity](https://antigravity.google/) | Đã đăng nhập và dùng được |
 | Khoảng 4 GB trống | Cài xong chiếm khoảng 2 GB |
-| Mạng Internet | Chỉ cần lúc cài. Dựng hình và đọc giọng không cần mạng, riêng Claude Code và Codex thì có |
+| Mạng Internet | Chỉ cần lúc cài. Dựng hình và đọc giọng không cần mạng, riêng AI thì có |
 
 Không cần card đồ họa rời để tạo giọng. Bộ cài còn cần năm công cụ dưới đây. **Bạn không phải tự cài**: AI kiểm tra và xin phép cài giúp thứ còn thiếu.
 
@@ -44,7 +44,7 @@ Máy đã có Python bản khác vẫn cần thêm 3.12. Hai bản nằm cạnh 
 
 ## Cài đặt
 
-Mở **Claude Code** hoặc **Codex**, dán câu này:
+Mở **Claude Code**, **Codex** hoặc **Google Antigravity**, dán câu này:
 
 ```text
 Cài skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
@@ -52,18 +52,20 @@ Cài skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill c
 
 AI sẽ hỏi bạn muốn đặt ở thư mục nào và dùng giọng đọc nào, tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải khoảng 1 GB. Bạn chỉ cần bấm đồng ý khi được hỏi. Đứt mạng thì bảo "cài tiếp", phần đã xong được bỏ qua.
 
-Cài xong, mở **cuộc trò chuyện mới** và gõ `/explainer-video` (Claude Code) hoặc `$explainer-video` (Codex).
+Dùng trong **ứng dụng Gemini** thì lấy bản chỉ có chữ ở [`gemini/explainer-video`](../../gemini/explainer-video), đọc bằng giọng Gemini TTS. Cách làm: xem [README chính](../../README.md#dùng-trong-ứng-dụng-gemini).
+
+Cài xong, mở **cuộc trò chuyện mới** và gõ `/explainer-video` (Claude Code, Antigravity) hoặc `$explainer-video` (Codex).
 
 ### Giọng đọc
 
-Máy chưa có bộ giọng tiếng Việt thì AI gợi ý cài **VieNeu**: miễn phí, chạy trên máy, 25 giọng Bắc Trung Nam. Bạn đồng ý thì AI mới tải.
+Bạn chọn bộ giọng, AI ưu tiên lựa chọn của bạn. Chưa có ý thì AI gợi ý **VieNeu**: miễn phí, chạy trên máy, 25 giọng Bắc Trung Nam, và chỉ cài khi bạn đồng ý.
 
 Muốn dùng bộ khác, cứ nói tên, ví dụ "dùng bộ giọng ... thay VieNeu". AI sẽ tìm hiểu, cho bạn biết giấy phép và chi phí, rồi cài và nối vào skill nếu bộ đó đọc được tiếng Việt. Đổi sau khi cài cũng được. Bộ ngoài VieNeu chưa được thử sẵn, bạn cần nghe thử trước khi dùng.
 
 ### Máy sẽ thay đổi những gì
 
 - Trong thư mục bạn chọn: thêm `vieneu` (giọng đọc, dùng chung cho các skill) và `explainer-video` (dựng hình). Dự án nằm trong `video-projects`, phim xuất xong nằm trong `video-final`.
-- Skill được đặt vào `.claude\skills\explainer-video` (Claude Code) hoặc `.agents\skills\explainer-video` (Codex) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `old-skills` ở thư mục cài.
+- Skill được đặt vào `.claude\skills\explainer-video` (Claude Code), `.agents\skills\explainer-video` (Codex, Gemini CLI) hoặc `.gemini\config\skills\explainer-video` (Google Antigravity) trong thư mục người dùng. Bản cũ cùng tên, nếu có, được cất vào `old-skills` ở thư mục cài.
 - Không sửa Python hay chương trình khác của bạn.
 
 **Đừng đổi tên hay di chuyển thư mục cài.** Lỡ rồi thì nhờ AI cài lại vào vị trí mới.
@@ -111,7 +113,7 @@ Nói thẳng với AI, ví dụ "từ giờ dùng giọng Trúc Ly và khổ nga
 
 ## Cập nhật
 
-Dán vào Claude Code hoặc Codex:
+Dán vào Claude Code, Codex hoặc Google Antigravity:
 
 ```text
 Cập nhật skill explainer-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
@@ -141,7 +143,7 @@ Git, Node.js, Python, FFmpeg và Chrome là chương trình riêng, gỡ trong S
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Cài FFmpeg, Git... xong mà skill vẫn báo thiếu | Đóng hẳn Claude Code hoặc Codex rồi mở lại. Vẫn báo thiếu thì khởi động lại máy |
+| Cài FFmpeg, Git... xong mà skill vẫn báo thiếu | Đóng hẳn Claude Code, Codex hoặc Google Antigravity rồi mở lại. Vẫn báo thiếu thì khởi động lại máy |
 | Codex báo không có mạng hoặc không ghi được thư mục | Cho phép khi Codex xin chạy lệnh ngoài vùng an toàn |
 | `winget` không được nhận ra | Cài **App Installer** từ Microsoft Store, hoặc tải công cụ từ trang chính thức của nó |
 | "Không tải được từ GitHub", "Không cài được VieNeu", "Không tải được mô hình giọng" | Kiểm tra mạng, tắt VPN hoặc proxy nếu có, rồi bảo AI cài tiếp |

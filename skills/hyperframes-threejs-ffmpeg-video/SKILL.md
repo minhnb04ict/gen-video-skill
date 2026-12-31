@@ -1,15 +1,16 @@
 ---
 name: hyperframes-threejs-ffmpeg-video
 description: >-
-  Làm video đồ họa chuyển động và 3D bằng tiếng Việt, tự động kết hợp HyperFrames, Three.js, GSAP, FFmpeg và giọng đọc VieNeu, dựng nhanh bằng seek2mp4; từ một ý tưởng hoặc file SRT đến MP4 1080p kèm phụ đề.
+  Làm video đồ họa chuyển động và 3D bằng tiếng Việt, tự động kết hợp HyperFrames, Three.js, GSAP, FFmpeg và giọng đọc người dùng chọn, dựng nhanh bằng seek2mp4; từ một ý tưởng hoặc file SRT đến MP4 1080p kèm phụ đề.
   Dùng skill này khi người dùng gọi tên hyperframes, three.js, GSAP, seek2mp4; khi họ muốn giới thiệu sản phẩm, ứng dụng, thương hiệu, quảng cáo ngắn, chữ động (kinetic typography), số liệu và biểu đồ chuyển động, cảnh 3D, thế giới khối (voxel), gạch đồ chơi, video có lồng clip và ảnh thật, khổ dọc, ngang hoặc vuông;
   khi họ chưa có ý tưởng cho loại video đó; và khi sửa một phim đã làm bằng skill này. Có phân vai nhiều giọng và phim dài nhiều phần.
   Make Vietnamese narrated motion-graphics and 3D videos with HyperFrames + Three.js + GSAP. Video giảng giải kiến thức theo style có sẵn và ảnh bìa thì dùng explainer-video; phim nghệ thuật, cổ tích, cảm xúc thì dùng lemo-opuscar-video.
+compatibility: Windows 10/11, AI agent chạy được lệnh trên máy (Claude Code, Codex, Google Antigravity, Gemini CLI). Cần Git, Node.js, Python 3.12, FFmpeg, Chrome; scripts/cai_dat.py kiểm tra và cài phần còn lại. Cần mạng lúc cài.
 ---
 
 # Video đồ họa chuyển động và 3D
 
-**HyperFrames** quản lý phim và soát lỗi, **Three.js** vẽ 3D, **GSAP** làm chuyển động, **VieNeu** đọc lời, **seek2mp4** dựng hình bằng card đồ họa, **FFmpeg** ghép và chỉnh tiếng. Tất cả chạy trên máy, không mất phí.
+**HyperFrames** quản lý phim và soát lỗi, **Three.js** vẽ 3D, **GSAP** làm chuyển động, bộ giọng người dùng chọn (gợi ý VieNeu) đọc lời, **seek2mp4** dựng hình bằng card đồ họa, **FFmpeg** ghép và chỉnh tiếng. Tất cả chạy trên máy, không mất phí.
 
 Người dùng chỉ cần đưa **một ý tưởng hoặc một file SRT**. Việc của bạn là làm rõ phần còn lại, chờ duyệt, rồi mới dựng.
 
@@ -17,9 +18,11 @@ Trả lời bằng tiếng Việt thường ngày, ít thuật ngữ. `$S` là t
 
 ## Bắt đầu
 
-Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc: gợi ý VieNeu, họ muốn bộ khác thì theo `references/bo-giong-khac.md`. Đồng ý rồi thì chạy `scripts/cai_dat.py --cho claude --giong vieneu` (Codex: `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào, **chưa có giọng đọc, bộ dựng hình và phong cách**. Cài xong mới làm phim, và đừng tự chép tay từng phần. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc. **Người dùng đã nêu bộ giọng nào thì dùng bộ đó**, theo `references/bo-giong-khac.md`. Chưa nêu thì hỏi; VieNeu là gợi ý, không phải mặc định, nên chưa được chọn thì đừng cài. Có câu trả lời rồi thì chạy `scripts/cai_dat.py --cho <AI> --giong <bộ giọng>` bằng Python của máy; `<bộ giọng>` là `vieneu` hoặc tên ngắn của bộ khác; `<AI>` là `claude` (Claude Code), `codex` (Codex) hoặc `gemini` (Google Antigravity, Gemini CLI). Đọc phần đầu file đó trước. Lệnh này có thể mất hơn 10 phút: chạy nền hoặc đặt thời gian chờ dài. Bị ngắt thì chạy lại đúng lệnh cũ, script tải tiếp phần thiếu. Chỉ khi thấy `CÀI XONG` mới là xong.
 
-Chạy `python $S/scripts/check.py`. Thiếu gì thì nói mục đầu tiên và cách sửa. Giọng đọc hỏng thì dừng và hỏi, đừng lặng lẽ đổi sang bộ khác.
+Bạn là ứng dụng Gemini ở chế độ Nhiệm vụ, tức lệnh chạy trên máy tính từ xa của Google: đừng dùng bản này. Dùng bản chỉ có chữ ở `gemini/hyperframes-threejs-ffmpeg-video` trong https://github.com/minhnb04ict/gen-video-skill, với giọng Gemini TTS.
+
+Chạy `python $S/scripts/check.py`. Thiếu gì thì nói mục đầu tiên và cách sửa. Giọng đọc hỏng thì dừng và hỏi, đừng lặng lẽ đổi sang bộ khác. Dùng bộ giọng người dùng đã chọn: mục `bo_giong` trong `config.json` trống là VieNeu, khác trống là bộ khác và phải đọc `references/bo-giong-khac.md`. Họ muốn đổi bộ giọng lúc nào cũng được, theo file đó.
 
 **Quy tắc chung:** trước khi viết kịch bản, chọn phong cách hay sửa phim, đọc `rules/README.md` của skill này, và `README.md` trong thư mục ghi ở mục `quy_tac` của `config.json` nếu mục đó khác trống (quy tắc riêng của người dùng). Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào thư mục ở `quy_tac` theo hướng dẫn trong `README.md` của nó và báo lại; đừng ghi vào `rules/` của skill vì cập nhật sẽ thay mất. Mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
 

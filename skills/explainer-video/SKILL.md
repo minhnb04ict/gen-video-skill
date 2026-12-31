@@ -1,24 +1,27 @@
 ---
 name: explainer-video
 description: >-
-  Làm video giải thích, Shorts/Reels/TikTok hoặc video YouTube bằng tiếng Việt từ con số không đến MP4, dùng Explainer Video để dựng hình và VieNeu để đọc lời.
+  Làm video giải thích, Shorts/Reels/TikTok hoặc video YouTube bằng tiếng Việt từ con số không đến MP4, dùng Explainer Video để dựng hình, giọng đọc do người dùng chọn.
   Dùng skill này mỗi khi người dùng muốn làm video, dựng video, lên ý tưởng video, viết kịch bản video, biến kịch bản hoặc file SRT thành video,
   thêm giọng đọc tiếng Việt, làm phim nhiều nhân vật mỗi người một giọng (trẻ em, người già, nam, nữ), làm video dài nhiều phần, ghép ảnh/clip thành video có lời, hoặc sửa một video đã làm bằng skill này, kể cả khi họ chưa có ý tưởng
   ("làm video đi, chưa biết làm gì") và không nhắc tên skill. Make Vietnamese narrated explainer videos from an idea, script, SRT, images or clips, or from no idea at all.
   Cũng dùng khi họ hỏi về kho Explainer Video: có style nào, chủ đề này hợp style nào, style X trông ra sao, kênh nào làm kiểu này, làm được hiệu ứng gì, mở đầu sao cho cuốn; và khi cần ảnh bìa (thumbnail). Không dùng để chỉ cắt ghép clip có sẵn hay tạo cảnh người thật bằng AI.
+compatibility: Windows 10/11, AI agent chạy được lệnh trên máy (Claude Code, Codex, Google Antigravity, Gemini CLI). Cần Git, Node.js, Python 3.12, FFmpeg, Chrome; scripts/cai_dat.py kiểm tra và cài phần còn lại. Cần mạng lúc cài.
 ---
 
 # Làm video
 
-Biến bất cứ thứ gì người dùng đang có thành video có giọng đọc tiếng Việt. **Explainer Video** dựng hình bằng code, **VieNeu** đọc lời trên máy, ảnh/clip của người dùng được lồng vào khi có.
+Biến bất cứ thứ gì người dùng đang có thành video có giọng đọc tiếng Việt. **Explainer Video** dựng hình bằng code, bộ giọng người dùng chọn (gợi ý VieNeu) đọc lời, ảnh/clip của người dùng được lồng vào khi có.
 
 Trả lời bằng ngôn ngữ của người dùng, lời thường, ít thuật ngữ. Đường dẫn và mặc định (giọng, khổ, nhạc) nằm trong `config.json`; khi họ muốn đổi mặc định lâu dài thì sửa file đó. `$S` dưới đây là thư mục chứa SKILL.md này. Trong các lệnh bên dưới, `python` nghĩa là chương trình ghi ở mục `python` của `config.json`: nó có sẵn mọi thư viện cần dùng, còn `python` hay `python3` của hệ thống có thể thiếu hoặc chỉ mở Microsoft Store.
 
 ## Bắt đầu
 
-Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào mà chưa cài công cụ. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc: gợi ý VieNeu, họ muốn bộ khác thì theo `references/bo-giong-khac.md`. Đồng ý rồi thì chạy `scripts/cai_dat.py --cho claude --giong vieneu` (Codex: `--cho codex`) bằng Python của máy; đọc phần đầu file đó trước.
+Mục `python` trong `config.json` còn trống nghĩa là skill mới được chép vào, **chưa có giọng đọc, bộ dựng hình và phong cách**. Cài xong mới làm phim, và đừng tự chép tay từng phần. Nói với người dùng cần tải khoảng 1 đến 2 GB và hỏi về giọng đọc. **Người dùng đã nêu bộ giọng nào thì dùng bộ đó**, theo `references/bo-giong-khac.md`. Chưa nêu thì hỏi; VieNeu là gợi ý, không phải mặc định, nên chưa được chọn thì đừng cài. Có câu trả lời rồi thì chạy `scripts/cai_dat.py --cho <AI> --giong <bộ giọng>` bằng Python của máy; `<bộ giọng>` là `vieneu` hoặc tên ngắn của bộ khác; `<AI>` là `claude` (Claude Code), `codex` (Codex) hoặc `gemini` (Google Antigravity, Gemini CLI). Đọc phần đầu file đó trước. Lệnh này có thể mất hơn 10 phút: chạy nền hoặc đặt thời gian chờ dài. Bị ngắt thì chạy lại đúng lệnh cũ, script tải tiếp phần thiếu. Chỉ khi thấy `CÀI XONG` mới là xong.
 
-Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Bộ giọng mặc định là VieNeu; mục `bo_giong` trong `config.json` khác trống, hoặc người dùng muốn dùng bộ giọng khác, thì đọc `references/bo-giong-khac.md`.
+Bạn là ứng dụng Gemini ở chế độ Nhiệm vụ, tức lệnh chạy trên máy tính từ xa của Google: đừng dùng bản này. Dùng bản chỉ có chữ ở `gemini/explainer-video` trong https://github.com/minhnb04ict/gen-video-skill, với giọng Gemini TTS.
+
+Chạy `python $S/scripts/check.py`. Nếu thiếu gì, nói mục đầu tiên và cách sửa, đừng tự cài lại. Nếu bộ giọng hỏng, dừng và hỏi, không lặng lẽ đổi sang giọng khác. Dùng bộ giọng người dùng đã chọn: mục `bo_giong` trong `config.json` trống là VieNeu, khác trống là bộ khác và phải đọc `references/bo-giong-khac.md`. Họ muốn đổi bộ giọng lúc nào cũng được, theo file đó.
 
 **Quy tắc chung:** trước khi viết kịch bản, chọn phong cách hay sửa phim, đọc `rules/README.md` của skill này, và `README.md` trong thư mục ghi ở mục `quy_tac` của `config.json` nếu mục đó khác trống (quy tắc riêng của người dùng). Quy tắc nào khớp với phim thì đọc file của nó và làm theo, kể cả bước kiểm tra nó yêu cầu trước khi gửi bản xem trước và trước khi xuất. Các quy tắc này đứng trên phong cách. Người dùng đưa ra quy tắc mới cho mọi phim ("từ nay luôn...", "đừng bao giờ...") thì ghi vào thư mục ở `quy_tac` theo hướng dẫn trong `README.md` của nó và báo lại; đừng ghi vào `rules/` của skill vì cập nhật sẽ thay mất. Mục `quy_tac` còn trống thì chạy `python $S/scripts/quy_tac.py --tao` trước. `film.mjs` tự chạy `scripts/quy_tac.py` và không dựng phim khi chưa đạt: sửa phim cho đúng, đừng sửa bài kiểm tra. Dòng `TỰ SOÁT` là quy tắc máy không kiểm tra được, bạn phải tự đối chiếu.
 

@@ -1,12 +1,13 @@
 """Chốt quy tắc: chạy mọi bài kiểm tra. Giống hệt nhau ở mọi skill.
   python quy_tac.py <thư mục phim>   kiểm tra một phim (film.mjs tự gọi trước khi dựng)
   python quy_tac.py --kho            kiểm tra, và sửa nếu biết cách, bộ dựng hình đang dùng
-  python quy_tac.py --tao            tạo thư mục quy tắc riêng của người dùng, nối vào mọi skill trong bộ, cả bên Claude Code lẫn Codex
+  python quy_tac.py --tao            tạo thư mục quy tắc riêng của người dùng, nối vào mọi skill trong bộ, cho mọi AI đã cài
 Nguồn: rules/ đi kèm skill, và thư mục ghi ở mục quy_tac trong config.json (nếu có). Bài kiểm tra cùng tên thì dùng bản của người dùng.
 kiem-*.py nhận thư mục phim, kho-*.py nhận thư mục bộ dựng hình; mã thoát 0 là đạt, khác 0 là không đạt.
 Mã thoát 0 đạt, 1 không đạt. Không chạy được một bài cũng tính là không đạt."""
 from common import *
 import subprocess
+from noi_cai import MOI_NOI
 RIENG = pathlib.Path(CONFIG['quy_tac']) if CONFIG.get('quy_tac') else None
 KEM = SKILL/'rules'   # quy tắc đi kèm skill, ai cài cũng có
 MAU = '''# Quy tắc chung khi làm video
@@ -27,11 +28,11 @@ def tim(mau):
         if d: r += [f for f in sorted([*d.glob(mau), *d.glob('*/' + mau)]) if f.name not in {x.name for x in r}]
     return r
 def tao():
-    """Tạo thư mục rules rồi ghi vào config.json của mọi skill dùng cùng nơi cài, vì người dùng có thể cài cho cả Claude Code và Codex."""
-    goc = pathlib.Path(CONFIG['videos'] or sys.exit('Skill chưa cài xong: config.json chưa có đường dẫn.')); d = goc/'rules'; nha = pathlib.Path.home(); hong = []
+    """Tạo thư mục rules rồi ghi vào config.json của mọi skill dùng cùng nơi cài, vì người dùng có thể cài cho nhiều AI."""
+    goc = pathlib.Path(CONFIG['videos'] or sys.exit('Skill chưa cài xong: config.json chưa có đường dẫn.')); d = goc/'rules'; hong = []
     d.mkdir(exist_ok=True)
     if not (d/'README.md').exists(): (d/'README.md').write_text(MAU, 'utf-8', newline='\n')
-    noi = [SKILL.parent, pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or nha/'.claude')/'skills', nha/'.agents/skills', pathlib.Path(os.environ.get('CODEX_HOME') or nha/'.codex')/'skills']
+    noi = [SKILL.parent, *MOI_NOI]
     for f in {pathlib.Path(os.path.realpath(f)): 0 for n in noi for f in n.glob('*/config.json')}:
         try:
             c = json.loads(f.read_text('utf-8-sig'))

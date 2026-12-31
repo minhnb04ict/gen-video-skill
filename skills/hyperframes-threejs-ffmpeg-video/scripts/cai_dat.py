@@ -1,20 +1,24 @@
-"""Cài skill này và công cụ nó cần. Viết cho AI (Claude Code, Codex) chạy thay người dùng: không hỏi đáp, chạy lại được, phần đã xong thì bỏ qua.
+"""Cài skill này và công cụ nó cần. Viết cho AI (Claude Code, Codex, Google Antigravity, Gemini CLI) chạy thay người dùng: không hỏi đáp, chạy lại được, phần đã xong thì bỏ qua.
 
   python cai_dat.py --kiem-tra                          chỉ xem máy còn thiếu gì, không cài
   python cai_dat.py --cho claude [--thu-muc D:/GenVideo]  cài cho Claude Code
-  python cai_dat.py --cho codex  [--thu-muc D:/GenVideo]  cài cho Codex   (--cho ca-hai: cả hai)
+  python cai_dat.py --cho codex  [--thu-muc D:/GenVideo]  cài cho Codex
+  python cai_dat.py --cho gemini [--thu-muc D:/GenVideo]  cài cho Google Antigravity và Gemini CLI
+  (--cho tat-ca: cả ba. --cho ca-hai: Claude Code và Codex)
+
+Skill này đã có sẵn cho AI khác trên máy thì bản đó cũng được cập nhật cùng lúc, để các AI không dùng hai bản khác nhau.
 
 Thêm --giong vieneu (gợi ý) hoặc --giong <tên-ngắn> cho bộ giọng khác, xem references/bo-giong-khac.md. Máy chưa có giọng đọc mà không ghi --giong thì script dừng để bạn hỏi người dùng.
 Không ghi --thu-muc thì dùng lại nơi đã cài trước đó, hoặc thư mục GenVideo trong thư mục người dùng.
 Mã thoát: 0 xong, 1 thiếu công cụ hoặc lỗi, 2 còn phải viết đầu nối cho bộ giọng khác, 3 cần hỏi người dùng chọn giọng đọc. Chạy bằng Python 3.9 trở lên. File này giống hệt nhau ở mọi skill."""
 import argparse, json, os, pathlib, re, shutil, subprocess, sys, time
+sys.dont_write_bytecode = True
+from noi_cai import MOI_NOI, NHA, NOI
 for s in (sys.stdout, sys.stderr): s.reconfigure(encoding='utf-8', errors='replace', line_buffering=True)
-SRC = pathlib.Path(__file__).resolve().parents[1]; NHA = pathlib.Path.home()
+SRC = pathlib.Path(__file__).resolve().parents[1]
 TEN = re.search(r'^name:\s*([\w-]+)', (SRC/'SKILL.md').read_text('utf-8'), re.M)[1]
-NOI = {'claude': pathlib.Path(os.environ.get('CLAUDE_CONFIG_DIR') or NHA/'.claude')/'skills', 'codex': NHA/'.agents/skills'}
-CODEX_CU = pathlib.Path(os.environ.get('CODEX_HOME') or NHA/'.codex')/'skills'   # nơi $skill-installer của Codex đặt skill
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument('--kiem-tra', action='store_true'); p.add_argument('--cho', choices=['claude', 'codex', 'ca-hai']); p.add_argument('--thu-muc'); p.add_argument('--giong')
+p.add_argument('--kiem-tra', action='store_true'); p.add_argument('--cho', choices=['claude', 'codex', 'gemini', 'ca-hai', 'tat-ca']); p.add_argument('--thu-muc'); p.add_argument('--giong')
 o = p.parse_args(); os.environ.update(PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
 def dung(m): sys.exit('DỪNG: ' + m)
 def buoc(m): print('\n== ' + m)
@@ -57,14 +61,18 @@ if thieu: dung('Cần cài các công cụ trên. Hỏi người dùng đồng �
 print('Đủ công cụ.')
 if o.giong and o.giong != 'vieneu' and not re.fullmatch(r'[a-z0-9][a-z0-9-]*', o.giong): dung('--giong nhận vieneu hoặc một tên ngắn: chữ thường không dấu, số, gạch ngang.')
 if not o.cho and not o.kiem_tra:
-    o.cho = 'claude' if os.environ.get('CLAUDECODE') else 'codex' if any(k.startswith('CODEX_') for k in os.environ) else dung('Ghi rõ --cho claude, --cho codex hoặc --cho ca-hai.')
-dich = {t: NOI[t]/TEN for t in (['claude', 'codex'] if o.cho in ('ca-hai', None) else [o.cho])}
-if 'codex' in dich and (CODEX_CU/TEN).exists() and not (NOI['codex']/TEN).exists(): dich['codex'] = CODEX_CU/TEN   # tránh hai bản cùng tên
+    o.cho = 'claude' if os.environ.get('CLAUDECODE') else 'gemini' if any(k.startswith(('GEMINI_CLI', 'ANTIGRAVITY')) for k in os.environ) else 'codex' if any(k.startswith('CODEX_') for k in os.environ) else dung('Ghi rõ --cho claude, --cho codex, --cho gemini hoặc --cho tat-ca.')
+dich = {t: NOI[t]/TEN for t in {'ca-hai': ['claude', 'codex'], 'tat-ca': [*NOI], None: [*NOI]}.get(o.cho, [o.cho])}
+if o.cho == 'gemini' and shutil.which('gemini'): dich['gemini-cli'] = NOI['codex']/TEN   # Gemini CLI không đọc thư mục của Antigravity, chỉ đọc nơi dùng chung với Codex
+cu_codex = MOI_NOI[len(NOI)]/TEN   # nơi $skill-installer của Codex đặt skill
+if 'codex' in dich and cu_codex.exists() and not dich['codex'].exists(): dich['codex'] = cu_codex   # tránh hai bản cùng tên
+for r in MOI_NOI:   # bản đã có ở AI khác: cập nhật luôn
+    if (r/TEN/'SKILL.md').is_file() and os.path.realpath(r/TEN) not in {os.path.realpath(d) for d in dich.values()}: dich[f'bản đã có ở {r}'] = r/TEN
 
 # Nơi cài: người dùng chọn, hoặc nơi skill này hay skill khác trong bộ đã dùng.
 if o.thu_muc: goc = pathlib.Path(os.path.expandvars(o.thu_muc)).expanduser().resolve()
 else:
-    cu = [doc(f) for d in [*dich.values(), SRC] for f in [d/'config.json']] + [doc(f) for r in (*NOI.values(), CODEX_CU) if r.is_dir() for f in r.glob('*/config.json')]
+    cu = [doc(f) for d in [*dich.values(), SRC, *(r/TEN for r in MOI_NOI)] for f in [d/'config.json']] + [doc(f) for r in MOI_NOI if r.is_dir() for f in r.glob('*/config.json')]
     goc = next((pathlib.Path(c['videos']) for c in cu if c.get('videos') and c.get('vieneu') and pathlib.Path(c['videos']).is_dir()), NHA/'GenVideo')
 print('Thư mục cài:', goc)
 def cho(moi, cu): return goc/cu if (goc/cu).is_dir() else goc/moi   # máy cài từ bản cũ đã có thư mục tên tiếng Việt thì dùng tiếp
@@ -79,6 +87,7 @@ KHAC = None if o.giong in (None, 'vieneu') else pathlib.Path(dang) if dang and p
 print('Giọng đọc:', 'chưa có' if not o.giong else f'{o.giong} ({KHAC})' if KHAC else 'VieNeu, ' + ('đã có' if co_giong else 'sẽ cài'))
 if not o.giong:
     print("""CẦN HỎI NGƯỜI DÙNG: máy chưa có bộ giọng đọc tiếng Việt.
+  Người dùng đã nêu bộ giọng nào thì dùng bộ đó. Chưa nêu thì hỏi, đừng tự chọn VieNeu.
   - Gợi ý VieNeu: miễn phí, chạy trên máy không cần mạng, 25 giọng Bắc Trung Nam, tải khoảng 1 GB. Đồng ý thì thêm --giong vieneu
   - Muốn bộ khác: hỏi tên, làm theo references/bo-giong-khac.md rồi thêm --giong <tên-ngắn>""")
     sys.exit(0 if o.kiem_tra else 3)
@@ -109,7 +118,7 @@ if (luat_cu/'README.md').is_file() and not luat.exists():
     try: luat_cu.rename(luat); print(f'Đã đổi tên {luat_cu} thành {luat}, nội dung giữ nguyên.')
     except OSError: luat = luat_cu; print(f'LƯU Ý: {luat_cu} đang được mở nên chưa đổi tên được, vẫn dùng tên cũ.')
     else:
-        for f in {pathlib.Path(os.path.realpath(f)) for r in (*NOI.values(), CODEX_CU) if r.is_dir() for f in r.glob('*/config.json')}:
+        for f in {pathlib.Path(os.path.realpath(f)) for r in MOI_NOI if r.is_dir() for f in r.glob('*/config.json')}:
             c = doc(f)
             if isinstance(c, dict) and c.get('quy_tac') and pathlib.Path(c['quy_tac']) == luat_cu: c['quy_tac'] = luat.as_posix(); f.write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n', 'utf-8')
 con = False
@@ -118,8 +127,9 @@ for ai, d in dich.items():
     if that == SRC: print('Skill đang nằm đúng chỗ.')
     elif lien_ket: print(f'{d} là liên kết tới {that}: giữ nguyên bản đó, không chép đè.')
     else:
-        if d.exists(): luu = cho('old-skills', 'skill-cu')/f"{TEN}-{ai}-{time.strftime('%Y%m%d%H%M%S')}"; luu.parent.mkdir(exist_ok=True); shutil.move(str(d), str(luu)); print('Bản cũ cất ở', luu)
+        if d.exists(): luu = cho('old-skills', 'skill-cu')/f"{TEN}-{d.parents[1].name.strip('.')}-{time.strftime('%Y%m%d%H%M%S')}"; luu.parent.mkdir(exist_ok=True); shutil.move(str(d), str(luu)); print('Bản cũ cất ở', luu)
         d.parent.mkdir(parents=True, exist_ok=True); shutil.copytree(SRC, d, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.git'))
+    if not cu.get('videos'): cu = next((x for r in MOI_NOI for x in [doc(r/TEN/'config.json')] if x.get('videos')), cu)   # AI mới: theo mặc định đã chọn ở AI kia
     if not lien_ket:   # giữ các mặc định người dùng đã đổi
         c = doc(d/'config.json'); c.setdefault('defaults', {}).update({k: v for k, v in cu.get('defaults', {}).items() if k in c['defaults']}); c['bo_giong'] = cu.get('bo_giong', ''); b = doc(d/'ban.json')
         duong = dict(vieneu=V, python=vpy, videos=goc, ideas=goc/'y-tuong.md'); c.update({k: v.as_posix() for k, v in duong.items() if k in c})
@@ -139,7 +149,7 @@ for ai, d in dich.items():
 if con:
     print(f"""CÒN MỘT BƯỚC: chưa nối giọng {o.giong}. Cài bộ giọng vào {KHAC}, viết ket_noi.py và ket_noi.json theo references/bo-giong-khac.md, rồi chạy lại đúng lệnh này.""")
     sys.exit(2)
-goi_ten = {'claude': f'Claude Code: gõ /{TEN}', 'codex': f'Codex: gõ ${TEN}'}
+goi_ten = {'claude': f'Claude Code: gõ /{TEN}', 'codex': f'Codex: gõ ${TEN}', 'gemini': f'Google Antigravity: gõ /{TEN}. Gemini CLI: nói "dùng skill {TEN}"'}
 cu_goc = [p.parent.name for p in goc.glob('*/project.json')]   # bản skill cũ để phim ngay trong thư mục cài
 if cu_goc: print(f'\nLƯU Ý: dự án làm từ bản cũ còn nằm ngoài video-projects: {", ".join(cu_goc)}. Vẫn sửa và xuất được. Hỏi người dùng có muốn chuyển vào {goc/"video-projects"} không; phim đã xuất trước đây nằm trong thư mục xuat của từng dự án.')
-print('\nCÀI XONG. Mở cuộc trò chuyện mới. ' + ' · '.join(goi_ten[a] for a in dich) + f'\nDự án nằm trong {goc/"video-projects"}, phim xuất xong nằm trong {goc/"video-final"}. Đừng đổi tên hay di chuyển {goc}.')
+print('\nCÀI XONG. Mở cuộc trò chuyện mới. ' + ' · '.join(goi_ten[a] for a in dich if a in goi_ten) + f'\nDự án nằm trong {goc/"video-projects"}, phim xuất xong nằm trong {goc/"video-final"}. Đừng đổi tên hay di chuyển {goc}.')

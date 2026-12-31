@@ -1,10 +1,10 @@
 # Gen Video Skill
 
-Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code) và [Codex](https://openai.com/codex/) trên Windows, hướng dẫn bằng tiếng Việt.
+Bộ skill làm video bằng AI cho [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex/) và [Google Antigravity](https://antigravity.google/) trên Windows, hướng dẫn bằng tiếng Việt.
 
 ## Cài đặt
 
-Mở Claude Code hoặc Codex, dán **một** trong các câu sau:
+Mở Claude Code, Codex hoặc Google Antigravity, dán **một** trong các câu sau:
 
 ```text
 Cài tất cả skill từ https://github.com/minhnb04ict/gen-video-skill cho tôi
@@ -22,9 +22,35 @@ Cài skill lemo-opuscar-video từ https://github.com/minhnb04ict/gen-video-skil
 Cài skill hyperframes-threejs-ffmpeg-video từ https://github.com/minhnb04ict/gen-video-skill cho tôi
 ```
 
-Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI sẽ hỏi. Máy chưa có giọng đọc tiếng Việt thì AI gợi ý cài VieNeu, hoặc nối bộ giọng khác mà bạn chọn. AI tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải về. Cần khoảng 4 GB trống. Xong thì mở cuộc trò chuyện mới và gõ tên skill.
+Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI sẽ hỏi. Máy chưa có giọng đọc tiếng Việt thì AI hỏi bạn muốn dùng bộ giọng nào và ưu tiên lựa chọn của bạn; VieNeu chỉ là gợi ý. AI tự kiểm tra máy, xin phép trước khi cài thứ còn thiếu, rồi tải về. Cần khoảng 4 GB trống. Xong thì mở cuộc trò chuyện mới và gõ tên skill.
 
 > **Dành cho AI đang cài giúp người dùng:** đừng chỉ chép thư mục skill. Hãy `git clone` repo này rồi làm theo [AGENTS.md](AGENTS.md); mỗi skill có `scripts/cai_dat.py` để cài luôn các công cụ nó cần.
+
+## Dùng được ở đâu
+
+Skill chỉ cài qua AI agent, không có file cài riêng. Bộ cài đầy đủ (giọng đọc bạn chọn, phong cách, công cụ dựng phim) dành cho AI chạy được lệnh trên máy Windows của bạn.
+
+| AI | Cài được | Gọi skill |
+|---|---|---|
+| Claude Code | Có | `/explainer-video` |
+| Codex | Có | `$explainer-video` |
+| Google Antigravity (của Google, chạy Gemini) | Có | `/explainer-video` |
+| Gemini CLI | Có | Nói "dùng skill explainer-video" |
+| Ứng dụng Gemini, chế độ Nhiệm vụ | Có, bằng bản riêng, xem ngay dưới | `/explainer-video` hoặc `@explainer-video` |
+
+Muốn dùng ở nhiều AI cùng lúc thì nói thêm "cài cho cả Claude Code, Codex và Gemini". Khi cập nhật từ một AI, các AI còn lại cũng nhận bản mới.
+
+### Dùng trong ứng dụng Gemini
+
+Ứng dụng Gemini có thể từ chối skill có file mã, nên có bản riêng trong thư mục [`gemini`](gemini), chỉ gồm hướng dẫn bằng chữ. Bản này đọc lời bằng giọng Gemini TTS của Google (Kore, Puck, Zephyr...), không cần API key. Chọn một trong hai cách:
+
+- **Dùng ngay:** chọn Nhiệm vụ rồi dán câu này, đổi tên skill nếu cần:
+  ```text
+  Đọc https://github.com/minhnb04ict/gen-video-skill/tree/main/gemini/explainer-video rồi làm video theo hướng dẫn đó cho tôi
+  ```
+- **Lưu thành skill:** tải repo về máy (nút Code, Download ZIP) và giải nén. Vào gemini.google.com, chọn Tùy chỉnh, Skills, Tạo, Tải lên, rồi chọn thư mục `gemini/explainer-video`. Mỗi lần tải lên một skill. Đừng chọn thư mục trong `skills`, vì đó là bản có mã.
+
+Gemini cần mạng cho máy tính từ xa: bật "Network access for remote computer" trong cài đặt Nhiệm vụ. Google đang mở dần tùy chọn này nên có thể tài khoản của bạn chưa có.
 
 ## Danh sách skill
 
@@ -32,9 +58,9 @@ Chưa biết chọn gì thì chỉ dán link và nói "cài skill cho tôi", AI 
 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
-| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, VieNeu-TTS | 1.4 |
-| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, VieNeu-TTS | 1.1 |
-| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, VieNeu-TTS | 1.4 |
+| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.5 |
+| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.2 |
+| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.5 |
 
 <!-- HET-DANH-SACH -->
 
