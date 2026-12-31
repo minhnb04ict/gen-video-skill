@@ -33,7 +33,7 @@ Hỏi gọn trong một lượt, tối đa 3 câu, chỉ hỏi điều chưa bi�
 Tra `references/phong-cach.md`, tìm theo cả chủ đề lẫn cảm xúc. Đề xuất 3 phong cách khác hẳn nhau, mỗi cái một câu lý do, và nêu cái bạn chọn. Dòng có "Lưu ý" thì nói cho người dùng biết. Kịch bản cần một chủ thể, một mong muốn, một chỗ đổi, và cảnh kết vọng lại cảnh mở.
 
 ### Lời đọc và bảng cảnh → chờ duyệt
-Trình bảng này, khoảng 4 tiếng mỗi giây:
+Trình bảng này, khoảng 3 tiếng mỗi giây với giọng Gemini TTS (phim 15 giây thì khoảng 45 tiếng, đã gồm chỗ nghỉ):
 
 | Cảnh | Lời đọc | Hình: vật gì, chuyển động gì, chữ gì trên hình | Ảnh, clip, số liệu (nguồn) | Giây |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Không tải được thư viện thì hỏi người dùng có muốn làm bả
 - Chữ chính từ 80px, chữ nhỏ nhất 34px ở khổ 1080. Khổ dọc chừa mép phải và phần dưới cho nút của TikTok, Reels, Shorts.
 
 ### Xem trước → chờ duyệt
-Trải phim thành ảnh, mỗi giây một khung, và **mở ra nhìn**: chữ tràn, chữ đè, mất dấu, vật bị xén, khung trống, sai quy tắc. Sửa xong mới gửi bản xem trước cỡ nhỏ kèm điều bạn chưa chắc.
+Trải phim thành ảnh, mỗi giây một khung, và **mở ra nhìn**: chữ tràn, chữ đè, hình bay ngang qua chữ, nhãn nội bộ như "Cảnh 1" lọt vào phim, mất dấu, vật bị xén, khung trống, sai quy tắc. Sửa xong mới gửi bản xem trước cỡ nhỏ kèm điều bạn chưa chắc.
 
 ### Xuất
 Bản 1080p, 30 khung/giây, H.264 kèm AAC, tiếng khoảng -14 LUFS, nhạc nhỏ đi khi có lời. Kiểm tra lại độ dài hình và tiếng khớp nhau. Đặt tên `<tên>-<năm tháng ngày giờ phút giây>-LO.mp4`, kèm file `.srt` cùng tên. Gửi cả hai ngay khi xong, vì dữ liệu trên máy tính từ xa có thể bị xóa.
