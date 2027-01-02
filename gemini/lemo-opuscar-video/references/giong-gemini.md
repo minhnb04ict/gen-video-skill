@@ -5,7 +5,7 @@ Dùng bộ giọng **Google Gemini TTS** (`google-tts`): Kore, Puck, Zephyr, Cha
 **Không gọi Gemini API hay Google Cloud bằng khóa, và đừng hỏi xin API key của người dùng.** Không dùng giọng Google Dịch (`gTTS`), không cài VieNeu, không tự đổi sang dịch vụ khác.
 
 ## Lấy giọng bằng cách nào
-1. **Công cụ tạo giọng nói có sẵn trong phiên làm việc này** (trong chế độ Nhiệm vụ ngày 31/12/2026 tên là `text_to_speech:generate_speech`, chỗ khác có thể là `google-tts`; đặt ngôn ngữ `vi-VN`, cách đọc ở tham số `style`). Xem danh sách công cụ của bạn trước. Chọn giọng theo tên và xuất ra file âm thanh.
+1. **Công cụ tạo giọng nói có sẵn trong phiên làm việc này** (trong chế độ Nhiệm vụ ngày 31/12/2026 tên là `text_to_speech:generate_speech`, chỗ khác có thể là `google-tts`; đặt ngôn ngữ `vi-VN`, cách đọc ở tham số `style`). **Gọi thử một câu ngắn rồi mới kết luận là không có:** danh sách công cụ có lúc không hiện nó dù gọi vẫn được. Chưa gọi thử thì đừng báo người dùng là thiếu. Chọn giọng theo tên và xuất ra file âm thanh.
 2. **Không có công cụ đó:** nói thật với người dùng, rồi nhờ họ tự tạo ở [trang tạo giọng của Google AI Studio](https://aistudio.google.com/generate-speech). Trang này chạy trong trình duyệt, chỉ cần đăng nhập tài khoản Google. Soạn sẵn cho họ: tên giọng, cách đọc, và lời đã chia câu để dán vào. Họ tải file về rồi gửi vào đây, bạn cắt theo câu.
 3. **Cả hai đều không được:** để người dùng chọn đưa file giọng của họ, làm phim chỉ có nhạc và phụ đề, hoặc dừng.
 

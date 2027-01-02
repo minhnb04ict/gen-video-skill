@@ -52,7 +52,7 @@ Hỏi tối đa 3 câu, chỉ hỏi điều làm thay đổi phim; còn lại t�
 ## Quy trình
 
 ### 1. Phong cách
-`python $S/scripts/kho.py tim <từ khóa tiếng Anh>`, tìm theo chủ đề lẫn cảm xúc. Đề xuất 3 phong cách khác hẳn nhau, mỗi cái một câu lý do, gửi ảnh ghép từ `kho.py anh`, nêu cái bạn chọn. Tôn trọng dòng `LƯU Ý` mà script in ra. Ảnh mẫu là phim của thư viện, nói rõ điều đó.
+Luôn tự đề xuất, không chờ người dùng hỏi và không bắt họ tự tìm. Làm theo `references/chon-phong-cach.md`: hiểu nội dung, cảm xúc, hoặc phong cách họ tả, đọc cả danh mục bằng `python $S/scripts/kho.py danh-sach` (kết quả bị cắt thì đọc từng phần `--phan 1`, `2`, `3`), xem kỹ vài cái bằng `kho.py xem`, rồi đưa 3 phong cách kèm cảnh cụ thể của phim này và ảnh ghép từ `kho.py anh`. Họ đã gọi tên phong cách thì dùng luôn. `kho.py tim` chỉ khớp đúng chữ tiếng Anh, nên không có kết quả chưa phải là kho không có. Tôn trọng dòng `LƯU Ý` mà script in ra. Ảnh mẫu là phim của thư viện, nói rõ điều đó.
 
 ### 2. Kịch bản và bảng cảnh
 Đọc `<thư viện>/styles/<slug>/STYLE.md` và các mục 2 đến 9 của `<thư viện>/DIRECTOR.md`. Viết `y-do.md`: ba cấu trúc kể khác nhau, cái được chọn và vì sao; một chủ thể, một mong muốn, một chỗ đổi; cảnh mở, cảnh kết vọng lại cảnh mở. Làm bước này **trước khi** xem phim mẫu, để không vô tình kể lại phim của họ.

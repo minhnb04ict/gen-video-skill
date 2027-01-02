@@ -14,6 +14,7 @@ Video giảng giải kiến thức thì dùng [`explainer-video`](../explainer-v
 
 - Giới thiệu sản phẩm, ứng dụng, thương hiệu; quảng cáo ngắn; chữ động; số liệu chuyển động; cảnh 3D; thế giới khối (voxel), gạch đồ chơi.
 - Bắt đầu từ một ý tưởng, một kịch bản, một file SRT, hoặc chưa có gì (skill gợi 5 ý).
+- Đề xuất 3 hướng phong cách hợp nội dung (chất liệu, màu, phông, một cảnh cụ thể). Skill này không có phong cách mẫu dựng sẵn nên không có ảnh để xem trước.
 - Hỏi gọn một lượt về nơi đăng, tỷ lệ, độ dài, ảnh và số liệu tham chiếu. Bạn duyệt bản tóm tắt rồi mới bắt đầu làm.
 - Lồng ảnh, clip và mô hình 3D `.glb` của bạn vào phim.
 - Khổ dọc 9:16, ngang 16:9, vuông 1:1 và 4:5; 30 hoặc 60 khung hình mỗi giây; có nhòe chuyển động.
@@ -92,6 +93,7 @@ Mở một **cuộc trò chuyện mới**, gõ `/hyperframes-threejs-ffmpeg-vide
 |---|---|
 | Chưa có gì | `/hyperframes-threejs-ffmpeg-video Tôi chưa có ý tưởng, gợi ý giúp tôi` |
 | Một ý tưởng | `/hyperframes-threejs-ffmpeg-video Video 30 giây giới thiệu quán cà phê của tôi, kiểu thế giới khối` |
+| Chỉ hình dung được kiểu hình | `/hyperframes-threejs-ffmpeg-video Quảng cáo nến thơm, tối giản, sang, màu kem` |
 | File SRT | `/hyperframes-threejs-ffmpeg-video Biến file D:\phu-de.srt thành video` |
 | Ảnh, clip | Thêm vào câu trên: `dùng ảnh trong D:\anh-san-pham` |
 

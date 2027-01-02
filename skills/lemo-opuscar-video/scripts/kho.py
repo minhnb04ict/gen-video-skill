@@ -1,6 +1,7 @@
 """Tra cứu 99 phong cách của Lemo-Opuscar. Dữ liệu là tiếng Anh, nên tìm bằng từ khóa tiếng Anh.
 
   python kho.py nhom                     15 nhóm, số lượng, tên từng phong cách
+  python kho.py danh-sach                cả danh mục, mỗi phong cách một dòng: cách nhìn và hợp với gì. Đọc cái này để gợi ý theo nghĩa. Bị cắt bớt thì đọc từng phần: --phan 1, 2, 3
   python kho.py tim fairy tale night     tìm theo chủ đề, cảm xúc (thử vài từ đồng nghĩa)
   python kho.py xem <slug> [...]         hợp với gì, phim mẫu, lưu ý tiếng Việt, đường dẫn STYLE.md
   python kho.py anh <slug> [...]         ghép ảnh mẫu thành một tấm để gửi người dùng (cần mạng lần đầu)
@@ -30,6 +31,18 @@ def nhom(o):
     print(f'{len(S)} phong cách')
     for k, v in NHOM.items(): m = [s for s in S if s['category_en'] == k]; print(f"{v} · {len(m)}: " + ', '.join(s['slug'] + ('*' if luuy(s) and (s.get('needs') or s['slug'] in NET) else '') for s in m))
     print('* chưa dùng được hoặc hạn chế với tiếng Việt, xem bằng kho.py xem')
+ngan = lambda t, n=150: t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',;:') + '...'
+def nhin(s):   # câu đầu của STYLE.md tả phong cách trông ra sao
+    m = re.search(r'^> (.+)', (LEMO/'styles'/s['slug']/'STYLE.md').read_text('utf-8'), re.M); t = re.sub(r'\s*[(\uff08][^()]*[\u4e00-\u9fff][^()]*[)\uff09]', '', m[1]) if m else s['line']
+    return ngan(t)
+def danh_sach(o):
+    d = []
+    for k, v in NHOM.items(): d += [(v, f"{s['slug']} | {s['en']}: {nhin(s)} | {'; '.join(s['uses'])}" + ''.join(f' | LƯU Ý: {x}' for x in luuy(s))) for s in S if s['category_en'] == k]
+    n = -(-len(d) // 3); d = d[(o.phan - 1) * n:o.phan * n] if o.phan else d; cu = ''
+    for g, x in d:
+        if g != cu: print('\n## ' + g); cu = g
+        print(x)
+
 def tim(o):
     q = [w.lower() for w in ' '.join(o.tu).split()]; hits = []; ess = {s['slug']: ' '.join((LEMO/'styles'/s['slug']/'STYLE.md').read_text('utf-8').split('\n')[:14]) for s in S}
     truong = lambda s: [(' '.join(s['uses']), 4), (s['en'] + ' ' + s['slug'].replace('-', ' ') + ' ' + s['category_en'], 3), (s['line'], 1.5), (ess[s['slug']], 1)]
@@ -63,7 +76,7 @@ def mau(o):
     if not (LEMO/'styles'/g/'demo').is_dir(): sys.exit('Không tải được: ' + r.stderr[-400:])
     if subprocess.run([sys.executable, '-X', 'utf8', str(SKILL/'rules/vietnam-map/va-thu-vien.py'), str(LEMO)]).returncode: sys.exit('Mã mẫu chứa bản đồ sai quy tắc. Xem các dòng ở trên, không dùng những file đó.')
     print('Mã mẫu:', LEMO/'styles'/g/'demo', '\nChỉ học kỹ thuật (nét vẽ, vật liệu, ánh sáng), không lấy lại truyện, cảnh, đạo cụ.')
-p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = p.add_subparsers(dest='lenh', required=True); u.add_parser('nhom')
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = p.add_subparsers(dest='lenh', required=True); u.add_parser('nhom'); u.add_parser('danh-sach').add_argument('--phan', type=int, choices=(1, 2, 3))
 q = u.add_parser('tim'); q.add_argument('tu', nargs='+'); q.add_argument('--so', type=int, default=8)
 for n in ('xem', 'anh', 'mau'): u.add_parser(n).add_argument('slug', nargs='+')
-o = p.parse_args(); globals()[o.lenh](o)
+o = p.parse_args(); globals()[o.lenh.replace('-', '_')](o)

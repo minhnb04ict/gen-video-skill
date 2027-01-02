@@ -11,7 +11,7 @@ Skill cho [Claude Code](https://claude.com/claude-code), [Codex](https://openai.
 ## Làm được gì
 
 - Bắt đầu từ con số không (skill gợi 5 ý tưởng), từ một ý tưởng, một kịch bản, hoặc một file SRT.
-- Chọn trong 133 phong cách hình, khổ dọc 9:16 hoặc ngang 16:9.
+- 133 phong cách hình, khổ dọc 9:16 hoặc ngang 16:9. Không cần biết tên: skill đọc nội dung, chủ đề hoặc lời bạn tả rồi đề xuất 3 phong cách kèm ảnh mẫu.
 - 25 giọng đọc Bắc, Trung, Nam; có phụ đề, nhạc nền và tiếng động.
 - Lồng ảnh và clip của bạn vào video.
 - Nhiều nhân vật, mỗi người một giọng: người lớn, trẻ em, người già, nam, nữ.
@@ -90,6 +90,7 @@ Mở một **cuộc trò chuyện mới**, gõ `/explainer-video` rồi nói đi
 | Kịch bản | `/explainer-video Dựng video từ kịch bản này: ...` |
 | File SRT | `/explainer-video Biến file D:\phu-de.srt thành video` |
 | Ảnh, clip | Thêm vào câu trên: `dùng các ảnh trong D:\anh-du-lich` |
+| Chỉ hình dung được kiểu hình | `/explainer-video Video về lạm phát, kiểu giấy cắt, màu ấm` |
 | Một câu hỏi | `/explainer-video Có phong cách nào hợp với chủ đề tài chính?` |
 
 Skill dừng ba lần để bạn quyết định:

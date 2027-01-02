@@ -8,7 +8,7 @@
 | | Tên | Câu mở đầu (3 giây) | Nội dung một câu | Style | Dài | Độ khó dựng | Ảnh/clip nên có |
 |---|---|---|---|---|---|---|---|
 
-   Tìm phong cách bằng `kho.py tim` (tên phải có thật) và gửi ảnh mẫu bằng `kho.py anh`. Nói ý bạn chọn và vì sao.
+   Tìm phong cách theo `chon-phong-cach.md`, tra bằng `kho.py danh-sach` (tên phải có thật) và gửi ảnh mẫu bằng `kho.py anh`. Nói ý bạn chọn và vì sao.
 4. Cùng chỉnh: họ chọn một, ghép hai, hoặc xin 5 ý khác. Không lặp lại ý đã loại.
 5. Chốt ý rồi viết kịch bản, đi tiếp quy trình chung.
 

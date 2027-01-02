@@ -59,9 +59,9 @@ Gemini cần mạng cho máy tính từ xa: bật "Network access for remote com
 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
-| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.5 |
-| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.2 |
-| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.5 |
+| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.6 |
+| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.3 |
+| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.6 |
 
 <!-- HET-DANH-SACH -->
 

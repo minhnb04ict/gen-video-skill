@@ -31,7 +31,7 @@ Hỏi gọn trong một lượt, tối đa 3 câu, chỉ hỏi điều chưa bi�
 - Có SRT: giữ nguyên lời và mốc thời gian.
 
 ### Chọn phong cách
-Tra `references/phong-cach.md`: đủ 133 phong cách, mỗi dòng có mã, tên và hợp với gì. Đề xuất 3 phong cách khác hẳn nhau, mỗi cái một câu lý do, và nêu cái bạn chọn. Có mạng thì gửi kèm ảnh mẫu trong thư mục `docs/cards` của thư viện.
+Luôn tự đề xuất, không chờ người dùng hỏi và không bắt họ tự tìm. Làm theo `references/chon-phong-cach.md`: hiểu nội dung, chủ đề, hoặc phong cách họ tả, đọc hết `references/phong-cach.md` (đủ 133 phong cách, mỗi dòng có mã, cách nhìn và hợp với gì), rồi đưa 3 phong cách khác hẳn nhau kèm cảnh cụ thể của phim này. Họ đã gọi tên phong cách thì dùng luôn. Luôn gửi kèm ảnh mẫu của cả ba ngay lượt đề xuất. Không cần tải thư viện, mỗi ảnh có link riêng, thay `<mã>` là tải được: `https://raw.githubusercontent.com/doorlessai/explainer-video/be559f988bb6f46134d199ba865d2df65f42a708/docs/cards/<mã>.webp`. Không có mạng thì nói rõ là thiếu ảnh.
 
 ### Lời đọc và bảng cảnh → chờ duyệt
 Trình bảng này, khoảng 3 tiếng mỗi giây với giọng Gemini TTS (phim 15 giây thì khoảng 45 tiếng, đã gồm chỗ nghỉ):

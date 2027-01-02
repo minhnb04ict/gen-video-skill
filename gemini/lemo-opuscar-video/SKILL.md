@@ -31,7 +31,7 @@ Hỏi gọn trong một lượt, tối đa 3 câu, chỉ hỏi điều chưa bi�
 - Có SRT: giữ nguyên lời và mốc thời gian.
 
 ### Chọn phong cách
-Tra `references/phong-cach.md`, tìm theo cả chủ đề lẫn cảm xúc. Đề xuất 3 phong cách khác hẳn nhau, mỗi cái một câu lý do, và nêu cái bạn chọn. Dòng có "Lưu ý" thì nói cho người dùng biết. Kịch bản cần một chủ thể, một mong muốn, một chỗ đổi, và cảnh kết vọng lại cảnh mở.
+Luôn tự đề xuất, không chờ người dùng hỏi và không bắt họ tự tìm. Làm theo `references/chon-phong-cach.md`: hiểu nội dung, chủ đề, hoặc phong cách họ tả, đọc hết `references/phong-cach.md` (đủ 99 phong cách, mỗi dòng có mã, cách nhìn và hợp với gì), rồi đưa 3 phong cách khác hẳn nhau kèm cảnh cụ thể của phim này. Họ đã gọi tên phong cách thì dùng luôn. Luôn gửi kèm ảnh mẫu của cả ba ngay lượt đề xuất. Không cần tải thư viện, mỗi ảnh có link riêng, thay `<mã>` là tải được: `https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/docs/readme/cards/<mã>-poster.webp`. Trừ `flow-field`: ảnh đó có bản đồ sai chủ quyền, không gửi. Không có mạng thì nói rõ là thiếu ảnh.
 
 ### Lời đọc và bảng cảnh → chờ duyệt
 Trình bảng này, khoảng 3 tiếng mỗi giây với giọng Gemini TTS (phim 15 giây thì khoảng 45 tiếng, đã gồm chỗ nghỉ):

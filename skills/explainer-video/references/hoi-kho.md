@@ -8,7 +8,7 @@ Tra trong kho rồi mới trả lời; đừng trả lời theo trí nhớ, vì 
 | Họ hỏi | Tra |
 |---|---|
 | Kho có những gì, có bao nhiêu kiểu | `K nhom` |
-| Chủ đề này hợp style nào, có kiểu nào giống... | `K tim <từ khóa tiếng Anh>`, thử vài từ đồng nghĩa rồi mới kết luận là không có |
+| Chủ đề này hợp style nào, có kiểu nào giống... | `K danh-sach`, chọn theo nghĩa như `chon-phong-cach.md`. `K tim` chỉ khớp đúng chữ tiếng Anh |
 | Style X là gì, khác Y chỗ nào | `K xem X Y`, `styles/<id>/STYLE.md`, `K anh X Y` |
 | Kênh nào làm kiểu này, video nào đông người xem | `K kenh <từ khóa>` |
 | Mở đầu sao cho cuốn, biến ý trừu tượng thành hình | `skills/explainer-video/references/retention-hooks.md` |

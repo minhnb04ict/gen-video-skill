@@ -8,7 +8,7 @@
 | | Tên | Câu mở đầu (3 giây) | Nội dung một câu | Style | Dài | Độ khó dựng | Ảnh/clip nên có |
 |---|---|---|---|---|---|---|---|
 
-   Cột "Style" ghi chất liệu và màu bằng lời, dựa trên những gì `dung-canh.md` làm được. Nói ý bạn chọn và vì sao.
+   Cột "Style" ghi chất liệu và màu bằng lời, chọn theo `chon-phong-cach.md`, trong những gì `dung-canh.md` làm được. Nói ý bạn chọn và vì sao.
 4. Cùng chỉnh: họ chọn một, ghép hai, hoặc xin 5 ý khác. Không lặp lại ý đã loại.
 5. Chốt ý rồi viết kịch bản, đi tiếp quy trình chung.
 

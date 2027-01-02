@@ -59,7 +59,7 @@ Giữa chừng họ có thể hỏi về kho bất cứ lúc nào: trả lời t
 ## Quy trình
 
 ### 1. Chọn style
-Tìm bằng `python $S/scripts/kho.py tim <từ khóa tiếng Anh>`. Đề xuất 3 style khác nhau, mỗi style một câu lý do, và gửi ảnh mẫu ghép bằng `kho.py anh <id> <id> <id>`. Nêu style bạn chọn. Ưu tiên style hợp nội dung và còn đọc được trên khổ đã chọn.
+Luôn tự đề xuất, không chờ người dùng hỏi và không bắt họ tự tìm. Làm theo `references/chon-phong-cach.md`: hiểu nội dung, chủ đề, hoặc phong cách họ tả, đọc cả danh mục bằng `python $S/scripts/kho.py danh-sach` (kết quả bị cắt thì đọc từng phần `--phan 1`, `2`, `3`), xem kỹ vài cái bằng `kho.py xem`, rồi đưa 3 style kèm cảnh cụ thể của phim này và ảnh ghép từ `kho.py anh <id> <id> <id>`. Họ đã gọi tên style thì dùng luôn. `kho.py tim` chỉ khớp đúng chữ tiếng Anh, nên không có kết quả chưa phải là kho không có.
 
 ### 2. Tạo dự án
 ```bash

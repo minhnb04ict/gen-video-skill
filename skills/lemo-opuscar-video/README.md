@@ -13,7 +13,7 @@ Làm video giải thích kiến thức, hướng dẫn, số liệu thì dùng [
 ## Làm được gì
 
 - Bắt đầu từ con số không (skill gợi 5 ý tưởng), từ một ý tưởng, một kịch bản, hoặc một file SRT. Ảnh và clip không bắt buộc.
-- 99 phong cách: giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ... Trong đó Manga Panels, Text Flash Cuts và Comic History cần công cụ tạo ảnh AI nên chưa hỗ trợ.
+- 99 phong cách: giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ... Trong đó Manga Panels, Text Flash Cuts và Comic History cần công cụ tạo ảnh AI nên chưa hỗ trợ. Không cần biết tên: skill đọc câu chuyện, cảm xúc hoặc lời bạn tả rồi đề xuất 3 phong cách kèm ảnh mẫu.
 - Nhiều nhân vật, mỗi người một giọng: người lớn, trẻ em, người già, nam, nữ.
 - Phim dài chia thành nhiều phần, giữ nhân vật và bối cảnh thống nhất.
 - Chỉ dùng phông có đủ dấu tiếng Việt.
@@ -91,6 +91,7 @@ Mở một **cuộc trò chuyện mới**, gõ `/lemo-opuscar-video` rồi nói 
 | Kịch bản | `/lemo-opuscar-video Dựng video từ kịch bản này: ...` |
 | File SRT | `/lemo-opuscar-video Biến file D:\phu-de.srt thành video` |
 | Ảnh, clip | Thêm vào câu trên: `dùng các ảnh trong D:\anh-du-lich` |
+| Chỉ hình dung được kiểu hình | `/lemo-opuscar-video Phim về bà ngoại, kiểu sách tranh vẽ tay, buồn nhẹ` |
 | Một câu hỏi | `/lemo-opuscar-video Có phong cách nào hợp với chuyện cổ tích ban đêm?` |
 
 Skill dừng bốn lần để bạn quyết định:

@@ -30,8 +30,8 @@ Hỏi gọn trong một lượt, tối đa 3 câu, chỉ hỏi điều chưa bi�
 - Có kịch bản: giữ nguyên lời, chỉ chia câu. Muốn sửa câu nào thì hỏi.
 - Có SRT: giữ nguyên lời và mốc thời gian.
 
-### Phong cách
-Skill này không có danh mục phong cách sẵn. Tự đề xuất cho từng phim: bảng màu, phông, chất liệu, một câu tả. Tránh nền tím xanh phát sáng và thẻ kính mờ, trông như mọi video AI khác. Ảnh mẫu của người dùng chỉ để học bố cục, màu, nhịp; không chép logo, nhân vật.
+### Chọn phong cách
+Skill này không có phong cách mẫu, nên bạn tự đề xuất, đừng hỏi trống "bạn muốn phong cách nào". Làm theo `references/chon-phong-cach.md`: đưa 3 hướng hợp với nội dung, chủ đề hoặc mô tả của người dùng, mỗi hướng có chất liệu, màu, phông và một cảnh cụ thể của phim này. Họ đã tả rõ hoặc nói "tự chọn" thì chọn luôn một hướng và nêu lý do.
 
 ### Lời đọc và bảng cảnh → chờ duyệt
 Trình bảng này, khoảng 3 tiếng mỗi giây với giọng Gemini TTS (phim 15 giây thì khoảng 45 tiếng, đã gồm chỗ nghỉ):

@@ -1,6 +1,7 @@
 """Tra cứu kho Explainer Video (chỉ đọc). Dữ liệu trong kho là tiếng Anh, nên tìm bằng từ khóa tiếng Anh.
 
   python kho.py nhom                          các nhóm style, số lượng, ví dụ
+  python kho.py danh-sach                     cả danh mục, mỗi style một dòng: cách nhìn và hợp với gì. Đọc cái này để gợi ý theo nghĩa. Bị cắt bớt thì đọc từng phần: --phan 1, 2, 3
   python kho.py tim money saving [--nhom 05]  tìm style theo chủ đề (thử vài từ đồng nghĩa)
   python kho.py xem <id> [<id> ...]           chi tiết: hợp với gì, kỹ thuật, kênh tham khảo
   python kho.py kenh [từ khóa]                kênh YouTube tham khảo và video nhiều lượt xem đã ghi trong kho
@@ -25,6 +26,15 @@ def nhom(o):
     print(f'{len(S)} style')
     for k, v in NHOM.items():
         m = [s for s in S if grp(s) == k]; print(f"{k} {v} · {len(m)} · ví dụ: {', '.join(s['id'] for s in m[:4])}")
+
+ngan = lambda t, n=150: t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',;:') + '...'
+def danh_sach(o):
+    d = []
+    for k, v in NHOM.items(): d += [(f'{k} {v}', f"{s['id']} | {s['titleEn']}: {ngan(s['taglineEn'])} | {'; '.join(s['bestForEn'])}") for s in S if grp(s) == k]
+    n = -(-len(d) // 3); d = d[(o.phan - 1) * n:o.phan * n] if o.phan else d; cu = ''
+    for g, x in d:
+        if g != cu: print('\n## ' + g); cu = g
+        print(x)
 
 def tim(o):
     q = [w.lower() for w in ' '.join(o.tu).split()]; hits = []
@@ -69,8 +79,8 @@ def anh(o):
         d.text((x, y), f"{i+1}. {s['id']}", fill='#111', font=f); im.paste(c, (x, y + 42))
     out = pathlib.Path(CONFIG['videos'])/'_xem-style.jpg'; im.save(out, quality=90); print('Ảnh:', out)
 
-p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = p.add_subparsers(dest='lenh', required=True); u.add_parser('nhom')
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = p.add_subparsers(dest='lenh', required=True); u.add_parser('nhom'); u.add_parser('danh-sach').add_argument('--phan', type=int, choices=(1, 2, 3))
 q = u.add_parser('tim'); q.add_argument('tu', nargs='+'); q.add_argument('--nhom', choices=NHOM); q.add_argument('--so', type=int, default=8)
 q = u.add_parser('kenh'); q.add_argument('tu', nargs='*'); q.add_argument('--so', type=int, default=12)
 for n in ('xem', 'anh'): u.add_parser(n).add_argument('id', nargs='+')
-o = p.parse_args(); globals()[o.lenh](o)
+o = p.parse_args(); globals()[o.lenh.replace('-', '_')](o)
