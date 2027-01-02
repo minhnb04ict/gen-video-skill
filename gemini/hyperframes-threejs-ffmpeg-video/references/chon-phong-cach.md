@@ -73,4 +73,4 @@ Chọn xong thì ghi vào bản tóm tắt: màu, phông, chất liệu, ánh s�
 
 ## 5. Khi skill khác hợp hơn
 
-Họ muốn một phong cách có phim mẫu để xem trước, thì nói cho họ biết và để họ quyết: giảng giải kiến thức dùng `explainer-video`; phim nghệ thuật, cổ tích, cảm xúc dùng `lemo-opuscar-video`.
+Họ muốn một phong cách có phim mẫu để xem trước: có skill khác đang cài kèm kho phong cách mẫu và hợp với phim thì làm theo mục "Đúng skill chưa" trong SKILL.md; không có thì dựng vài ảnh thử cho họ chọn.

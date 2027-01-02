@@ -1,10 +1,30 @@
 ---
 name: explainer-video
 description: >-
-  Làm video giải thích, Shorts/Reels/TikTok hoặc video YouTube bằng tiếng Việt, từ ý tưởng, kịch bản, file SRT hoặc chưa có gì đến MP4 và phụ đề, theo 133 phong cách của Explainer Video, với giọng Gemini TTS (Kore, Puck...). Use when người dùng muốn làm video giảng giải kiến thức, hướng dẫn, số liệu, lên ý tưởng hoặc viết kịch bản video, biến SRT thành video, chọn phong cách video, hoặc sửa video đã làm bằng skill này. Phim nghệ thuật, cổ tích, cảm xúc thì dùng lemo-opuscar-video; quảng cáo, giới thiệu sản phẩm, chữ động thì dùng hyperframes-threejs-ffmpeg-video.
+  Làm video tiếng Việt giúp người xem HIỂU một điều: giải thích vì sao, là gì, hoạt động thế nào; bài học, hướng dẫn từng bước, lịch sử, khoa học, tài chính, so sánh, mẹo, tin tức. Từ ý tưởng, kịch bản, SRT, ảnh, clip đến MP4 có giọng Gemini TTS và phụ đề, theo 133 phong cách Explainer Video.
+  Tự dùng khi người dùng xin video, clip, short, reel thuộc loại này mà không gọi tên skill ("vì sao lá đổi màu, làm cái short"); khi họ muốn làm video mà chưa biết làm gì, hoặc chưa rõ loại; khi cần ảnh bìa (thumbnail); khi hỏi về kho Explainer Video; khi sửa phim có đuôi tên -EV.
+  Phim kể chuyện, kỷ niệm, cổ tích, hoạt hình, quảng cáo, giới thiệu cửa hàng hay sản phẩm, logo, sự kiện, chữ động, báo cáo số liệu, 3D: nhường skill chuyên loại đó nếu có trong danh sách skill, không có thì vẫn dùng skill này. Khổ dọc hay ngang không quyết định chọn skill nào. Không dùng để chỉ cắt ghép clip hay tạo người thật bằng AI.
+  Vietnamese explainer, how-to and educational videos; default when the video type is unclear.
 ---
 
 # Video giải thích tiếng Việt
+
+## Đúng skill chưa
+
+Người dùng thường không biết có những skill video nào, nên việc chọn là của bạn. Trước khi hỏi thêm, xem phần mô tả của **mọi kỹ năng làm video đã cài**, kể cả skill cài thêm sau này, rồi so với mục đích của phim.
+
+**Chỉ tính những skill đang có trong danh sách của bạn.** Người dùng tự chọn cài skill nào, nên đừng nhắc tên, đừng mời cài skill chưa có, cũng đừng nói là còn thiếu skill. Làm phim bằng skill hợp nhất trong số đang có; chỉ nói giới hạn khi có điều họ muốn mà skill đó thật sự không làm được.
+
+**Họ gọi đích danh skill này** (gõ lệnh hoặc nói tên): đó là lựa chọn của họ, đừng tự đổi. Có skill khác **đang cài** hợp hơn **rõ rệt** thì nhắc đúng một lần, ngay câu trả lời đầu tiên, gọn trong hai câu, không liệt kê hay so sánh dài: "Phim quảng cáo hợp với `<skill kia>` hơn vì <một lý do>. Bạn muốn đổi, hay vẫn làm bằng `<skill này>`?". Chưa hỏi gì khác, chờ họ trả lời rồi mới làm tiếp; họ giữ skill này thì làm hết sức, không nhắc lại. Không nhắc khi hai skill ngang nhau, khi họ đã nói rõ vẫn muốn dùng skill này, hoặc khi họ chỉ hỏi về skill.
+
+**Họ chỉ tả ý tưởng, bạn tự chọn skill này:**
+
+- **Skill khác hợp hơn rõ rệt:** chuyển sang skill đó ngay, mang theo mọi điều họ đã nói, đừng hỏi lại.
+- **Hai skill đều hợp và phim sẽ ra khác hẳn nhau:** hỏi đúng một câu bằng lời thường về kết quả họ muốn, như "kể câu chuyện của quán, hay khoe món và ưu đãi?". Đừng bắt họ chọn tên skill.
+- **Skill này hợp nhất, hoặc không có skill nào khác:** làm tiếp.
+- **Sửa phim cũ:** dùng skill đã làm ra nó, theo đuôi tên file (`-EV`, `-LO`, `-HF`).
+
+Nói một câu đã chọn skill nào và vì sao, để họ đổi được. Mỗi phim chỉ dùng một skill. Ý tưởng đổi loại sau khi bàn thì chọn lại theo cách này, trước khi tạo dự án.
 
 ## Trước khi bắt đầu
 

@@ -35,7 +35,9 @@ Mỗi skill có số phiên bản riêng. Sửa skill này không cần phát h�
 ## Quy tắc để không lẫn
 
 - Tên thư mục, `name` trong SKILL.md và lệnh gõ trong Claude Code phải giống nhau: chữ thường không dấu, có gạch ngang, theo công cụ hoặc loại video. Tên không được trùng.
-- Mô tả trong SKILL.md phải nói rõ **khi nào dùng skill này thay vì skill kia**. Claude chọn skill dựa vào mô tả, nên hai mô tả na ná nhau sẽ khiến nó gọi nhầm.
+- Người dùng thường chỉ tả ý tưởng, không gọi tên skill. AI chọn skill dựa vào `description` trong SKILL.md, nên viết theo thứ tự: phim giúp người xem làm gì; các loại video thuộc về skill này; "tự dùng khi" kèm một hai câu nói thật của người dùng; đuôi tên phim của skill; loại nào thì nhường skill khác. Đừng ghi tên skill khác, vì người dùng có thể không cài nó: viết "nhường skill chuyên loại đó nếu có trong danh sách skill, không có thì vẫn dùng skill này". Hai mô tả na ná nhau sẽ khiến AI gọi nhầm. Tối đa 1.024 ký tự.
+- Chép nguyên mục "Đúng skill chưa" trong SKILL.md từ skill có sẵn, đặt trước "Bắt đầu". Nhờ mục này, skill được gọi nhầm sẽ tự chuyển sang skill hợp hơn, kể cả skill thêm sau. `skill-packaging.py` báo lỗi nếu thiếu.
+- Thêm skill mới thì xem lại mô tả các skill cũ: loại video nào nay thuộc về skill mới thì chuyển sang phần "nhường" ở skill cũ. Sửa cả bản `gemini/`.
 - `SKILL.md` theo chuẩn [Agent Skills](https://agentskills.io/specification) để AI nào cũng đọc được. `skill-packaging.py` kiểm tra: mục được phép ở phần mở đầu, độ dài mô tả, dung lượng file, tên thư mục.
 - Hướng dẫn trong skill không dựa vào tính năng riêng của một AI. Nơi từng AI tìm skill chỉ ghi ở `scripts/noi_cai.py`.
 - Mỗi skill tự đủ, không gọi file của skill khác. Người dùng có thể chỉ cài một cái.

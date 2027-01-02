@@ -38,6 +38,16 @@ Skill chỉ cài qua AI agent, không có file cài riêng. Bộ cài đầy đ�
 | Gemini CLI | Có | Nói "dùng skill explainer-video" |
 | Ứng dụng Gemini, chế độ Nhiệm vụ | Có, bằng bản riêng, xem ngay dưới | `/explainer-video` hoặc `@explainer-video` |
 
+**Không cần nhớ tên skill.** Cứ mô tả video bạn muốn, AI tự chọn skill hợp nhất trong số đã cài:
+
+| Bạn nói | Skill được chọn |
+|---|---|
+| "Vì sao lá cây đổi màu, làm cho tôi cái short" | `explainer-video` |
+| "Làm phim ngắn về bà ngoại tôi, buồn nhẹ" | `lemo-opuscar-video` |
+| "Quảng cáo 20 giây cho quán trà sữa" | `hyperframes-threejs-ffmpeg-video` |
+
+AI nói đã chọn skill nào và vì sao, bạn muốn đổi thì cứ nói. Gõ thẳng tên skill thì AI dùng đúng skill đó; nếu một skill khác bạn đã cài hợp hơn rõ rệt, AI nhắc một câu và để bạn quyết. Bạn cài skill nào thì AI chỉ dùng và gợi ý trong số đó, không đòi cài thêm.
+
 Muốn dùng ở nhiều AI cùng lúc thì nói thêm "cài cho cả Claude Code, Codex và Gemini". Khi cập nhật từ một AI, các AI còn lại cũng nhận bản mới.
 
 ### Dùng trong ứng dụng Gemini
@@ -59,9 +69,9 @@ Gemini cần mạng cho máy tính từ xa: bật "Network access for remote com
 
 | Skill | Làm gì | Dùng công cụ | Phiên bản |
 |---|---|---|---|
-| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.6 |
-| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.3 |
-| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.6 |
+| [`/explainer-video`](skills/explainer-video/README.md) | Từ ý tưởng, kịch bản hoặc file SRT thành video giải thích có giọng đọc tiếng Việt | Explainer Video, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.7 |
+| [`/hyperframes-threejs-ffmpeg-video`](skills/hyperframes-threejs-ffmpeg-video/README.md) | Video đồ họa chuyển động và 3D: giới thiệu sản phẩm, quảng cáo, chữ động, số liệu, thế giới khối, lồng ảnh và clip | HyperFrames, Three.js, GSAP, seek2mp4, FFmpeg, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.4 |
+| [`/lemo-opuscar-video`](skills/lemo-opuscar-video/README.md) | Phim ngắn nghệ thuật, kể chuyện tiếng Việt theo 99 phong cách (giấy cắt, màu nước, hoạt hình, 3D thu nhỏ...) | Lemo-Opuscar, giọng đọc tự chọn (gợi ý VieNeu-TTS) | 1.7 |
 
 <!-- HET-DANH-SACH -->
 

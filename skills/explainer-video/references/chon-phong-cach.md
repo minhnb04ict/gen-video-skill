@@ -49,4 +49,4 @@ Chọn xong thì giữ một phong cách cho cả phim. Muốn pha hai cái: l�
 
 ## 5. Khi không có cái nào khớp
 
-Nói thẳng là danh mục không có, đừng gán tên cho giống. Đưa cái gần nhất kèm điều phải chỉnh. Khớp hơn hẳn với skill khác thì nói cho họ biết và để họ quyết: phim nghệ thuật, cổ tích, cảm xúc dùng `lemo-opuscar-video`; quảng cáo, chữ động, cảnh 3D theo ý riêng dùng `hyperframes-threejs-ffmpeg-video`. Cảnh người thật, khớp khẩu hình thì không làm được bằng code, họ cần đưa clip.
+Nói thẳng là danh mục không có, đừng gán tên cho giống. Đưa cái gần nhất kèm điều phải chỉnh. Một skill khác đang cài khớp hơn hẳn thì làm theo mục "Đúng skill chưa" trong SKILL.md. Cảnh người thật, khớp khẩu hình thì không làm được bằng code, họ cần đưa clip.

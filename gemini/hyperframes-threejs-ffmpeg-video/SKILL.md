@@ -1,10 +1,30 @@
 ---
 name: hyperframes-threejs-ffmpeg-video
 description: >-
-  Làm video đồ họa chuyển động và 3D bằng tiếng Việt với HyperFrames, Three.js, GSAP, FFmpeg, từ một ý tưởng hoặc file SRT đến MP4 1080p và phụ đề, với giọng Gemini TTS (Kore, Puck...). Use when người dùng muốn giới thiệu sản phẩm, ứng dụng, thương hiệu, quảng cáo ngắn, chữ động, biểu đồ chuyển động, cảnh 3D, thế giới khối voxel, lồng ảnh và clip, hoặc sửa phim đã làm bằng skill này. Video giảng giải kiến thức thì dùng explainer-video; phim nghệ thuật, cổ tích thì dùng lemo-opuscar-video.
+  Làm video đồ họa chuyển động và 3D tiếng Việt để người xem CHÚ Ý tới một thứ: quảng cáo, khuyến mãi, giới thiệu sản phẩm, cửa hàng, quán, ứng dụng, thương hiệu, mời sự kiện, khai trương, intro logo, chữ động, trích dẫn, báo cáo số liệu bằng biểu đồ, vật thể 3D, voxel, gạch đồ chơi. Từ ý tưởng, SRT, ảnh, clip, logo đến MP4 1080p có giọng Gemini TTS và phụ đề, dựng bằng HyperFrames, Three.js, GSAP, FFmpeg.
+  Tự dùng khi người dùng xin video, clip, reel thuộc loại này mà không gọi tên skill ("quảng cáo 20 giây cho quán trà sữa", "làm intro cho kênh"); khi họ nêu tên một công cụ kể trên; khi sửa phim có đuôi tên -HF.
+  Video giảng giải kiến thức, hướng dẫn, kể chuyện, kỷ niệm, cổ tích, hoạt hình có nhân vật: nhường skill chuyên loại đó nếu có trong danh sách skill, không có thì vẫn dùng skill này.
+  Vietnamese ads, product and brand promos, event invites, logo intros, kinetic typography, data and 3D motion graphics.
 ---
 
 # Video đồ họa chuyển động và 3D
+
+## Đúng skill chưa
+
+Người dùng thường không biết có những skill video nào, nên việc chọn là của bạn. Trước khi hỏi thêm, xem phần mô tả của **mọi kỹ năng làm video đã cài**, kể cả skill cài thêm sau này, rồi so với mục đích của phim.
+
+**Chỉ tính những skill đang có trong danh sách của bạn.** Người dùng tự chọn cài skill nào, nên đừng nhắc tên, đừng mời cài skill chưa có, cũng đừng nói là còn thiếu skill. Làm phim bằng skill hợp nhất trong số đang có; chỉ nói giới hạn khi có điều họ muốn mà skill đó thật sự không làm được.
+
+**Họ gọi đích danh skill này** (gõ lệnh hoặc nói tên): đó là lựa chọn của họ, đừng tự đổi. Có skill khác **đang cài** hợp hơn **rõ rệt** thì nhắc đúng một lần, ngay câu trả lời đầu tiên, gọn trong hai câu, không liệt kê hay so sánh dài: "Phim quảng cáo hợp với `<skill kia>` hơn vì <một lý do>. Bạn muốn đổi, hay vẫn làm bằng `<skill này>`?". Chưa hỏi gì khác, chờ họ trả lời rồi mới làm tiếp; họ giữ skill này thì làm hết sức, không nhắc lại. Không nhắc khi hai skill ngang nhau, khi họ đã nói rõ vẫn muốn dùng skill này, hoặc khi họ chỉ hỏi về skill.
+
+**Họ chỉ tả ý tưởng, bạn tự chọn skill này:**
+
+- **Skill khác hợp hơn rõ rệt:** chuyển sang skill đó ngay, mang theo mọi điều họ đã nói, đừng hỏi lại.
+- **Hai skill đều hợp và phim sẽ ra khác hẳn nhau:** hỏi đúng một câu bằng lời thường về kết quả họ muốn, như "kể câu chuyện của quán, hay khoe món và ưu đãi?". Đừng bắt họ chọn tên skill.
+- **Skill này hợp nhất, hoặc không có skill nào khác:** làm tiếp.
+- **Sửa phim cũ:** dùng skill đã làm ra nó, theo đuôi tên file (`-EV`, `-LO`, `-HF`).
+
+Nói một câu đã chọn skill nào và vì sao, để họ đổi được. Mỗi phim chỉ dùng một skill. Ý tưởng đổi loại sau khi bàn thì chọn lại theo cách này, trước khi tạo dự án.
 
 ## Trước khi bắt đầu
 

@@ -1,10 +1,10 @@
 ---
 name: lemo-opuscar-video
 description: >-
-  Làm phim ngắn nghệ thuật, kể chuyện bằng tiếng Việt theo 99 phong cách của thư viện Lemo-Opuscar (giấy cắt, màu nước, tranh khắc, hoạt hình, phim cũ, pixel, 3D thu nhỏ...), giọng đọc người dùng chọn, từ con số không đến MP4 và SRT.
-  Dùng skill này khi người dùng gọi tên lemo-opuscar-video, Lemo, Opuscar; khi họ muốn phim có chất nghệ thuật, thơ, cổ tích, kỷ niệm, cảm xúc, phim hoạt hình ngắn, trailer, giới thiệu thương hiệu bằng một phong cách mỹ thuật cụ thể,
-  từ một ý tưởng, kịch bản, file SRT hoặc chưa có gì; khi họ hỏi Lemo-Opuscar có phong cách nào, hợp với gì; và khi sửa một phim đã làm bằng skill này. Có phân vai nhiều giọng (trẻ em, người già, nam, nữ) và phim dài nhiều phần.
-  Make Vietnamese narrated art and story films in Lemo-Opuscar styles. Video giải thích kiến thức, hướng dẫn, số liệu, Shorts thông thường và ảnh bìa YouTube thì dùng explainer-video.
+  Làm phim ngắn tiếng Việt để người xem CẢM một câu chuyện: kỷ niệm, gia đình, tình yêu, tri ân, thơ, cổ tích, truyện thiếu nhi, hoạt hình có nhân vật, trailer truyện. Từ ý tưởng, bài thơ, kịch bản, SRT hoặc chưa có gì đến MP4 có giọng đọc và phụ đề, theo 99 phong cách mỹ thuật Lemo-Opuscar (giấy cắt, màu nước, thủy mặc, tranh khắc, phim cũ, pixel, 3D thu nhỏ).
+  Tự dùng khi người dùng xin video, clip, phim thuộc loại này mà không gọi tên skill ("làm phim về bà ngoại tôi", "kể chuyện Thạch Sanh cho bé"); khi họ đòi phim có chất mỹ thuật kể trên, kể cả phim thương hiệu kể bằng câu chuyện; khi hỏi về phong cách Lemo-Opuscar; khi sửa phim có đuôi tên -LO.
+  Video giải thích, hướng dẫn, quảng cáo ưu đãi, giới thiệu sản phẩm, cửa hàng, ứng dụng, logo, chữ động, số liệu: nhường skill chuyên loại đó nếu có trong danh sách skill, không có thì vẫn dùng skill này.
+  Vietnamese story, memory, poem, fairy-tale and animated art films.
 compatibility: Windows 10/11, AI agent chạy được lệnh trên máy (Claude Code, Codex, Google Antigravity, Gemini CLI). Cần Git, Node.js, Python 3.12, FFmpeg, Chrome; scripts/cai_dat.py kiểm tra và cài phần còn lại. Cần mạng lúc cài.
 ---
 
@@ -13,6 +13,23 @@ compatibility: Windows 10/11, AI agent chạy được lệnh trên máy (Claude
 **Lemo-Opuscar** cho phong cách, công cụ dựng hình, nhạc và tiếng động bằng code. Bộ giọng người dùng chọn (gợi ý VieNeu) đọc lời. Người dùng chỉ cần một ý tưởng; ảnh, clip, logo là tùy chọn.
 
 Trả lời bằng tiếng Việt thường ngày, ít thuật ngữ. `$S` là thư mục chứa file này. `python` trong các lệnh là chương trình ghi ở mục `python` của `config.json`; mặc định (giọng, khổ, tốc độ khung) cũng nằm ở đó. `<thư viện>` là mục `lemo`.
+
+## Đúng skill chưa
+
+Người dùng thường không biết có những skill video nào, nên việc chọn là của bạn. Trước khi hỏi thêm, xem phần mô tả của **mọi skill làm video đang có**, kể cả skill cài thêm sau này, rồi so với mục đích của phim.
+
+**Chỉ tính những skill đang có trong danh sách của bạn.** Người dùng tự chọn cài skill nào, nên đừng nhắc tên, đừng mời cài skill chưa có, cũng đừng nói là còn thiếu skill. Làm phim bằng skill hợp nhất trong số đang có; chỉ nói giới hạn khi có điều họ muốn mà skill đó thật sự không làm được.
+
+**Họ gọi đích danh skill này** (gõ lệnh hoặc nói tên): đó là lựa chọn của họ, đừng tự đổi. Có skill khác **đang cài** hợp hơn **rõ rệt** thì nhắc đúng một lần, ngay câu trả lời đầu tiên, gọn trong hai câu, không liệt kê hay so sánh dài: "Phim quảng cáo hợp với `<skill kia>` hơn vì <một lý do>. Bạn muốn đổi, hay vẫn làm bằng `<skill này>`?". Chưa hỏi gì khác, chờ họ trả lời rồi mới làm tiếp; họ giữ skill này thì làm hết sức, không nhắc lại. Không nhắc khi hai skill ngang nhau, khi họ đã nói rõ vẫn muốn dùng skill này, hoặc khi họ chỉ hỏi về skill.
+
+**Họ chỉ tả ý tưởng, bạn tự chọn skill này:**
+
+- **Skill khác hợp hơn rõ rệt:** chuyển sang skill đó ngay, mang theo mọi điều họ đã nói, đừng hỏi lại.
+- **Hai skill đều hợp và phim sẽ ra khác hẳn nhau:** hỏi đúng một câu bằng lời thường về kết quả họ muốn, như "kể câu chuyện của quán, hay khoe món và ưu đãi?". Đừng bắt họ chọn tên skill.
+- **Skill này hợp nhất, hoặc không có skill nào khác:** làm tiếp.
+- **Sửa phim cũ:** dùng skill đã làm ra nó, theo đuôi tên file (mục `hau_to` trong `config.json` của từng skill; `-EV`, `-LO`, `-HF`).
+
+Nói một câu đã chọn skill nào và vì sao, để họ đổi được. Mỗi phim chỉ dùng một skill. Ý tưởng đổi loại sau khi bàn thì chọn lại theo cách này, trước khi tạo dự án.
 
 ## Bắt đầu
 
